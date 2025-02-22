@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react'
 import Animated, { FadeInUp, FadeInDown, useAnimatedStyle, withSpring } from 'react-native-reanimated'
 import { useNavigation } from '@react-navigation/native';
 import { Keyboard } from 'react-native';
+import { useAuth } from '../dataConnection/AuthContext';
 
 export default function LoginScreen() {
     const navigation = useNavigation();
@@ -13,6 +14,7 @@ export default function LoginScreen() {
     const [keyboardOpen, setKeyboardOpen] = useState(false);
     const [errors, setErrors] = useState({});
     const [showPassword, setShowPassword] = useState(false);
+    const { login } = useAuth();
 
 
     useEffect(() => {
@@ -60,6 +62,10 @@ export default function LoginScreen() {
     const handleLogin = async () => {
         if (validateForm()) {
             const response = await createUser(formData.email, formData.password);
+            login(response.user, response.access_token);
+            print("Nav to another screen");
+            navigation.navigate('Matches');
+
         } else {
             console.log('Wrong format');
         }
