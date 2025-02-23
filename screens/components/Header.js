@@ -19,6 +19,15 @@ export default function Header({ onSort, name, type = 'with-sort', top = 0.5 }) 
                     <Ionicons name="arrow-back-outline" size={24} color="white" />
                 </TouchableOpacity>
             )}
+             {type === 'log-out' && (
+                <TouchableOpacity onPress={() => navigation.reset({
+                    index: 0,
+                    routes: [{ name: 'Login' }]
+                })}>
+                    <Ionicons name="log-out" size={24} color="white" />
+                </TouchableOpacity>
+            )}
+            //Add money
         </View>
    
     );

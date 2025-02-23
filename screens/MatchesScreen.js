@@ -91,7 +91,7 @@ export default function MatchesScreen() {
     return (
 
         <View className="flex-1 pt-4 bg-background">
-            <Header name="Matches" onSort={handleSort} type="with-sort" />
+                <Header name="Matches" onSort={handleSort} type="log-out" />
             <FlatList
 
                 data={matches}
