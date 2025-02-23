@@ -98,7 +98,7 @@ export default function MatchesScreen() {
                 renderItem={renderMatchItem}
                 keyExtractor={item => item.id.toString()}
                 showsVerticalScrollIndicator={false}
-                contentContainerStyle={{ paddingBottom: 20 }}
+                contentContainerStyle={{ paddingBottom: 60 }}
                 ListEmptyComponent={
                     <View className="items-center justify-center flex-1 pt-10">
                         <Text className="text-gray-500">No matches found</Text>
