@@ -14,7 +14,7 @@ export default function SignUpScreen() {
     const [keyboardOpen, setKeyboardOpen] = useState(false);
     const [errors, setErrors] = useState({});
     const [showPassword, setShowPassword] = useState(false);
-
+    
 
     useEffect(() => {
         const keyboardDidShowListener = Keyboard.addListener(
