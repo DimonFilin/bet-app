@@ -107,7 +107,7 @@ export default function SignUpScreen() {
     // });
     return (
 
-        <View className="w-full h-full bg-white">
+        <View className="w-full h-full bg-background">
             <StatusBar style="light" />
             <Animated.Image source={require('../assets/background.png')} className={`w-full h-full ${keyboardOpen ? 'top-[-190px] ' : 'top-[-20px] '}`} />
             <View className="absolute w-full h-full">
@@ -131,7 +131,7 @@ export default function SignUpScreen() {
                     {/* form */}
                     <View className="flex items-center mx-4 space-y-2">
                         <Animated.View entering={FadeInDown.duration(1000).springify()} className="w-full ">
-                            <View className='w-full p-5 mb-0 bg-black/5 rounded-2xl'>
+                            <View className={`w-full p-5 ${errors.name ? 'mb-0' : 'mb-6'}    bg-black/5 rounded-2xl`}>
                                 <TextInput
                                     value={formData.name}
                                     onChangeText={(text) => {
@@ -147,7 +147,7 @@ export default function SignUpScreen() {
                             )}
                         </Animated.View>
                         <Animated.View entering={FadeInDown.duration(1000).springify()} className="w-full ">
-                            <View className='w-full p-5 mb-0 bg-black/5 rounded-2xl'>
+                            <View className={`w-full p-5 ${errors.email ? 'mb-0' : 'mb-6'} bg-black/5 rounded-2xl`}>
                                 <TextInput
                                     value={formData.email}
                                     onChangeText={(text) => {
@@ -164,7 +164,7 @@ export default function SignUpScreen() {
                         </Animated.View>
 
                         <Animated.View entering={FadeInDown.delay(200).duration(1000).springify()} className="w-full">
-                            <View className='flex-row items-center w-full p-5 mb-0 bg-black/5 rounded-2xl'>
+                            <View className={`flex-row items-center w-full p-5 ${errors.password ? 'mb-0' : 'mb-6'}  bg-black/5 rounded-2xl`}>
                                 <TextInput
                                     value={formData.password}
                                     onChangeText={(text) => {
@@ -195,13 +195,13 @@ export default function SignUpScreen() {
                         <Animated.View entering={FadeInDown.delay(400).duration(1000).springify()} className="w-full">
                             <TouchableOpacity
                                 onPress={handleSignup}
-                                className="w-full p-2 mb-0 bg-sky-400 rounded-2xl">
+                                className="w-full p-2 mb-0 bg-secondary rounded-2xl ">
                                     <Text className="text-xl font-bold text-center text-white">SighUp</Text> </TouchableOpacity>
                         </Animated.View>
                         <Animated.View entering={FadeInDown.delay(600).duration(1000).springify()} className="flex-row justify-center">
                             <Text>Already have an account? </Text>
                             <TouchableOpacity onPress={() => navigation.navigate('Login')}>
-                                            <Text className="text-sky-600">Login
+                                            <Text className="text-primary">Login
                                 </Text>
                             </TouchableOpacity>
                         </Animated.View>

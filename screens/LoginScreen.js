@@ -16,7 +16,6 @@ export default function LoginScreen() {
     const [showPassword, setShowPassword] = useState(false);
     const { login } = useAuth();
 
-
     useEffect(() => {
         const keyboardDidShowListener = Keyboard.addListener(
             'keyboardDidShow',
@@ -103,7 +102,7 @@ export default function LoginScreen() {
     });
     return (
 
-        <View className="w-full h-full bg-white">
+        <View className={'w-full h-full bg-background'}>
 
             <Image source={require('../assets/background.png')} className="top-0 w-full h-full" />
             <View className="absolute w-full h-full">
@@ -149,7 +148,7 @@ export default function LoginScreen() {
                         </Animated.View>
                         <Animated.View entering={FadeInDown.delay(200).duration(1000).springify()} className="w-full">
                             <TouchableOpacity onPress={() => navigation.navigate("ForgotPassword")} className="items-end w-full">
-                                <Text className="text-sky-600">Forgot password?
+                                <Text className="text-primary">Forgot password?
                                 </Text>
                             </TouchableOpacity>
                         </Animated.View>
@@ -185,13 +184,13 @@ export default function LoginScreen() {
                         <Animated.View entering={FadeInDown.delay(600).duration(1000).springify()} className="w-full">
                             <TouchableOpacity
                                 onPress={handleLogin}
-                                className="w-full p-3 mb-3 bg-sky-400 rounded-2xl">
+                                className="w-full p-3 mb-3 bg-secondary rounded-2xl">
                                 <Text className="text-xl font-bold text-center text-white">Login</Text> </TouchableOpacity>
                         </Animated.View>
                         <Animated.View entering={FadeInDown.delay(800).duration(1000).springify()} className="flex-row justify-center">
                             <Text>Don't have an account? </Text>
                             <TouchableOpacity onPress={() => navigation.navigate('SignUp')}>
-                                <Text className="text-sky-600">SignUP
+                                <Text className="text-primary">SignUP
                                 </Text>
                             </TouchableOpacity>
                         </Animated.View>

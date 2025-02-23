@@ -84,7 +84,7 @@ export default function ForgotPasswordScreen() {
 
                     <TouchableOpacity
                         onPress={handleResetPassword}
-                        className="p-4 rounded-lg bg-sky-400"
+                        className="p-4 rounded-lg bg-secondary"
                     >
                         <Text className="font-bold text-center text-white">
                             Send Reset Instructions
@@ -95,7 +95,7 @@ export default function ForgotPasswordScreen() {
                         onPress={() => navigation.navigate('Login')}
                         className="mt-4"
                     >
-                        <Text className="text-center text-sky-600">
+                        <Text className="text-center text-primary">
                             Back to Login
                         </Text>
                     </TouchableOpacity>

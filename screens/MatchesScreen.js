@@ -25,7 +25,10 @@ export default function MatchesScreen() {
         <View className='items-center justify-center flex-1'>
             <Text>Matches</Text>
             {matches.map((match) => (
-                <Text className='text-2xl bg-orange-400' key={match.id}>{match.sportType}</Text>
+                <View className='flex-row items-center justify-center w-full h-1/5' key={match.id}>
+                    <Text className='text-2xl bg-primary' >{match.sportType}</Text>
+                    <Text className='text-2xl bg-secondary'>{match.time}</Text>
+                </View>
             ))}
         </View>
     );
