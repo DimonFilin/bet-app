@@ -25,7 +25,9 @@ export default function ForgotPasswordScreen() {
         if (!validateEmail()) return;
 
         try {
-            const response = await fetch('http://192.168.100.14:3000/auth/reset-password', {
+            console.log(email);
+            
+            const response = await fetch('http://192.168.100.14:3000/auth/forgot-password', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -36,7 +38,7 @@ export default function ForgotPasswordScreen() {
             const data = await response.json();
             
             if (response.ok) {
-                setSuccessMessage('Check your email for temporary password');
+                setSuccessMessage('Check your email to reset password');
                 setTimeout(() => {
                     navigation.navigate('Login');
                 }, 3000);
@@ -65,7 +67,7 @@ export default function ForgotPasswordScreen() {
                     <TextInput
                         value={email}
                         onChangeText={(text) => {
-                            setEmail(text);
+                            setEmail(text.toLowerCase());
                             setError('');
                             setSuccessMessage('');
                         }}

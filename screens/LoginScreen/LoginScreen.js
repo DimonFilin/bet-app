@@ -67,7 +67,6 @@ export default function LoginScreen() {
                 const response = await CheckForUser(formData.email, formData.password);
                 const data = await response.json();
     
-                // Проверяем статус только один раз
                 if (!response.ok) {
                     if (response.status === 401) {
                         setModalError(data.message || 'Wrong email or password');
@@ -78,7 +77,6 @@ export default function LoginScreen() {
                     return;
                 }
     
-                // Если все хорошо, выполняем вход
                 login(data.user, data.access_token);
                 navigation.navigate('Matches');
     

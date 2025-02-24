@@ -3,7 +3,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Platform, StatusBar } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
-export default function Header({ onSort, name, type = 'with-sort', top = 0.5 }) {
+export default function Header({ onSort, name, type = 'with-sort', top = -0.6 }) {
     const statusBarHeight = Platform.OS === 'android' ? StatusBar.currentHeight : 0;
     const navigation = useNavigation();
     return (

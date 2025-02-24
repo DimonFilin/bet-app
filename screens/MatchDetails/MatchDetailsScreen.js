@@ -46,7 +46,7 @@ export default function MatchDetailsScreen({ route }) {
     return (
         <PaperProvider>
             <ScrollView className="flex-1 bg-background">
-                <Header name="Match Details" type="with-back" top={1} />{/* top={-0.1} */}
+                <Header name="Match Details" type="with-back" top={0.} />{/* top={-0.1} */}
                 <View className="p-4">
                     <MatchInfo match={match} />
                     <View className="p-4 bg-white rounded-xl">

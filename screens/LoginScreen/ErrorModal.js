@@ -6,7 +6,7 @@ export default function ErrorModal({ showErrorModal, setShowErrorModal, error })
     const screenHeight = Dimensions.get('window').height;
     
     const handleClose = () => {
-        console.log('close'); // для отладки
+        console.log('close');
         setShowErrorModal(false);
     };
     useEffect(() => {

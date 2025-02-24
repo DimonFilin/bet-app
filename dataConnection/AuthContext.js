@@ -37,7 +37,6 @@ export function AuthProvider({ children }) {
     );
 }
 
-// Хук для использования контекста
 export function useAuth() {
     const context = useContext(AuthContext);
     if (!context) {

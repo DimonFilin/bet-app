@@ -17,11 +17,9 @@ export default function UserBetsScreen() {
         const fetchBetsAndMatches = async () => {
             try {
                 api.init(token);
-                // Получаем ставки пользователя
                 const betsResponse = await api.get('/bet/betByUserId/' + user.id);
                 setBets(betsResponse);
 
-                // Получаем все матчи и создаем объект для быстрого доступа
                 const matchesResponse = await api.get('/match/matches');
                 const matchesMap = matchesResponse.reduce((acc, match) => {
                     acc[match.id] = match;
