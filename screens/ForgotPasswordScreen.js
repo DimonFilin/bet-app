@@ -2,6 +2,7 @@ import { View, Text, TextInput, TouchableOpacity } from 'react-native'
 import React, { useState } from 'react'
 import Animated, { FadeInUp, FadeInDown } from 'react-native-reanimated'
 import { useNavigation } from '@react-navigation/native';
+import { API_URL } from '@env';
 
 export default function ForgotPasswordScreen() {
     const navigation = useNavigation();
@@ -27,7 +28,7 @@ export default function ForgotPasswordScreen() {
         try {
             console.log(email);
             
-            const response = await fetch('http://192.168.100.14:3000/auth/forgot-password', {
+            const response = await fetch(`${API_URL}/auth/forgot-password`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

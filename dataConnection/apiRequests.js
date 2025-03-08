@@ -1,5 +1,7 @@
 import { useAuth } from './AuthContext';
 
+import { API_URL } from '@env';
+
 export const api = {
     token: null,
     
@@ -9,14 +11,13 @@ export const api = {
 
     get: async (endpoint) => {
         try {
-            const response = await fetch(`http://192.168.100.14:3000${endpoint}`, {
+            const response = await fetch(`${API_URL}${endpoint}`, {
                 headers: {
                     'Authorization': `Bearer ${api.token}`,
                     //'Content-Type': 'application/json',
                 }
             });
             const data = await response.json();
-            console.log('Response data:', data);
             return data;
         } catch (error) {
             throw error;
@@ -25,7 +26,7 @@ export const api = {
 
     post: async (endpoint, data) => {
         try {
-            const response = await fetch(`http://192.168.100.14:3000${endpoint}`, {
+            const response = await fetch(`${API_URL}${endpoint}`, {
                 method: 'POST',
                 headers: {
                     'Authorization': `Bearer ${api.token}`,
@@ -33,8 +34,28 @@ export const api = {
                 },
                 body: JSON.stringify(data)
             });
+            
             return await response.json();
         } catch (error) {
+            console.log(`${API_URL}${endpoint}`);
+            throw error;
+        }
+    },
+
+    put: async (endpoint, data) => {
+        try {
+            const response = await fetch(`${API_URL}${endpoint}`, {
+                method: 'PUT',
+                headers: {
+                    'Authorization': `Bearer ${api.token}`,
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            });
+            
+            return await response.json();
+        } catch (error) {
+            console.log(`${API_URL}${endpoint}`);
             throw error;
         }
     }

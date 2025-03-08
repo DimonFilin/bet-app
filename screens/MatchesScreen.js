@@ -8,6 +8,8 @@ import Header from './components/Header';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import BottomNav from './components/BottomNav';
+import { Ionicons } from '@expo/vector-icons';
+
 
 export default function MatchesScreen() {
     const { user, token, logout } = useAuth();

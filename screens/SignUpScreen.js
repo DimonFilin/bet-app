@@ -3,6 +3,8 @@ import React, { useState, useEffect } from 'react'
 import Animated, { FadeInUp, FadeInDown, useAnimatedStyle, withSpring } from 'react-native-reanimated'
 import { useNavigation } from '@react-navigation/native';
 import { Keyboard } from 'react-native';
+import { API_URL } from '@env';
+import { theme } from '../tailwind.config.js';
 
 export default function SignUpScreen() {
     const navigation = useNavigation();
@@ -14,7 +16,7 @@ export default function SignUpScreen() {
     const [keyboardOpen, setKeyboardOpen] = useState(false);
     const [errors, setErrors] = useState({});
     const [showPassword, setShowPassword] = useState(false);
-    
+
 
     useEffect(() => {
         const keyboardDidShowListener = Keyboard.addListener(
@@ -76,7 +78,7 @@ export default function SignUpScreen() {
 
     const createUser = async (email, password, name) => {
         try {
-            const response = await fetch('http://192.168.100.14:3000/user/createuser', {
+            const response = await fetch(`${API_URL}/user/createuser`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -114,16 +116,20 @@ export default function SignUpScreen() {
                 <Animated.View
                     className={`flex-row justify-around w-full  ${keyboardOpen ? 'top-[-210px]' : 'top-[-20px] '}`}
                 >
-                    <Animated.Image entering={FadeInUp.delay(0).duration(1000).springify()}  className="h-[240] w-[80] " source={require('../assets/light.png')} />
+                    <Animated.Image entering={FadeInUp.delay(0).duration(1000).springify()} className="h-[240] w-[80] " source={require('../assets/light.png')} />
                     <Animated.Image entering={FadeInUp.delay(200).duration(1000).springify()} className="h-[160] w-[65]" source={require('../assets/light.png')} />
 
                 </Animated.View >
 
                 {/* Title */}
                 {!keyboardOpen && <View className="flex items-center pt-3">
-                    <Animated.Text entering={FadeInUp.duration(1000).springify()} className="text-5xl font-bold text-white">
+                    <Animated.View entering={FadeInUp.duration(1000).springify()}>
+                        <Text className="text-5xl font-bold text-white">SignUp</Text>
+                    </Animated.View>
+
+                    {/* <Animated.Text entering={FadeInUp.duration(1000).springify()} className="text-5xl font-bold text-white">
                         SignUp
-                    </Animated.Text>
+                    </Animated.Text> */}
                 </View>
                 }
                 {/* title and form */}
@@ -195,13 +201,18 @@ export default function SignUpScreen() {
                         <Animated.View entering={FadeInDown.delay(400).duration(1000).springify()} className="w-full">
                             <TouchableOpacity
                                 onPress={handleSignup}
-                                className="w-full p-2 mb-0 bg-secondary rounded-2xl ">
-                                    <Text className="text-xl font-bold text-center text-white">SighUp</Text> </TouchableOpacity>
+                                style={{ width: '100%', padding: 12, marginBottom: 12, backgroundColor: theme.extend.colors.secondary.DEFAULT, borderRadius: 16 }}
+                            >
+                                <Text style={{ fontSize: 20, fontWeight: 'bold', textAlign: 'center', color: 'white' }}>
+                                    SignUp
+                                </Text>
+                            </TouchableOpacity>
                         </Animated.View>
                         <Animated.View entering={FadeInDown.delay(600).duration(1000).springify()} className="flex-row justify-center">
-                            <Text>Already have an account? </Text>
+                            <Text style={{ fontSize: 16, color: 'black' }}>Already have an account?</Text>
+
                             <TouchableOpacity onPress={() => navigation.navigate('Login')}>
-                                            <Text className="text-primary">Login
+                                <Text className="text-primary">Login
                                 </Text>
                             </TouchableOpacity>
                         </Animated.View>

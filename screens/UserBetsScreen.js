@@ -120,7 +120,7 @@ export default function UserBetsScreen() {
 
     return (
         <View className="flex-1 pt-4 bg-background">
-            <Header name="My Bets" type="default" />
+            <Header name="My Bets" type="add-money" />
             <FlatList
                 data={bets}
                 renderItem={renderBetItem}

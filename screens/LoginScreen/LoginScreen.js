@@ -5,7 +5,9 @@ import { useNavigation } from '@react-navigation/native';
 import { Keyboard } from 'react-native';
 import { useAuth } from '../../dataConnection/AuthContext';
 import ErrorModal from './ErrorModal';
+import { API_URL } from '@env';
 import { Ionicons } from '@expo/vector-icons';
+import { theme } from '../../tailwind.config.js';
 
 export default function LoginScreen() {
     const navigation = useNavigation();
@@ -66,7 +68,7 @@ export default function LoginScreen() {
             try {
                 const response = await CheckForUser(formData.email, formData.password);
                 const data = await response.json();
-    
+
                 if (!response.ok) {
                     if (response.status === 401) {
                         setModalError(data.message || 'Wrong email or password');
@@ -76,10 +78,10 @@ export default function LoginScreen() {
                     setShowErrorModal(true);
                     return;
                 }
-    
+
                 login(data.user, data.access_token);
                 navigation.navigate('Matches');
-    
+
             } catch (error) {
                 setModalError('Server connection error');
                 setShowErrorModal(true);
@@ -89,7 +91,7 @@ export default function LoginScreen() {
 
     const CheckForUser = async (email, password) => {
         try {
-            const response = await fetch('http://192.168.100.14:3000/auth/login', {
+            const response = await fetch(`${API_URL}/auth/login`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -136,9 +138,13 @@ export default function LoginScreen() {
 
                     {/* Title */}
                     {!keyboardOpen && <View className="flex items-center pt-3">
-                        <Animated.Text entering={FadeInUp.duration(1000).springify()} className="text-5xl font-bold text-white">
+                        <Animated.Text
+                            entering={FadeInUp.duration(1000).springify()}
+                            style={{ fontSize: 40, fontWeight: 'bold', color: 'white' }}
+                        >
                             Login
                         </Animated.Text>
+
                     </View>
                     }
                     {/* title and form */}
@@ -163,12 +169,15 @@ export default function LoginScreen() {
                             </Animated.View>
                             <Animated.View entering={FadeInDown.delay(200).duration(1000).springify()} className="w-full">
                                 <TouchableOpacity onPress={() => navigation.navigate("ForgotPassword")} className="items-end w-full">
-                                    <Text className="text-primary">Forgot password?
-                                    </Text>
+                                    <Text className="text-primary">Forgot password?</Text>
                                 </TouchableOpacity>
+
                             </Animated.View>
-                            <Animated.View entering={FadeInDown.delay(400).duration(1000).springify()} className="w-full">
-                                <View className='flex-row items-center w-full p-5 mb-0 bg-black/5 rounded-2xl'>
+                            <Animated.View
+                                entering={FadeInDown.delay(400).duration(1000).springify()}
+                                style={{ width: '100%' }}
+                            >
+                                <View style={{ flexDirection: 'row', alignItems: 'center', width: '100%', padding: 16, backgroundColor: 'rgba(0,0,0,0.05)', borderRadius: 16 }}>
                                     <TextInput
                                         value={formData.password}
                                         onChangeText={(text) => {
@@ -180,28 +189,33 @@ export default function LoginScreen() {
                                         placeholder="Password"
                                         placeholderTextColor="gray"
                                         secureTextEntry={!showPassword}
-                                        className="flex-1"
+                                        style={{ flex: 1 }}
                                     />
-                                    <TouchableOpacity
-                                        onPress={() => setShowPassword(!showPassword)}
-                                        className="pl-2"
-                                    >
+                                    <TouchableOpacity onPress={() => setShowPassword(!showPassword)} style={{ paddingLeft: 8 }}>
                                         <Text style={{ fontSize: 15 }}>
                                             {showPassword ? '👁️' : '👁️‍🗨️ '}
                                         </Text>
                                     </TouchableOpacity>
                                 </View>
                                 {errors.password && (
-                                    <Text className="mt-1 text-sm text-red-500">{errors.password}</Text>
+                                    <Text style={{ marginTop: 4, fontSize: 14, color: 'red' }}>{errors.password}</Text>
                                 )}
                             </Animated.View>
 
-                            <Animated.View entering={FadeInDown.delay(600).duration(1000).springify()} className="w-full">
+                            <Animated.View
+                                entering={FadeInDown.delay(600).duration(1000).springify()}
+                                style={{ width: '100%' }}
+                            >
                                 <TouchableOpacity
                                     onPress={handleLogin}
-                                    className="w-full p-3 mb-3 bg-secondary rounded-2xl">
-                                    <Text className="text-xl font-bold text-center text-white">Login</Text> </TouchableOpacity>
+                                    style={{ width: '100%', padding: 12, marginBottom: 12, backgroundColor:  theme.extend.colors.secondary.DEFAULT, borderRadius: 16 }}
+                                >
+                                    <Text style={{ fontSize: 20, fontWeight: 'bold', textAlign: 'center', color: 'white' }}>
+                                        Login
+                                    </Text>
+                                </TouchableOpacity>
                             </Animated.View>
+
                             <Animated.View entering={FadeInDown.delay(800).duration(1000).springify()} className="flex-row justify-center">
                                 <Text>Don't have an account? </Text>
                                 <TouchableOpacity onPress={() => navigation.navigate('SignUp')}>
@@ -214,14 +228,14 @@ export default function LoginScreen() {
                 </View>
 
             </View>
-            <ErrorModal 
-            showErrorModal={showErrorModal} 
-            setShowErrorModal={(value) => {
-                console.log('setting modal visibility to:', value); 
-                setShowErrorModal(value);
-            }} 
-            error={modalError} 
-        />
+            <ErrorModal
+                showErrorModal={showErrorModal}
+                setShowErrorModal={(value) => {
+                    console.log('setting modal visibility to:', value);
+                    setShowErrorModal(value);
+                }}
+                error={modalError}
+            />
         </View>
     )
 }

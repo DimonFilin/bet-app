@@ -30,6 +30,7 @@ export function AuthProvider({ children }) {
             login,
             logout,
             updateUser,
+
             isAuthenticated: !!token
         }}>
             {children}
