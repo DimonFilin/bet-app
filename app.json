@@ -1,7 +1,27 @@
 {
-  "name": "mobile-bet-api",
-  "slug": "mobile-bet-api",
-  "android": {
-    "package": "com.anonymous.mobilebetapi"
+  "expo": {
+    "name": "mobile-bet-api",
+    "slug": "mobile-bet-api",
+    "android": {
+      "package": "com.anonymous.mobilebetapi"
+    },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "gradleProperties": {
+             "expo.android.architecture": "arm64-v8a,armeabi-v7a"
+            }
+          }
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "4c88ad27-8330-4b07-8238-a8962f844aba"
+      }
+    },
+    "owner": "dimaf"
   }
 }
