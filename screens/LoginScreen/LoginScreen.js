@@ -7,7 +7,7 @@ import { useAuth } from '../../dataConnection/AuthContext';
 import ErrorModal from './ErrorModal';
 import { API_URL } from '@env';
 import { Ionicons } from '@expo/vector-icons';
-import { theme } from '../../tailwind.config.js';
+import { themeColors } from '../../hooks/themeColors.js';
 
 export default function LoginScreen() {
     const navigation = useNavigation();
@@ -208,7 +208,7 @@ export default function LoginScreen() {
                             >
                                 <TouchableOpacity
                                     onPress={handleLogin}
-                                    style={{ width: '100%', padding: 12, marginBottom: 12, backgroundColor:  theme.extend.colors.secondary.DEFAULT, borderRadius: 16 }}
+                                    style={{ width: '100%', padding: 12, marginBottom: 12, backgroundColor:  themeColors.secondary , borderRadius: 16 }}
                                 >
                                     <Text style={{ fontSize: 20, fontWeight: 'bold', textAlign: 'center', color: 'white' }}>
                                         Login
