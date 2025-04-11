@@ -1,10 +1,10 @@
-
 import 'nativewind';
 import * as React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import LoginScreen from './screens/LoginScreen/LoginScreen';
-import SignUpScreen from './screens/SignUpScreen';
+import SignUpScreen1 from './screens/SignUpScreen1';
+import SignUpScreen2 from './screens/SignUpScreen2';
 import ForgotPasswordScreen from './screens/ForgotPasswordScreen';
 import { AuthProvider } from './dataConnection/AuthContext';
 import MatchesScreen from './screens/MatchesScreen';
@@ -15,16 +15,18 @@ const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
-      <AuthProvider>
-        <NavigationContainer>
-          <Stack.Navigator initialRouteName="Login" screenOptions={{ headerShown: false }}>
+    <AuthProvider>
+      <NavigationContainer>
+        <Stack.Navigator initialRouteName="SignUp1" screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="SignUp1" component={SignUpScreen1} />
+          <Stack.Screen name="SignUp2" component={SignUpScreen2} />
           <Stack.Screen name="Login" component={LoginScreen} />
-          <Stack.Screen name="SignUp" component={SignUpScreen} />
           <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
           <Stack.Screen name="Matches" component={MatchesScreen} />
           <Stack.Screen name="MatchDetails" component={MatchDetailsScreen} />
           <Stack.Screen name="Bets" component={UserBetsScreen} />
         </Stack.Navigator>
       </NavigationContainer>
-    </AuthProvider>);
+    </AuthProvider>
+  );
 }
