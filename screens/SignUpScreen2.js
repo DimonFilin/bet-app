@@ -6,14 +6,16 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Keyboard } from 'react-native';
 import { API_URL } from '@env';
 import { themeColors } from '../hooks/themeColors.js';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useAuth } from '../dataConnection/AuthContext';
 
-
-export default function SignUpScreen1() {
+export default function SignUpScreen2() {
     const navigation = useNavigation();
     const [formData, setFormData] = useState({
-        email: email,
+        email: '',
         password: ''
     });
+    const { login } = useAuth();
     const [keyboardOpen, setKeyboardOpen] = useState(false);
     const [error, setError] = useState('');
     const [message, setMessage] = useState('');
@@ -21,7 +23,23 @@ export default function SignUpScreen1() {
     const [isFocused, setIsFocused] = useState(false);
     const [placeholderText, setPlaceholderText] = useState('Your password');
     const labelAnim = useRef(new Animated.Value(0)).current;
+    useEffect(() => {
+        const getEmail = async () => {
+            try {
+                const storedEmail = await AsyncStorage.getItem('email');
+                if (storedEmail) {
+                    const email = JSON.parse(storedEmail);
+                    setFormData(prev => ({ ...prev, email: email }));
+                    console.log(`Email loaded: ${email}`);
+                    await AsyncStorage.removeItem('email');
+                }
+            } catch (error) {
+                console.error('Error loading email:', error);
+            }
+        };
 
+        getEmail();
+    }, []);
     const handleFocus = () => {
         setIsFocused(true);
         setPlaceholderText("Password");
@@ -74,27 +92,46 @@ export default function SignUpScreen1() {
         };
     }, []);
 
+
+
     const validateForm = () => {
         console.log(formData.password);
         if (!formData.password) {
-            newErrors.password = 'Password is required field';
+            setError('Password is required field');
+            return false;
         } else if (formData.password.length < 8) {
-            newErrors.password = 'Password must be at least 8 characters';
+            setError('Password must be at least 8 characters');
+            return false;
         }
 
         setError('');
         return true;
     };
 
+
     const handleSignup = async () => {
         if (validateForm()) {
             try {
                 const response = await createUser(formData.email, formData.password);
-                // if (response) {
-                //     navigation.navigate('SignUp2');
-                // }
+                const response2 = await CheckForUser(formData.email, formData.password);
+                const data = await response2.json();
+                console.log(response2.status+"status");
+                if (!response2.ok) {
+                    if(response2.status == 403){}
+                    if (response2.status === 401) {
+                        setError(data.message || 'Wrong email or password');
+                    } else {
+                        setError('Something went wrong');
+                    }
+                    return;
+                }
+
+                login({...data.user,password: formData.password}, data.access_token);
+                navigation.navigate('SignUp3');
             } catch (error) {
-                setMessage("Something went wrong. Try to input password again");
+                console.error(error.message);
+                console.log("Cathed error");
+                setError("Something went wrong. Try to input password again");
             }
         }
     };
@@ -109,6 +146,7 @@ export default function SignUpScreen1() {
                 body: JSON.stringify({
                     email: email,
                     password: password,
+                    name: 'none'
                 })
             });
 
@@ -117,6 +155,27 @@ export default function SignUpScreen1() {
             return data;
         } catch (error) {
             console.error('Error:', error);
+            throw error;
+        }
+    };
+
+    
+    const CheckForUser = async (email, password) => {
+        try {
+            const response = await fetch(`${API_URL}/auth/login`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    email: email,
+                    password: password,
+
+                })
+            });
+            return response;
+        } catch (error) {
+            console.error('Error :', error);
             throw error;
         }
     };
@@ -205,8 +264,8 @@ export default function SignUpScreen1() {
                                 <Text className="text-lg text-center text-white">Enter</Text>
                             </Pressable>
                         </View>
-                        <View className='w-[80%]'>
-                            <Text className="text-sm text-center b-8 text-theme-primary">{message}</Text>
+                        <View className='items-center'>
+                            <Text className="text-sm text-center mb-8 text-theme-primary w-[80%]">{message} </Text>
                         </View>
                     </View>
                 </View>

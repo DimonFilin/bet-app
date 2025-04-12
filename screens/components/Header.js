@@ -10,7 +10,7 @@ import { api } from '../../dataConnection/apiRequests';
 export default function Header({ onSort, name, type = 'with-sort', top = -0.6 }) {
     const statusBarHeight = Platform.OS === 'android' ? StatusBar.currentHeight : 0;
     const navigation = useNavigation();
-     const { user, updateUser } = useAuth();
+     const { user, updateUser,logout } = useAuth();
      const [money, setMoney] = useState(0); 
 
     const fetchMoney = async () => {
@@ -36,6 +36,14 @@ export default function Header({ onSort, name, type = 'with-sort', top = -0.6 })
             console.error('Ошибка добавления денег:', error);
         }
     };
+     const LogoutNav = async () => {
+        console.log("logyout doing");
+        await logout();
+        navigation.reset({
+            index: 0,
+            routes: [{ name: 'SignUp1' }]
+        });
+     };
 
     useFocusEffect(
         useCallback(() => {
@@ -44,11 +52,11 @@ export default function Header({ onSort, name, type = 'with-sort', top = -0.6 })
     );
 
     return (
-        <View style={{ marginTop: statusBarHeight*(top) }} className="flex-row items-center justify-between px-4 py-3 bg-secondary">
+        <View style={{ marginTop: statusBarHeight*(top) }} className="flex-row items-center justify-between px-4 py-3 bg-theme-accent">
             <Text className="text-xl font-bold text-white">{name}</Text>
             {type === 'with-sort' && (
                 <TouchableOpacity onPress={onSort}>
-                    <Ionicons name="sort-outline" size={24} color="white" />
+                    <Ionicons name="funnel-outline" size={24} color="white" />
                 </TouchableOpacity>
             )}
             {type === 'with-back' && (
@@ -57,11 +65,10 @@ export default function Header({ onSort, name, type = 'with-sort', top = -0.6 })
                 </TouchableOpacity>
             )}
              {type === 'log-out' && (
-                <TouchableOpacity onPress={() => navigation.reset({
-                    index: 0,
-                    routes: [{ name: 'Login' }]
-                })}>
-                    <Ionicons name="log-out" size={24} color="white" />
+                <TouchableOpacity onPress={LogoutNav}>
+                <Text className='text-black'>123</Text>
+
+                    <Ionicons name="log-out" size={24} color="black" />
                 </TouchableOpacity>
             )}
              {type === 'add-money' && (

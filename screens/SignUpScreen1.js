@@ -1,4 +1,4 @@
-import { View, Text, Animated, Pressable, Image, StatusBar, KeyboardAvoidingView, Platform, TextInput } from 'react-native'
+import { View, Text, Animated, Pressable, Image, StatusBar, KeyboardAvoidingView, Platform, TextInput, ActivityIndicator } from 'react-native'
 import React, { useState, useEffect, useRef } from 'react'
 import { useNavigation } from '@react-navigation/native';
 import { styled } from 'nativewind';
@@ -7,11 +7,12 @@ import { Keyboard } from 'react-native';
 import { API_URL } from '@env';
 import { themeColors } from '../hooks/themeColors.js';
 import { useAuth } from '../dataConnection/AuthContext';
-
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { api } from '../dataConnection/apiRequests.js';
 
 export default function SignUpScreen1() {
     const navigation = useNavigation();
-    const { isAuthenticated } = useAuth();
+    const { isAuthenticated, loadStoredData, isRegistrationComplete } = useAuth();
     const [formData, setFormData] = useState({
         email: ''
     });
@@ -21,13 +22,20 @@ export default function SignUpScreen1() {
     const [value, setValue] = useState('');
     const [isFocused, setIsFocused] = useState(false);
     const [placeholderText, setPlaceholderText] = useState('Your email');
+    const [isLoading, setIsLoading] = useState(false);
     const labelAnim = useRef(new Animated.Value(0)).current;
 
     useEffect(() => {
         const checkAuth = async () => {
+            await loadStoredData();
+            console.log("isAuthenticated:", isAuthenticated);
+            
             if (isAuthenticated) {
-                navigation.replace('Matches');
-                // TODO update token
+                if (isRegistrationComplete) {
+                    navigation.replace('Matches');
+                } else {
+                    navigation.replace('SignUp3');
+                }
             }
         };
         
@@ -106,12 +114,14 @@ export default function SignUpScreen1() {
     const handleSignup = async () => {
         if (validateForm()) {
             try {
+                setIsLoading(true);
                 const response = await checkEmail(formData.email);
                 // if (response) {
                 //     navigation.navigate('SignUp2');
                 // }
             } catch (error) {
                 setMessage("Something went wrong. Try to input email again");
+                setIsLoading(false);
             }
         }
     };
@@ -131,6 +141,7 @@ export default function SignUpScreen1() {
             if (!response.ok) {
                 setError("Something went wrong. Try to input email again");
                 console.log(`HTTP error! status: ${response.status}`);
+                setIsLoading(false);
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
 
@@ -141,26 +152,32 @@ export default function SignUpScreen1() {
             switch (data.status) {
                 case 'available':
                     console.log("Available, go to signup2");
+                    await AsyncStorage.setItem('email', JSON.stringify(email));
                     navigation.navigate('SignUp2');
-
+                    setIsLoading(false);
                     return true;
                 case 'deleted':
                     console.log("This account was deleted");
                     setError(data.message || "This account was deleted");
+                    setIsLoading(false);
                     return false;
                 case 'taken':
                     console.log("This account was taken");
                     //setError(data.message || "Email already taken");
+                    await AsyncStorage.setItem('email', JSON.stringify(email));
                     navigation.navigate('Login');
+                    setIsLoading(false);
                     return true;
                 default:
                     console.log("Unknown status");
                     setError("Unknown status");
+                    setIsLoading(false);
                     return false;
             }
         } catch (error) {
             console.error('Error:', error);
             setError("Network error occurred");
+            setIsLoading(false);
             throw error;
         }
     };
@@ -242,9 +259,14 @@ export default function SignUpScreen1() {
                             ) : null}
                             <Pressable
                                 onPress={handleSignup}
-                                className="py-[15px] mb-auto bg-white/20 rounded-[50px] w-[80vw] bg-theme-secondary"
+                                disabled={isLoading}
+                                className={`py-[15px] mb-auto rounded-[50px] w-[80vw] ${isLoading ? 'bg-gray-500' : 'bg-theme-secondary'}`}
                             >
-                                <Text className="text-lg text-center text-white">Enter</Text>
+                                {isLoading ? (
+                                    <ActivityIndicator color="white" />
+                                ) : (
+                                    <Text className="text-lg text-center text-white">Enter</Text>
+                                )}
                             </Pressable>
                         </View>
                         <View className='w-[80%]'>

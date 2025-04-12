@@ -5,6 +5,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import LoginScreen from './screens/LoginScreen/LoginScreen';
 import SignUpScreen1 from './screens/SignUpScreen1';
 import SignUpScreen2 from './screens/SignUpScreen2';
+import SignUpScreen3 from './screens/SighUpScreen3/SignUpScreen3';
 import ForgotPasswordScreen from './screens/ForgotPasswordScreen';
 import { AuthProvider } from './dataConnection/AuthContext';
 import MatchesScreen from './screens/MatchesScreen';
@@ -20,6 +21,7 @@ export default function App() {
         <Stack.Navigator initialRouteName="SignUp1" screenOptions={{ headerShown: false }}>
           <Stack.Screen name="SignUp1" component={SignUpScreen1} />
           <Stack.Screen name="SignUp2" component={SignUpScreen2} />
+          <Stack.Screen name="SignUp3" component={SignUpScreen3} />
           <Stack.Screen name="Login" component={LoginScreen} />
           <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
           <Stack.Screen name="Matches" component={MatchesScreen} />
@@ -27,6 +29,5 @@ export default function App() {
           <Stack.Screen name="Bets" component={UserBetsScreen} />
         </Stack.Navigator>
       </NavigationContainer>
-    </AuthProvider>
-  );
+    </AuthProvider>);
 }

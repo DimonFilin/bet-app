@@ -1,30 +1,50 @@
 import { View, Text, Animated, Pressable, Image, StatusBar, KeyboardAvoidingView, Platform, TextInput } from 'react-native'
 import React, { useState, useEffect, useRef } from 'react'
 import { useNavigation } from '@react-navigation/native';
-import { styled } from 'nativewind';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Keyboard } from 'react-native';
 import { API_URL } from '@env';
-import { themeColors } from '../hooks/themeColors.js';
+import { useAuth } from '../../dataConnection/AuthContext.js';
+import * as ImagePicker from 'expo-image-picker';
+import axios from 'axios';
+import ImagePickerNew from './ImagePickerNew.js';
+import { api } from '../../dataConnection/apiRequests.js';
 
 
-export default function SignUpScreen1() {
+export default function SignUpScreen3() {
     const navigation = useNavigation();
     const [formData, setFormData] = useState({
-        email: email,
-        password: ''
+        email: '',
+        password: '',
+        name: '',
+        id: 0,
     });
+    const [userId, setUserId] = useState(0);
+    const { updateUser, user, login, token, completeRegistration } = useAuth();
     const [keyboardOpen, setKeyboardOpen] = useState(false);
     const [error, setError] = useState('');
     const [message, setMessage] = useState('');
     const [value, setValue] = useState('');
     const [isFocused, setIsFocused] = useState(false);
-    const [placeholderText, setPlaceholderText] = useState('Your password');
+    const [placeholderText, setPlaceholderText] = useState('Your name');
     const labelAnim = useRef(new Animated.Value(0)).current;
+    useEffect(() => {
+        const getUserData = async () => {
+            try {
+                const userData = user;
+                setUserId(userData.id);
+                setFormData({ ...userData });
 
+            } catch (error) {
+                console.error('Error loading email:', error);
+            }
+        };
+
+        getUserData();
+    }, []);
     const handleFocus = () => {
         setIsFocused(true);
-        setPlaceholderText("Password");
+        setPlaceholderText("Name");
         Animated.timing(labelAnim, {
             toValue: 1,
             duration: 150,
@@ -34,7 +54,7 @@ export default function SignUpScreen1() {
 
     const handleBlur = () => {
         if (!value) {
-            setPlaceholderText("Your password");
+            setPlaceholderText("Your Name");
 
             Animated.timing(labelAnim, {
                 toValue: 0,
@@ -47,7 +67,7 @@ export default function SignUpScreen1() {
 
     const labelTop = labelAnim.interpolate({
         inputRange: [0, 1],
-        outputRange: [18, -8], // from inside to above the input
+        outputRange: [18, -8],
     });
 
     const labelFontSize = labelAnim.interpolate({
@@ -74,54 +94,102 @@ export default function SignUpScreen1() {
         };
     }, []);
 
+
+
     const validateForm = () => {
-        console.log(formData.password);
-        if (!formData.password) {
-            newErrors.password = 'Password is required field';
-        } else if (formData.password.length < 8) {
-            newErrors.password = 'Password must be at least 8 characters';
+        console.log(formData.name + "name");
+        if (!formData.name) {
+            setError('Name is required field');
+            return false;
+        } else if (formData.name.length < 3) {
+            setError('Name must be at least 3 characters');
+            return false;
+        } else if (formData.name.length > 20) {
+            setError('Name must be less than 20 characters');
+            return false;
         }
+
 
         setError('');
         return true;
     };
 
+
     const handleSignup = async () => {
         if (validateForm()) {
             try {
-                const response = await createUser(formData.email, formData.password);
-                // if (response) {
-                //     navigation.navigate('SignUp2');
-                // }
+                console.log(formData.email, formData.password, formData.name, formData.id);
+                const data = await CheckForUserAndImage(formData.email, formData.password, formData.name, formData.id);
+
+                console.log(data);
+                login({...data.user, password: formData.password}, data.access_token);
+                
+                //navigation.navigate('Matches');
             } catch (error) {
-                setMessage("Something went wrong. Try to input password again");
+                console.error(error.message);
+                console.log("Cathed error");
+                setError("Something went wrong. Try to input password again");
             }
         }
     };
 
-    const createUser = async (email, password) => {
+
+
+
+    const CheckForUserAndImage = async (email, password, name, id) => {
         try {
-            const response = await fetch(`${API_URL}/user/createuser`, {
+            const response = await fetch(`${API_URL}/auth/login`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
                     email: email,
-                    password: password,
+                    password: password
+
                 })
             });
 
             const data = await response.json();
-            console.log('Data:', data);
+            console.log("Data" + data.message);
+            console.log(email, password, name, id);
+            if (!response.ok) {
+                if (response.status === 401) {
+                    setError(data.message || 'Wrong email or password');
+                    return;
+                } else {
+                    setError('Something went wrong');
+                    return;
+                }
+                return;
+            }
+            console.log(token);
+            api.init(token);
+            const response2 = await api.put(`user/user/${userId}/change-name`, { id: id, name: name, token: token });
+            console.log("Response2"+response2);
+            
+            if (response2.status && !response2.ok) {
+                if (response2.status === 401) {
+                    setError(response2.message || 'Wrong email or password');
+                    return;
+                } else {
+                    setError('Something went wrong');
+                    return;
+                }
+            }
+            
+            console.log("Response"+response2);
+            
+           await completeRegistration();
+            
+            navigation.navigate('Matches');
+            
             return data;
         } catch (error) {
-            console.error('Error:', error);
+            console.error('Error :', error);
             throw error;
         }
     };
-
-
 
     return (
         <LinearGradient
@@ -141,15 +209,10 @@ export default function SignUpScreen1() {
 
 
                 <View className="items-center w-full h-full ">
-                    <View className="w-full h-[20%] ">
-                    </View>
-                    <View className='h-[20%] w-full flex justify-утв items-center'>
-                        <Image
-                            source={require('../assets/logo1.png')}
-                            className="w-[80%] h-full "
-                            resizeMode="contain"
-                        />
-                    </View>
+
+                    <ImagePickerNew />
+
+
 
                     {/* Form */}
                     <View className="justify-between flex-1 w-full mx-4">
@@ -176,7 +239,7 @@ export default function SignUpScreen1() {
                                     value={value}
                                     onChangeText={(text) => {
                                         setValue(text);
-                                        setFormData({ ...formData, password: text });
+                                        setFormData({ ...formData, name: text });
                                         setError('');
                                     }}
                                     onFocus={handleFocus}
@@ -205,8 +268,8 @@ export default function SignUpScreen1() {
                                 <Text className="text-lg text-center text-white">Enter</Text>
                             </Pressable>
                         </View>
-                        <View className='w-[80%]'>
-                            <Text className="text-sm text-center b-8 text-theme-primary">{message}</Text>
+                        <View className='items-center'>
+                            <Text className="text-sm text-center mb-8 text-theme-primary w-[80%]">{message} </Text>
                         </View>
                     </View>
                 </View>

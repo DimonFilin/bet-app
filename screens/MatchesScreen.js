@@ -1,5 +1,5 @@
 import { useAuth } from '../dataConnection/AuthContext';
-import { View, Text, FlatList, TouchableOpacity } from 'react-native';
+import { View, Text, FlatList, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { useState, useEffect } from 'react';
 import { api } from '../dataConnection/apiRequests';
 import { format } from 'date-fns';
@@ -12,25 +12,45 @@ import { Ionicons } from '@expo/vector-icons';
 
 
 export default function MatchesScreen() {
-    const { user, token, logout } = useAuth();
+    const { user, token, logout, isAuthenticated } = useAuth();
     const { get } = api;
     const [matches, setMatches] = useState([]);
     const navigation = useNavigation();
     const [sortOrder, setSortOrder] = useState('asc');
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState(null);
+    
+    const fetchMatches = async () => {
+        try {
+            setIsLoading(true);
+            setError(null);
+            api.init(token);
+            const response = await get('/match/matches');
+            setMatches(response.data);
+            console.log(response);
+        } catch (error) {
+            console.error('Error fetching matches:', error);
+            setError('Failed to load matches. Please try again.');
+            
+            if (error.status === 401 || error.status === 403) {
+                logout();
+                navigation.replace('Login');
+            }
+        } finally {
+            setIsLoading(false);
+        }
+    };
     
     useEffect(() => {
-        const fetchMatches = async () => {
-            try {
-                api.init(token);
-                const response = await get('/match/matches');
-                setMatches(response);
-                console.log(response);
-            } catch (error) {
-                console.error('Error fetching matches:', error);
-            }
-        };
+        if (!isAuthenticated || !token) {
+            console.log("User not authenticated, redirecting to login");
+            navigation.replace('Login');
+            return;
+        }
+
         fetchMatches();
-    }, []);
+    }, [isAuthenticated, token]);
+
     const handleSort = () => {
         const sorted = [...matches].sort((a, b) => {
             const dateA = new Date(a.date);
@@ -91,33 +111,41 @@ export default function MatchesScreen() {
     );
 
     return (
-
-        <View className="flex-1 pt-4 bg-background">
-                <Header name="Matches" onSort={handleSort} type="log-out" />
-            <FlatList
-
-                data={matches}
-                renderItem={renderMatchItem}
-                keyExtractor={item => item.id.toString()}
-                showsVerticalScrollIndicator={false}
-                contentContainerStyle={{ paddingBottom: 60 }}
-                ListEmptyComponent={
-                    <View className="items-center justify-center flex-1 pt-10">
-                        <Text className="text-gray-500">No matches found</Text>
-                    </View>
-                }
-                refreshing={false}
-                onRefresh={async () => {
-                    try {
-                        api.init(token);
-                        const response = await api.get('/match/matches');
-                        setMatches(response);
-                    } catch (error) {
-                        console.error('Error refreshing matches:', error);
+        <SafeAreaView className="flex-1 bg-background">
+             <Header name="Matches" onSort={handleSort} type="log-out" />
+            {isLoading ? (
+                <View className="items-center justify-center flex-1">
+                    <ActivityIndicator size="large" color="#0000ff" />
+                    <Text className="mt-4 text-gray-500">Loading matches...</Text>
+                </View>
+            ) : error ? (
+                <View className="items-center justify-center flex-1 p-4">
+                    <Text className="mb-4 text-center text-red-500">{error}</Text>
+                    <TouchableOpacity 
+                        className="px-4 py-2 rounded-lg bg-primary"
+                        onPress={() => {
+                            setIsLoading(true);
+                            setError(null);
+                            fetchMatches();
+                        }}
+                    >
+                        <Text className="text-white">Try Again</Text>
+                    </TouchableOpacity>
+                </View>
+            ) : (
+                <FlatList
+                    data={matches}
+                    renderItem={renderMatchItem}
+                    keyExtractor={(item) => item.id.toString()}
+                    contentContainerStyle={{ padding: 16 }}
+                    ListEmptyComponent={
+                        <View className="items-center justify-center flex-1 p-4">
+                            <Text className="text-gray-500">No matches found</Text>
+                        </View>
                     }
-                }}
-            />
-            <BottomNav currentRoute="Matches" />
-        </View>
+                />
+            )}
+            <BottomNav />
+        </SafeAreaView>
     );
 }

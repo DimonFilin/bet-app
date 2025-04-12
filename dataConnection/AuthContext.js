@@ -1,4 +1,4 @@
-import React, { createContext, useState, useContext } from 'react';
+import React, { createContext, useState, useContext, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const AuthContext = createContext();
@@ -6,6 +6,7 @@ const AuthContext = createContext();
 export function AuthProvider({ children }) {
     const [user, setUser] = useState(null);
     const [token, setToken] = useState(null);
+    const [isRegistrationComplete, setIsRegistrationComplete] = useState(false);
 
     const login = async (userData, accessToken) => {
         try {
@@ -13,6 +14,7 @@ export function AuthProvider({ children }) {
             await AsyncStorage.setItem('token', accessToken);
             setUser(userData);
             setToken(accessToken);
+            setIsRegistrationComplete(userData.name !== 'none');
         } catch (error) {
             console.error('Error saving auth data:', error);
         }
@@ -24,28 +26,31 @@ export function AuthProvider({ children }) {
             await AsyncStorage.removeItem('token');
             setUser(null);
             setToken(null);
+            setIsRegistrationComplete(false);
         } catch (error) {
             console.error('Error removing auth data:', error);
         }
     };
-    useEffect(() => {
-        const loadStoredData = async () => {
-            try {
-                const storedUser = await AsyncStorage.getItem('user');
-                const storedToken = await AsyncStorage.getItem('token');
 
-                if (storedUser && storedToken) {
-                    setUser(JSON.parse(storedUser));
-                    setToken(storedToken);
-                }
-            } catch (error) {
-                console.error('Error loading auth data:', error);
+    const loadStoredData = async () => {
+        try {
+            const storedUser = await AsyncStorage.getItem('user');
+            const storedToken = await AsyncStorage.getItem('token');
+            console.log(storedUser+"userdata");
+            if (storedUser && storedToken) {
+                setUser(JSON.parse(storedUser));
+                setToken(storedToken);
+                const userData = JSON.parse(storedUser);
+                setIsRegistrationComplete(userData.name !== 'none');
             }
-        };
+        } catch (error) {
+            console.error('Error loading auth data:', error);
+        }
+    };
 
+    useEffect(() => {
         loadStoredData();
     }, []);
-
 
     const updateUser = async (newUserData) => {
         try {
@@ -60,6 +65,16 @@ export function AuthProvider({ children }) {
         }
     };
     
+    const completeRegistration = async () => {
+        try {
+            setIsRegistrationComplete(true);
+            const updatedUser = { ...user, registrationComplete: true };
+            await AsyncStorage.setItem('user', JSON.stringify(updatedUser));
+            setUser(updatedUser);
+        } catch (error) {
+            console.error('Error completing registration:', error);
+        }
+    };
 
     return (
         <AuthContext.Provider value={{
@@ -68,8 +83,10 @@ export function AuthProvider({ children }) {
             login,
             logout,
             updateUser,
-
-            isAuthenticated: !!token
+            loadStoredData,
+            isAuthenticated: !!token,
+            isRegistrationComplete,
+            completeRegistration
         }}>
             {children}
         </AuthContext.Provider>
