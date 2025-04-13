@@ -27,9 +27,7 @@ export default function SignUpScreen1() {
 
     useEffect(() => {
         const checkAuth = async () => {
-            await loadStoredData();
-            console.log("isAuthenticated:", isAuthenticated);
-            
+            await loadStoredData();            
             if (isAuthenticated) {
                 if (isRegistrationComplete) {
                     navigation.replace('Matches');
@@ -95,7 +93,6 @@ export default function SignUpScreen1() {
     }, []);
 
     const validateForm = () => {
-        console.log(formData.email);
         if (!formData.email) {
             setError('Email is required field');
             return false;
@@ -127,9 +124,9 @@ export default function SignUpScreen1() {
     };
 
     const checkEmail = async (email) => {
+        const lowercaseEmail = email.toString().toLowerCase();
+
         try {
-            const lowercaseEmail = email.toLowerCase();
-            
             const response = await fetch(`${API_URL}/user/check-email`, {
                 method: 'PUT',
                 headers: {
@@ -148,7 +145,6 @@ export default function SignUpScreen1() {
             }
 
             const data = await response.json();
-            console.log('Data:', data);
 
 
             switch (data.status) {
@@ -236,9 +232,9 @@ export default function SignUpScreen1() {
                                 <TextInput
                                     value={value}
                                     onChangeText={(text) => {
-                                        const lowercaseText = text.toLowerCase();
-                                        setValue(lowercaseText);
-                                        setFormData({ ...formData, email: lowercaseText });
+                                        const lowerCaseText = text.toLowerCase();
+                                        setValue(text);
+                                        setFormData({ ...formData, email: lowerCaseText });
                                         setError('');
                                     }}
                                     onFocus={handleFocus}

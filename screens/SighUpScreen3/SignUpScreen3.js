@@ -1,4 +1,4 @@
-import { View, Text, Animated, Pressable, Image, StatusBar, KeyboardAvoidingView, Platform, TextInput, ActivityIndicator } from 'react-native'
+import { View, Text, Animated, Pressable, Image, StatusBar, KeyboardAvoidingView, Platform, TextInput } from 'react-native'
 import React, { useState, useEffect, useRef } from 'react'
 import { useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -28,21 +28,19 @@ export default function SignUpScreen3() {
     const [isFocused, setIsFocused] = useState(false);
     const [placeholderText, setPlaceholderText] = useState('Your name');
     const labelAnim = useRef(new Animated.Value(0)).current;
-    const [isLoading, setIsLoading] = useState(false);
     useEffect(() => {
         const getUserData = async () => {
             try {
-                if (user && user.id) {
-                    setUserId(user.id);
-                    setFormData({ ...user });
-                    console.log("User data loaded successfully:", user);
+                const userData = user;
+                if (userData && userData.id) {
+                    setUserId(userData.id);
+                    setFormData({ ...userData });
                 } else {
                     console.log("User data not available yet, waiting...");
                     setTimeout(() => {
                         if (user && user.id) {
                             setUserId(user.id);
                             setFormData({ ...user });
-                            console.log("User data loaded on retry:", user);
                         }
                     }, 500);
                 }
@@ -129,29 +127,13 @@ export default function SignUpScreen3() {
     const handleSignup = async () => {
         if (validateForm()) {
             try {
-                if (!user || !user.id) {
-                    setError("User data not loaded. Please try again.");
-                    return;
-                }
-                
-                setIsLoading(true);
-                console.log("Submitting form data:", formData);
+                console.log(formData.email, formData.password, formData.name, formData.id);
                 const data = await CheckForUserAndImage(formData.email, formData.password, formData.name, formData.id);
 
-                console.log("Response data:", data);
-                
-                if (data && data.user) {
-                    login({...data.user, password: formData.password}, data.access_token);
-                    await completeRegistration();
-                    navigation.navigate('Matches');
-                } else {
-                    setError("Failed to update user data");
-                }
-            } catch (error) {
-                console.error("Error in handleSignup:", error);
-                setError("Something went wrong. Try again");
-            } finally {
-                setIsLoading(false);
+             } catch (error) {
+                console.error(error.message);
+                console.log("Cathed error");
+                setError("Something went wrong. Try to input password again");
             }
         }
     };
@@ -161,7 +143,6 @@ export default function SignUpScreen3() {
 
     const CheckForUserAndImage = async (email, password, name, id) => {
         try {
-            console.log("Checking user with email:", email);
             const response = await fetch(`${API_URL}/auth/login`, {
                 method: 'POST',
                 headers: {
@@ -170,55 +151,49 @@ export default function SignUpScreen3() {
                 body: JSON.stringify({
                     email: email,
                     password: password
+
                 })
             });
 
             const data = await response.json();
-            console.log("Login response:", data);
-            
+            console.log("Data" + data.message);
+            console.log(email, password, name, id);
             if (!response.ok) {
                 if (response.status === 401) {
                     setError(data.message || 'Wrong email or password');
-                    return null;
+                    return;
                 } else {
                     setError('Something went wrong');
-                    return null;
+                    return;
                 }
+                return;
             }
-            
-            if (!token) {
-                console.error("Token is missing");
-                setError("Authentication error");
-                return null;
-            }
-            
-            console.log("Initializing API with token");
+            console.log(token);
             api.init(token);
             
-            console.log("Updating user name for ID:", userId);
-            const response2 = await api.put(`user/user/${userId}/change-name`, { 
-                id: id, 
-                name: name, 
-                token: token 
-            });
-            
-            console.log("Name update response:", response2);
+            const response2 = await api.put(`user/user/${id}/change-name`, { id: id, name: name, token: token });
+            console.log("Response2"+response2);
             
             if (response2.status && !response2.ok) {
                 if (response2.status === 401) {
-                    setError(response2.message || 'Authentication error');
-                    return null;
+                    setError(response2.message || 'Wrong email or password');
+                    return;
                 } else {
-                    setError('Failed to update user name');
-                    return null;
+                    setError('Something went wrong');
+                    return;
                 }
             }
             
+            console.log("Response"+response2);
+            
+            await completeRegistration();
+            
+            navigation.navigate('Matches');
+            
             return data;
         } catch (error) {
-            console.error('Error in CheckForUserAndImage:', error);
-            setError("Network error occurred");
-            return null;
+            console.error('Error :', error);
+            throw error;
         }
     };
 
@@ -294,14 +269,9 @@ export default function SignUpScreen3() {
                             ) : null}
                             <Pressable
                                 onPress={handleSignup}
-                                disabled={isLoading}
-                                className={`py-[15px] mb-auto rounded-[50px] w-[80vw] ${isLoading ? 'bg-gray-500' : 'bg-theme-secondary'}`}
+                                className="py-[15px] mb-auto bg-white/20 rounded-[50px] w-[80vw] bg-theme-secondary"
                             >
-                                {isLoading ? (
-                                    <ActivityIndicator color="white" />
-                                ) : (
-                                    <Text className="text-lg text-center text-white">Enter</Text>
-                                )}
+                                <Text className="text-lg text-center text-white">Enter</Text>
                             </Pressable>
                         </View>
                         <View className='items-center'>

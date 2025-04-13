@@ -1,4 +1,4 @@
-import { View, Text, Image, TouchableOpacity} from 'react-native'
+import { View, Image, TouchableOpacity} from 'react-native'
 import React, { useState, useEffect } from 'react'
 import { useAuth } from '../../dataConnection/AuthContext.js';
 import * as ImagePicker from 'expo-image-picker';

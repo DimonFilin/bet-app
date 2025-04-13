@@ -10,27 +10,11 @@ export function AuthProvider({ children }) {
 
     const login = async (userData, accessToken) => {
         try {
-            console.log("Logging in user:", userData);
-            
-            // Проверяем, что данные пользователя и токен существуют
-            if (!userData || !accessToken) {
-                console.error("Missing user data or token");
-                return;
-            }
-            
-            // Сохраняем данные в AsyncStorage
             await AsyncStorage.setItem('user', JSON.stringify(userData));
             await AsyncStorage.setItem('token', accessToken);
-            
-            // Обновляем состояние
             setUser(userData);
             setToken(accessToken);
-            
-            // Проверяем, завершена ли регистрация
-            const isComplete = userData.name && userData.name !== 'none';
-            setIsRegistrationComplete(isComplete);
-            
-            console.log("Login successful, registration complete:", isComplete);
+            setIsRegistrationComplete(userData.name !== 'none');
         } catch (error) {
             console.error('Error saving auth data:', error);
         }
@@ -38,7 +22,6 @@ export function AuthProvider({ children }) {
 
     const logout = async () => {
         try {
-            console.log("Logging out user");
             await AsyncStorage.removeItem('user');
             await AsyncStorage.removeItem('token');
             setUser(null);
@@ -51,24 +34,14 @@ export function AuthProvider({ children }) {
 
     const loadStoredData = async () => {
         try {
-            console.log("Loading stored auth data");
             const storedUser = await AsyncStorage.getItem('user');
             const storedToken = await AsyncStorage.getItem('token');
-            
+            console.log(storedUser+"userdata");
             if (storedUser && storedToken) {
-                const userData = JSON.parse(storedUser);
-                console.log("Loaded user data:", userData);
-                
-                setUser(userData);
+                setUser(JSON.parse(storedUser));
                 setToken(storedToken);
-                
-                // Проверяем, завершена ли регистрация
-                const isComplete = userData.name && userData.name !== 'none';
-                setIsRegistrationComplete(isComplete);
-                
-                console.log("Auth data loaded, registration complete:", isComplete);
-            } else {
-                console.log("No stored auth data found");
+                const userData = JSON.parse(storedUser);
+                setIsRegistrationComplete(userData.name !== 'none');
             }
         } catch (error) {
             console.error('Error loading auth data:', error);
@@ -94,23 +67,10 @@ export function AuthProvider({ children }) {
     
     const completeRegistration = async () => {
         try {
-            console.log("Completing registration");
-            
-            // Проверяем, что пользователь существует
-            if (!user) {
-                console.error("Cannot complete registration: user is null");
-                return;
-            }
-            
-            // Обновляем состояние
             setIsRegistrationComplete(true);
-            
-            // Обновляем данные пользователя
             const updatedUser = { ...user, registrationComplete: true };
             await AsyncStorage.setItem('user', JSON.stringify(updatedUser));
             setUser(updatedUser);
-            
-            console.log("Registration completed successfully");
         } catch (error) {
             console.error('Error completing registration:', error);
         }
