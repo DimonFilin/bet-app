@@ -1,4 +1,4 @@
-import { View, Text, Animated, Pressable, Image, StatusBar, KeyboardAvoidingView, Platform, TextInput, ActivityIndicator } from 'react-native'
+import { View, Text, Animated, Pressable, Image, StatusBar, KeyboardAvoidingView, Platform, TextInput, ActivityIndicator, TouchableOpacity } from 'react-native'
 import React, { useState, useEffect, useRef } from 'react'
 import { useNavigation } from '@react-navigation/native';
 import { styled } from 'nativewind';
@@ -32,7 +32,7 @@ export default function LoginScreen() {
                     const email = JSON.parse(storedEmail);
                     setFormData(prev => ({ ...prev, email: email }));
                     console.log(`Email loaded: ${email}`);
-                    await AsyncStorage.removeItem('email');
+                    //await AsyncStorage.removeItem('email');
                 }
             } catch (error) {
                 console.error('Error loading email:', error);
@@ -257,6 +257,16 @@ export default function LoginScreen() {
                                     <Text className="text-lg text-center text-white">Enter</Text>
                                 )}
                             </Pressable>
+                            <TouchableOpacity
+                                onPress={() => {
+                                    navigation.navigate('ForgotPassword');
+                                }}
+                                className="mt-4"
+                            >
+                                <Text className="text-center text-theme-primary">
+                                    Forget your password?
+                                </Text>
+                            </TouchableOpacity>
                         </View>
                         <View className='items-center'>
                             <Text className="text-sm text-center mb-8 text-theme-primary w-[80%]">{message} </Text>

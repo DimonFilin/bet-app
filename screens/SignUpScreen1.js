@@ -128,13 +128,15 @@ export default function SignUpScreen1() {
 
     const checkEmail = async (email) => {
         try {
+            const lowercaseEmail = email.toLowerCase();
+            
             const response = await fetch(`${API_URL}/user/check-email`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    email: email.toString().toLowerCase()
+                    email: lowercaseEmail
                 })
             });
 
@@ -152,7 +154,7 @@ export default function SignUpScreen1() {
             switch (data.status) {
                 case 'available':
                     console.log("Available, go to signup2");
-                    await AsyncStorage.setItem('email', JSON.stringify(email));
+                    await AsyncStorage.setItem('email', JSON.stringify(lowercaseEmail));
                     navigation.navigate('SignUp2');
                     setIsLoading(false);
                     return true;
@@ -164,7 +166,7 @@ export default function SignUpScreen1() {
                 case 'taken':
                     console.log("This account was taken");
                     //setError(data.message || "Email already taken");
-                    await AsyncStorage.setItem('email', JSON.stringify(email));
+                    await AsyncStorage.setItem('email', JSON.stringify(lowercaseEmail));
                     navigation.navigate('Login');
                     setIsLoading(false);
                     return true;
@@ -234,8 +236,9 @@ export default function SignUpScreen1() {
                                 <TextInput
                                     value={value}
                                     onChangeText={(text) => {
-                                        setValue(text);
-                                        setFormData({ ...formData, email: text });
+                                        const lowercaseText = text.toLowerCase();
+                                        setValue(lowercaseText);
+                                        setFormData({ ...formData, email: lowercaseText });
                                         setError('');
                                     }}
                                     onFocus={handleFocus}

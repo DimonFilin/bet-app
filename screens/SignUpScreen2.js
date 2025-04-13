@@ -112,13 +112,19 @@ export default function SignUpScreen2() {
     const handleSignup = async () => {
         if (validateForm()) {
             try {
+                console.log("Creating user with email:", formData.email);
                 const response = await createUser(formData.email, formData.password);
+                console.log("User creation response:", response);
+                
+                console.log("Checking user credentials");
                 const response2 = await CheckForUser(formData.email, formData.password);
                 const data = await response2.json();
-                console.log(response2.status+"status");
+                console.log("Login response status:", response2.status);
+                
                 if (!response2.ok) {
-                    if(response2.status == 403){}
-                    if (response2.status === 401) {
+                    if(response2.status == 403){
+                        setError("Access forbidden");
+                    } else if (response2.status === 401) {
                         setError(data.message || 'Wrong email or password');
                     } else {
                         setError('Something went wrong');
@@ -126,18 +132,23 @@ export default function SignUpScreen2() {
                     return;
                 }
 
-                login({...data.user,password: formData.password}, data.access_token);
-                navigation.navigate('SignUp3');
+                console.log("User authenticated successfully, logging in");
+                login({...data.user, password: formData.password}, data.access_token);
+                
+                // Добавляем небольшую задержку перед переходом, чтобы данные успели сохраниться
+                setTimeout(() => {
+                    navigation.navigate('SignUp3');
+                }, 300);
             } catch (error) {
-                console.error(error.message);
-                console.log("Cathed error");
-                setError("Something went wrong. Try to input password again");
+                console.error("Error in handleSignup:", error);
+                setError("Something went wrong. Try again");
             }
         }
     };
 
     const createUser = async (email, password) => {
         try {
+            console.log("Sending create user request for email:", email);
             const response = await fetch(`${API_URL}/user/createuser`, {
                 method: 'POST',
                 headers: {
@@ -151,10 +162,10 @@ export default function SignUpScreen2() {
             });
 
             const data = await response.json();
-            console.log('Data:', data);
+            console.log('User creation data:', data);
             return data;
         } catch (error) {
-            console.error('Error:', error);
+            console.error('Error creating user:', error);
             throw error;
         }
     };
