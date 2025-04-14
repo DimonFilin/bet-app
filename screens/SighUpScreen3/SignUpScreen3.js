@@ -1,12 +1,10 @@
-import { View, Text, Animated, Pressable, Image, StatusBar, KeyboardAvoidingView, Platform, TextInput } from 'react-native'
+import { View, Text, Animated, Pressable, StatusBar, KeyboardAvoidingView, Platform, TextInput } from 'react-native'
 import React, { useState, useEffect, useRef } from 'react'
 import { useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Keyboard } from 'react-native';
 import { API_URL } from '@env';
 import { useAuth } from '../../dataConnection/AuthContext.js';
-import * as ImagePicker from 'expo-image-picker';
-import axios from 'axios';
 import ImagePickerNew from './ImagePickerNew.js';
 import { api } from '../../dataConnection/apiRequests.js';
 

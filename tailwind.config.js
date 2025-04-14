@@ -13,7 +13,8 @@ module.exports = {
           secondary: '#0166FE',
           accent: '#191B28',
           base: '#090C0C',
-          muted: '#00254F'
+          muted: '#00254F',
+          subtle: '#959595'
         },
       },
     },

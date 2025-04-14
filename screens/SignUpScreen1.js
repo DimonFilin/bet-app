@@ -12,7 +12,7 @@ import { api } from '../dataConnection/apiRequests.js';
 
 export default function SignUpScreen1() {
     const navigation = useNavigation();
-    const { isAuthenticated, loadStoredData, isRegistrationComplete } = useAuth();
+    const { isAuthenticated, loadStoredData, isRegistrationComplete, user, login } = useAuth();
     const [formData, setFormData] = useState({
         email: ''
     });
@@ -27,19 +27,59 @@ export default function SignUpScreen1() {
 
     useEffect(() => {
         const checkAuth = async () => {
-            await loadStoredData();            
-            if (isAuthenticated) {
-                if (isRegistrationComplete) {
-                    navigation.replace('Matches');
-                } else {
-                    navigation.replace('SignUp3');
+            
+            await loadStoredData();
+            setTimeout(async () => {
+                console.log(user.email, user.password);
+                if (isAuthenticated) {
+                    const response2 = await CheckForUser(user.email, user.password);
+                    const data = await response2.json();
+
+                    if (!response2.ok) {
+                        if(response2.status == 403){}
+                        if (response2.status === 401) {
+                            setError(data.message || 'Wrong email or password');
+                        } else {
+                            setError('Something went wrong');
+                        }
+                        return;
+                    }
+                   
+                    login({...data.user, password: user.password}, data.access_token);
+               
+                    if (isRegistrationComplete) {
+                        navigation.replace('Matches');
+                    } else {
+                        navigation.replace('SignUp3');
+                    }
                 }
-            }
+               
+              }, 1000);             
+            
         };
         
         checkAuth();
     }, [isAuthenticated]);
+    
+    const CheckForUser = async (email, password) => {
+        try {
+            const response = await fetch(`${API_URL}/auth/login`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    email: email,
+                    password: password,
 
+                })
+            });
+            return response;
+        } catch (error) {
+            console.error('Error :', error);
+            throw error;
+        }
+    };
     const handleFocus = () => {
         setIsFocused(true);
         setPlaceholderText("Email");

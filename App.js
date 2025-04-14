@@ -8,7 +8,7 @@ import SignUpScreen2 from './screens/SignUpScreen2';
 import SignUpScreen3 from './screens/SighUpScreen3/SignUpScreen3';
 import ForgotPasswordScreen from './screens/ForgotPasswordScreen';
 import { AuthProvider } from './dataConnection/AuthContext';
-import MatchesScreen from './screens/MatchesScreen';
+import MatchesScreen from './screens/MathesScreen/MatchesScreen';
 import MatchDetailsScreen from './screens/MatchDetails/MatchDetailsScreen';
 import UserBetsScreen from './screens/UserBetsScreen';
 
