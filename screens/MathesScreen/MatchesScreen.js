@@ -10,18 +10,64 @@ import { Ionicons } from '@expo/vector-icons';
 import { API_URL, PANDASCORE_TOKEN } from '@env';
 import MatchPlace from './MatchPlace';
 import { format, addDays, startOfWeek, endOfWeek } from 'date-fns';
+import React from 'react';
+
 // Карта соответствия игр и их изображений
 const gameImages = {
-    'csgo': require('../../assets/games/csgo.png'),
-    'leage-of-legends': require('../../assets/games/leage-of-legends.png'),
-    'valorant': require('../../assets/games/valorant.png'),
-    //   'mlbb': require('../assets/games/mlbb.png'),
-    //   'pubg': require('../assets/games/pubg.png'),
-    //   'r6siege': require('../assets/games/r6siege.png'),
-    //   'rocket-league': require('../assets/games/rocket-league.png'),
-    //   'overwatch': require('../assets/games/overwatch.png'),
-    'default': require('../../assets/games/unknown.png'),
+    'default': 'https://dimaf.edu.andarrr.co.uk/api/upload/default.webp',
 };
+
+// Компонент для отображения игры
+const GameItem = React.memo(({ item, isSelected, onSelect, gameImagesCache, setGameImagesCache }) => {
+    const [imageSource, setImageSource] = useState(gameImages.default);
+
+    const getGameImage = async (slug) => {
+        if (gameImagesCache[slug]) {
+            return gameImagesCache[slug];
+        }
+
+        try {
+            const imageUrl = `https://dimaf.edu.andarrr.co.uk/api/upload/${slug}.webp`;
+            const response = await fetch(imageUrl);
+            
+            if (response.ok) {
+                setGameImagesCache(prev => ({
+                    ...prev,
+                    [slug]: imageUrl
+                }));
+                return imageUrl;
+            } else {
+                console.log(`Не удалось загрузить изображение для ${slug}`);
+                return gameImages.default;
+            }
+        } catch (error) {
+            console.error(`Ошибка при загрузке изображения для ${slug}:`, error);
+            return gameImages.default;
+        }
+    };
+
+    useEffect(() => {
+        getGameImage(item.slug).then(url => {
+            setImageSource(url);
+        });
+    }, [item.slug]);
+
+    return (
+        <TouchableOpacity
+            onPress={() => onSelect(item)}
+            className={`items-center mx-2 p-2 ${isSelected ? 'bg-primary' : 'bg-gray-800'} flex-row`}
+        >
+            <Image
+                source={{ uri: imageSource }}
+                className="w-10 h-10 mr-2 "
+                resizeMode="contain"
+            />
+            <Text className="text-xs text-center text-white" numberOfLines={1}>
+                {item.name}
+            </Text>
+        </TouchableOpacity>
+    );
+});
 
 export default function MatchesScreen() {
     const { user, token, logout, isAuthenticated } = useAuth();
@@ -30,7 +76,7 @@ export default function MatchesScreen() {
     const [games, setGames] = useState([]);
     const [selectedGame, setSelectedGame] = useState(null);
     const navigation = useNavigation();
-    const [sortOrder, setSortOrder] = useState('asc');
+    const [sortOrder, setSortOrder] = useState('desc');
     const [isLoading, setIsLoading] = useState(true);
     const [isRefreshing, setIsRefreshing] = useState(false);
     const [error, setError] = useState(null);
@@ -41,6 +87,7 @@ export default function MatchesScreen() {
     const flatListRef = useRef(null);
     const refreshIntervalRef = useRef(null);
     const [selectedPeriod, setSelectedPeriod] = useState('today');
+    const [gameImagesCache, setGameImagesCache] = useState({});
 
     // Получение списка игр из PandaScore API
     const fetchGames = async () => {
@@ -90,17 +137,20 @@ export default function MatchesScreen() {
 
     const getDateRange = (period) => {
         const today = new Date();
+        const tomorrow = addDays(today, 1);
+        const aftertomorrow = addDays(today, 2);
+
         switch (period) {
             case 'today':
                 return {
                     from: format(today, 'yyyy-MM-dd'),
-                    to: format(today, 'yyyy-MM-dd')
+                    to: format(tomorrow, 'yyyy-MM-dd')
                 };
             case 'tomorrow':
-                const tomorrow = addDays(today, 1);
+
                 return {
                     from: format(tomorrow, 'yyyy-MM-dd'),
-                    to: format(tomorrow, 'yyyy-MM-dd')
+                    to: format(aftertomorrow, 'yyyy-MM-dd')
                 };
             case 'week':
                 return {
@@ -109,7 +159,7 @@ export default function MatchesScreen() {
                 };
             default:
                 return {
-                    from: format(today, 'yyyy-MM-dd'),
+                    from: format(yesterday, 'yyyy-MM-dd'),
                     to: format(today, 'yyyy-MM-dd')
                 };
         }
@@ -129,7 +179,7 @@ export default function MatchesScreen() {
 
             const dateRange = getDateRange(selectedPeriod);
             const response = await get(
-                `/match/matches/${selectedGame ? `${selectedGame.slug}` : ''}?page=${pageNum}&perPage=10&filter=%7B%7D&order=DESC&sort=time&from=${dateRange.from}&to=${dateRange.to}`
+                `/match/matches/${selectedGame ? `${selectedGame.slug}` : ''}?page=${pageNum}&perPage=10&filter=%7B%7D&order=asc&sort=time&from=${dateRange.from}&to=${dateRange.to}&upcoming=true`
             );
             let filteredMatches = response.data;
 
@@ -222,7 +272,7 @@ export default function MatchesScreen() {
         const sorted = [...matches].sort((a, b) => {
             const dateA = new Date(a.date);
             const dateB = new Date(b.date);
-            return sortOrder === 'asc' ? dateA - dateB : dateB - dateA;
+            return sortOrder === 'desc' ? dateA - dateB : dateB - dateA;
         });
         setMatches(sorted);
         setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
@@ -240,22 +290,14 @@ export default function MatchesScreen() {
 
     const renderGameItem = ({ item }) => {
         const isSelected = selectedGame && selectedGame.id === item.id;
-        const imageSource = gameImages[item.slug] || gameImages.default;
-
         return (
-            <TouchableOpacity
-                onPress={() => handleGameSelect(item)}
-                className={`items-center mx-2 p-2 rounded-lg ${isSelected ? 'bg-primary' : 'bg-gray-800'}`}
-            >
-                <Image
-                    source={imageSource}
-                    className="w-12 h-12 mb-1 rounded-full"
-                    resizeMode="contain"
-                />
-                <Text className="text-xs text-center text-white" numberOfLines={1}>
-                    {item.name}
-                </Text>
-            </TouchableOpacity>
+            <GameItem
+                item={item}
+                isSelected={isSelected}
+                onSelect={handleGameSelect}
+                gameImagesCache={gameImagesCache}
+                setGameImagesCache={setGameImagesCache}
+            />
         );
     };
 
@@ -269,7 +311,6 @@ export default function MatchesScreen() {
         );
     };
 
-    // Компонент для отображения индикатора загрузки внизу списка
     const renderFooter = () => {
         if (!isLoadingMore) return null;
 
