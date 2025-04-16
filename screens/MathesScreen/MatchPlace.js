@@ -28,10 +28,16 @@ const MatchPlace = ({ match, userBets, onMatchPress }) => {
         } else if (match.status === 'finished') {
             statusText = 'Finished';
             statusColor = 'text-green-600';
-        } else if (match.status != 'canceled') {
+        } else if (match.status === 'canceled') {
             statusText = 'Canceled';
             statusColor = 'text-red-900';
-        } else if (match.status !== 'not_started') {
+        } else if (match.status === 'not_started') {
+           // console.log(diffMinutes);
+
+            statusText = 'Not started';
+            statusColor = 'text-white';
+        } else {
+            console.log("wrong status"+match.status)
             statusText = match.status.replace('_', ' ');
             statusColor = 'text-red-400';
         }
@@ -59,7 +65,7 @@ const MatchPlace = ({ match, userBets, onMatchPress }) => {
 
     const hasBetOnTeamA = hasBetOnMatch(match.id, match.teamAId);
     const hasBetOnTeamB = hasBetOnMatch(match.id, match.teamBId);
-    const iconH = '20px';
+    const iconH = '35px';
     return (
         <TouchableOpacity
             onPress={() => onMatchPress(match.id)}
@@ -86,11 +92,11 @@ const MatchPlace = ({ match, userBets, onMatchPress }) => {
                 <View className="flex-row items-center justify-between mb-3">
                     {/* Команда A */}
                     <View className={`flex-1 flex-row justify-between items-center p-3 rounded-lg ${hasBetOnTeamA ? 'border-2 border-blue-500' : 'border border-gray-600'}`}>
-                        <Text className="text-sm text-theme-primary max-w-[90px] text-center">{match.teamA}</Text>
+                        <Text className="text-[12px] text-theme-primary max-w-[80px] text-center">{match.teamA}</Text>
                         <View className="items-center ml-2">
                             <Image
                                 source={require('../../assets/games/swords.png')}
-                                className={`w-[${iconH}] h-[${iconH}] `}
+                                className={`w-[${iconH}] h-[${iconH}]`}
                                 resizeMode="contain"
                             />
                         </View>
@@ -98,7 +104,7 @@ const MatchPlace = ({ match, userBets, onMatchPress }) => {
 
                     {/* VS */}
                     <View className="mx-2">
-                        <Text className="text-xltext-gray-100">VS</Text>
+                        <Text className="text-xl text-gray-100">VS</Text>
                     </View>
 
                     {/* Команда B */}
@@ -108,19 +114,22 @@ const MatchPlace = ({ match, userBets, onMatchPress }) => {
                             className={`w-[${iconH}] h-[${iconH}] mb-1`}
                             resizeMode="contain"
                         />
-                        <Text className="ml-2 text-sm text-theme-primary max-w-[90px] text-center">{match.teamB}</Text>
+                        <Text className="ml-2 text-[12px] text-theme-primary max-w-[90px] text-center">{match.teamB}</Text>
                     </View>
                 </View>
 
                 {/* Время до матча */}
                 <View className="items-center">
-                    <View className="flex-row items-center px-4 py-2 bg-gray-700 rounded-lg">
-                        <Ionicons name="time-outline" size={16} color="white" />
+                    <View className="flex-row items-center px-3 py-2 bg-gray-700 rounded-lg">
+                        <View className="mt-[5px] mr-1">
+                            <Ionicons name="time-outline" size={16} color="white" />
+                        </View>
                         {renderTimeOrStatus(match)}
+                    </View>
                 </View>
-            </View>
 
-            {/* Статус матча */}
+
+            {/* Статус матча
             <View className="flex-row items-center justify-between mt-2">
                 <Text className={`text-sm ${match.status === 'waiting' ? 'text-yellow-400' :
                     match.status === 'finished' ? 'text-green-400' :
@@ -133,7 +142,7 @@ const MatchPlace = ({ match, userBets, onMatchPress }) => {
                         Winner: {match.winner}
                     </Text>
                 )}
-            </View>
+            </View> */}
         </View>
         </TouchableOpacity >
     );

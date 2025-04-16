@@ -17,6 +17,16 @@ const gameImages = {
     'default': 'https://dimaf.edu.andarrr.co.uk/api/upload/default.webp',
 };
 
+// Маппинг названий игр для отображения
+const gameDisplayNames = {
+    'Counter-Strike': 'CS:GO',
+    'cs-go': 'CS:GO',
+    'kog': 'King of Glory',
+    'league-of-legends': 'LoL',
+    'starcraft-2': 'SC2',
+    'valorant': 'Valorant'
+};
+
 // Компонент для отображения игры
 const GameItem = React.memo(({ item, isSelected, onSelect, gameImagesCache, setGameImagesCache }) => {
     const [imageSource, setImageSource] = useState(gameImages.default);
@@ -47,10 +57,10 @@ const GameItem = React.memo(({ item, isSelected, onSelect, gameImagesCache, setG
     };
 
     useEffect(() => {
-        getGameImage(item.slug).then(url => {
+        getGameImage(item).then(url => {
             setImageSource(url);
         });
-    }, [item.slug]);
+    }, [item]);
 
     return (
         <TouchableOpacity
@@ -59,11 +69,11 @@ const GameItem = React.memo(({ item, isSelected, onSelect, gameImagesCache, setG
         >
             <Image
                 source={{ uri: imageSource }}
-                className="w-10 h-10 mr-2 "
+                className="w-10 h-10 mr-2"
                 resizeMode="contain"
             />
             <Text className="text-xs text-center text-white" numberOfLines={1}>
-                {item.name}
+                {gameDisplayNames[item] || item}
             </Text>
         </TouchableOpacity>
     );
@@ -88,36 +98,52 @@ export default function MatchesScreen() {
     const refreshIntervalRef = useRef(null);
     const [selectedPeriod, setSelectedPeriod] = useState('today');
     const [gameImagesCache, setGameImagesCache] = useState({});
+    const [isInitialLoading, setIsInitialLoading] = useState(true);
 
-    // Получение списка игр из PandaScore API
     const fetchGames = async () => {
         try {
-            console.log('Fetching games from PandaScore API');
-            const response = await fetch('https://api.pandascore.co/videogames', {
-                headers: {
-                    'Authorization': `Bearer ${PANDASCORE_TOKEN}`
+            console.log('Fetching games from API');
+            const response = await get('/match/active-sport-types');
+            console.log(response);
+            console.log("RESP");
+            
+            if (Array.isArray(response)) {
+                console.log(`Fetched ${response.length} games from API`);
+                setGames(response);
+
+                if (response.length > 0 && !selectedGame) {
+                    setSelectedGame(response[0]);
                 }
-            });
-
-            if (!response.ok) {
-                throw new Error('Failed to fetch games');
-            }
-
-            const data = await response.json();
-            console.log(`Fetched ${data.length} games from PandaScore API`);
-            setGames(data);
-
-            // Устанавливаем первую игру как выбранную по умолчанию
-            if (data.length > 0 && !selectedGame) {
-                setSelectedGame(data[0]);
+            } else {
+                console.error('Response is not an array:', response);
+                setGames([]);
             }
         } catch (error) {
             console.error('Error fetching games:', error);
+            setGames([]);
         }
     };
+    const preloadGameImages = async (gameSlugs) => {
+        const imagePromises = gameSlugs.map(async (slug) => {
+            try {
+                const imageUrl = `https://dimaf.edu.andarrr.co.uk/api/upload/${slug}.webp`;
+                const response = await fetch(imageUrl);
+                
+                if (response.ok) {
+                    setGameImagesCache(prev => ({
+                        ...prev,
+                        [slug]: imageUrl
+                    }));
+                }
+            } catch (error) {
+                console.error(`Ошибка при загрузке изображения для ${slug}:`, error);
+            }
+        });
 
-    // Получение ставок пользователя
-    const fetchUserBets = async () => {
+        await Promise.all(imagePromises);
+    };
+
+     const fetchUserBets = async () => {
         if (!user || !user.id) return;
 
         try {
@@ -132,6 +158,45 @@ export default function MatchesScreen() {
             setUserBets(response.data ?? []);
         } catch (error) {
             console.error('Error fetching user bets:', error);
+        }
+    };
+
+
+    const initialLoad = async () => {
+        try {
+            setIsInitialLoading(true);
+            setError(null);
+
+            // Загружаем список игр
+            const gamesResponse = await get('/match/active-sport-types');
+            if (!Array.isArray(gamesResponse)) {
+                throw new Error('Invalid games response');
+            }
+            setGames(gamesResponse);
+
+            // Загружаем ставки пользователя
+            if (user && user.id) {
+                const betsResponse = await get(`/bet/betByUserId/${user.id}`);
+                setUserBets(betsResponse.data ?? []);
+            }
+
+            // Загружаем первую страницу матчей
+            const dateRange = getDateRange(selectedPeriod);
+            const matchesResponse = await get(
+                `/match/matches/${gamesResponse[0] ? `${gamesResponse[0]}` : ''}?page=1&perPage=10&filter=%7B%7D&order=asc&sort=time&from=${dateRange.from}&to=${dateRange.to}&upcoming=true`
+            );
+            setMatches(matchesResponse.data);
+            setSelectedGame(gamesResponse[0]);
+
+            // Предзагружаем изображения игр
+            await preloadGameImages(gamesResponse);
+
+        } catch (error) {
+            console.error('Error during initial load:', error);
+            setError('Failed to load initial data. Please try again.');
+        } finally {
+            setIsInitialLoading(false);
+            setIsLoading(false);
         }
     };
 
@@ -165,7 +230,6 @@ export default function MatchesScreen() {
         }
     };
 
-    // Обновляем fetchMatches для использования периода
     const fetchMatches = async (pageNum = 1, shouldRefresh = false) => {
         try {
             if (pageNum === 1) {
@@ -179,7 +243,7 @@ export default function MatchesScreen() {
 
             const dateRange = getDateRange(selectedPeriod);
             const response = await get(
-                `/match/matches/${selectedGame ? `${selectedGame.slug}` : ''}?page=${pageNum}&perPage=10&filter=%7B%7D&order=asc&sort=time&from=${dateRange.from}&to=${dateRange.to}&upcoming=true`
+                `/match/matches/${selectedGame ? `${selectedGame}` : ''}?page=${pageNum}&perPage=10&filter=%7B%7D&order=asc&sort=time&from=${dateRange.from}&to=${dateRange.to}&upcoming=true`
             );
             let filteredMatches = response.data;
 
@@ -210,13 +274,12 @@ export default function MatchesScreen() {
         }
     };
 
-    // Обработчик обновления (pull-to-refresh)
     const handleRefresh = useCallback(() => {
         setIsRefreshing(true);
         setPage(1);
         fetchMatches(1, true);
         fetchUserBets();
-    }, [selectedGame]);
+    }, [selectedGame, selectedPeriod]);
 
     // Обработчик загрузки дополнительных матчей
     const handleLoadMore = () => {
@@ -243,7 +306,7 @@ export default function MatchesScreen() {
                 clearInterval(refreshIntervalRef.current);
             }
         };
-    }, [selectedGame, page]);
+    }, [selectedGame, page, selectedPeriod]);
 
     useEffect(() => {
         if (!isAuthenticated || !token) {
@@ -252,8 +315,7 @@ export default function MatchesScreen() {
             return;
         }
 
-        fetchGames();
-        fetchUserBets();
+        initialLoad();
     }, [isAuthenticated, token]);
 
     useEffect(() => {
@@ -289,7 +351,7 @@ export default function MatchesScreen() {
     };
 
     const renderGameItem = ({ item }) => {
-        const isSelected = selectedGame && selectedGame.id === item.id;
+        const isSelected = selectedGame === item;
         return (
             <GameItem
                 item={item}
@@ -359,66 +421,75 @@ export default function MatchesScreen() {
         <SafeAreaView className="flex-1 bg-theme-accent">
             <Header name="Matches" onSort={handleSort} type="log-out" />
 
-            {/* Горизонтальный список игр */}
-            <View className="py-2 bg-gray-900">
-                <ScrollView
-                    horizontal
-                    showsHorizontalScrollIndicator={false}
-                    contentContainerStyle={{ paddingHorizontal: 8 }}
-                >
-                    {games.map(game => (
-                        <View key={game.id}>
-                            {renderGameItem({ item: game })}
-                        </View>
-                    ))}
-                </ScrollView>
-            </View>
-
-            {/* Селектор периода */}
-            {renderPeriodSelector()}
-
-            {isLoading ? (
+            {isInitialLoading ? (
                 <View className="items-center justify-center flex-1">
                     <ActivityIndicator size="large" color="#FFFFFF" />
-                    <Text className="mt-4 text-theme-primary">Loading matches...</Text>
-                </View>
-            ) : error ? (
-                <View className="items-center justify-center flex-1 p-4">
-                    <Text className="mb-4 text-center text-red-500">{error}</Text>
-                    <TouchableOpacity
-                        className="px-4 py-2 rounded-lg bg-primary"
-                        onPress={() => {
-                            setIsLoading(true);
-                            setError(null);
-                            fetchMatches(1, true);
-                        }}
-                    >
-                        <Text className="text-white">Try Again</Text>
-                    </TouchableOpacity>
+                    <Text className="mt-4 text-theme-primary">Loading data...</Text>
                 </View>
             ) : (
-                <FlatList
-                    ref={flatListRef}
-                    data={matches}
-                    renderItem={renderMatchItem}
-                    keyExtractor={(item) => item.id.toString()}
-                    contentContainerStyle={{ padding: 16 }}
-                    onEndReached={handleLoadMore}
-                    onEndReachedThreshold={0.5}
-                    ListFooterComponent={renderFooter}
-                    refreshControl={
-                        <RefreshControl
-                            refreshing={isRefreshing}
-                            onRefresh={handleRefresh}
-                            colors={['#0000ff']}
-                        />
-                    }
-                    ListEmptyComponent={
-                        <View className="items-center justify-center flex-1 p-4">
-                            <Text className="text-gray-500">No matches found for {selectedGame?.name || 'selected game'}</Text>
+                <>
+                    {/* Горизонтальный список игр */}
+                    <View className="py-2 bg-gray-900">
+                        <ScrollView
+                            horizontal
+                            showsHorizontalScrollIndicator={false}
+                            contentContainerStyle={{ paddingHorizontal: 8 }}
+                        >
+                            {games.map(game => (
+                                <View key={game}>
+                                    {renderGameItem({ item: game })}
+                                </View>
+                            ))}
+                        </ScrollView>
+                    </View>
+
+                    {/* Селектор периода */}
+                    {renderPeriodSelector()}
+
+                    {isLoading ? (
+                        <View className="items-center justify-center flex-1">
+                            <ActivityIndicator size="large" color="#FFFFFF" />
+                            <Text className="mt-4 text-theme-primary">Loading matches...</Text>
                         </View>
-                    }
-                />
+                    ) : error ? (
+                        <View className="items-center justify-center flex-1 p-4">
+                            <Text className="mb-4 text-center text-red-500">{error}</Text>
+                            <TouchableOpacity
+                                className="px-4 py-2 rounded-lg bg-primary"
+                                onPress={() => {
+                                    setIsLoading(true);
+                                    setError(null);
+                                    fetchMatches(1, true);
+                                }}
+                            >
+                                <Text className="text-white">Try Again</Text>
+                            </TouchableOpacity>
+                        </View>
+                    ) : (
+                        <FlatList
+                            ref={flatListRef}
+                            data={matches}
+                            renderItem={renderMatchItem}
+                            keyExtractor={(item) => item.id.toString()}
+                            contentContainerStyle={{ padding: 16 }}
+                            onEndReached={handleLoadMore}
+                            onEndReachedThreshold={0.5}
+                            ListFooterComponent={renderFooter}
+                            refreshControl={
+                                <RefreshControl
+                                    refreshing={isRefreshing}
+                                    onRefresh={handleRefresh}
+                                    colors={['#0000ff']}
+                                />
+                            }
+                            ListEmptyComponent={
+                                <View className="items-center justify-center flex-1 p-4">
+                                    <Text className="text-gray-500">No matches found for {selectedGame?.name || 'selected game'}</Text>
+                                </View>
+                            }
+                        />
+                    )}
+                </>
             )}
             <BottomNav />
         </SafeAreaView>
