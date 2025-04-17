@@ -5,6 +5,7 @@ export const handleBet = async (betAmount, selectedTeam, user, token, matchId, u
         setError('Please enter a valid amount');
         return;
     }
+    
     if (amount > user.money) {
         setError('Not enough money');
         return;

@@ -1,5 +1,5 @@
 import { useAuth } from '../../dataConnection/AuthContext';
-import { View, Text, FlatList, TouchableOpacity, ActivityIndicator, Image, ScrollView, RefreshControl } from 'react-native';
+import { View, Text, FlatList, TouchableOpacity, ActivityIndicator, Image, ScrollView, RefreshControl, Modal } from 'react-native';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { api } from '../../dataConnection/apiRequests';
 import Header from '../components/Header';
@@ -11,13 +11,13 @@ import { API_URL, PANDASCORE_TOKEN } from '@env';
 import MatchPlace from './MatchPlace';
 import { format, addDays, startOfWeek, endOfWeek } from 'date-fns';
 import React from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { handleBet } from './handleBet';
 
-// Карта соответствия игр и их изображений
 const gameImages = {
     'default': 'https://dimaf.edu.andarrr.co.uk/api/upload/default.webp',
 };
 
-// Маппинг названий игр для отображения
 const gameDisplayNames = {
     'Counter-Strike': 'CS:GO',
     'cs-go': 'CS:GO',
@@ -27,7 +27,6 @@ const gameDisplayNames = {
     'valorant': 'Valorant'
 };
 
-// Компонент для отображения игры
 const GameItem = React.memo(({ item, isSelected, onSelect, gameImagesCache, setGameImagesCache }) => {
     const [imageSource, setImageSource] = useState(gameImages.default);
 
@@ -51,7 +50,7 @@ const GameItem = React.memo(({ item, isSelected, onSelect, gameImagesCache, setG
                 return gameImages.default;
             }
         } catch (error) {
-            console.error(`Ошибка при загрузке изображения для ${slug}:`, error);
+            console.error(`Error in image${slug}:`, error);
             return gameImages.default;
         }
     };
@@ -80,7 +79,7 @@ const GameItem = React.memo(({ item, isSelected, onSelect, gameImagesCache, setG
 });
 
 export default function MatchesScreen() {
-    const { user, token, logout, isAuthenticated } = useAuth();
+    const { user, token, logout, isAuthenticated, updateUser } = useAuth();
     const { get } = api;
     const [matches, setMatches] = useState([]);
     const [games, setGames] = useState([]);
@@ -98,7 +97,36 @@ export default function MatchesScreen() {
     const refreshIntervalRef = useRef(null);
     const [selectedPeriod, setSelectedPeriod] = useState('today');
     const [gameImagesCache, setGameImagesCache] = useState({});
+    const [isCalculatorOpen, setIsCalculatorOpen] = useState(false);
+    const [selectedMatchIndex, setSelectedMatchIndex] = useState(null);
     const [isInitialLoading, setIsInitialLoading] = useState(true);
+    const [successBet, setSuccessBet] = useState(null);
+    const [showModal, setShowModal] = useState(false);
+    const [errorMessage, setErrorMessage] = useState('');
+    const [showErrorModal, setShowErrorModal] = useState(false);
+
+    const CheckForUser = async () => {
+        try {
+            const response = await fetch(`${API_URL}/auth/login`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    email: user.email,
+                    password: user.password,
+
+                })
+            });
+            const data = await response.json()
+            console.log("123");
+            console.log({money: data.user.money});
+            updateUser({money: data.user.money});
+        } catch (error) {
+            console.error('Error :', error);
+            throw error;
+        }
+    };
 
     const fetchGames = async () => {
         try {
@@ -134,9 +162,19 @@ export default function MatchesScreen() {
                         ...prev,
                         [slug]: imageUrl
                     }));
+                } else {
+                    console.log(`Не удалось загрузить изображение для ${slug}, статус: ${response.status}`);
+                    setGameImagesCache(prev => ({
+                        ...prev,
+                        [slug]: gameImages.default
+                    }));
                 }
             } catch (error) {
-                console.error(`Ошибка при загрузке изображения для ${slug}:`, error);
+                console.error(`Error in getting image ${slug}:`, error);
+                setGameImagesCache(prev => ({
+                    ...prev,
+                    [slug]: gameImages.default
+                }));
             }
         });
 
@@ -166,8 +204,9 @@ export default function MatchesScreen() {
         try {
             setIsInitialLoading(true);
             setError(null);
+            
+            api.init(token);
 
-            // Загружаем список игр
             const gamesResponse = await get('/match/active-sport-types');
             if (!Array.isArray(gamesResponse)) {
                 throw new Error('Invalid games response');
@@ -261,12 +300,14 @@ export default function MatchesScreen() {
             setPage(pageNum);
         } catch (error) {
             console.error('Error fetching matches:', error);
-            setError('Failed to load matches. Please try again.');
-
+            
             if (error.status === 401 || error.status === 403) {
                 logout();
                 navigation.replace('Login');
+                return;
             }
+            
+            setError('Failed to load matches. Please try again.');
         } finally {
             setIsLoading(false);
             setIsLoadingMore(false);
@@ -277,11 +318,13 @@ export default function MatchesScreen() {
     const handleRefresh = useCallback(() => {
         setIsRefreshing(true);
         setPage(1);
-        fetchMatches(1, true);
+        
+        seamlessUpdateMatches().finally(() => {
+            setIsRefreshing(false);
+        });
         fetchUserBets();
     }, [selectedGame, selectedPeriod]);
 
-    // Обработчик загрузки дополнительных матчей
     const handleLoadMore = () => {
         if (!isLoadingMore && hasMore) {
             const nextPage = page + 1;
@@ -294,11 +337,15 @@ export default function MatchesScreen() {
 
     // Настройка автоматического обновления данных
     useEffect(() => {
+        CheckForUser();
         // Обновляем данные каждую минуту
         refreshIntervalRef.current = setInterval(() => {
             console.log('Auto-refreshing matches data');
-            fetchMatches(page, true);
+            // Используем новую функцию для бесшовного обновления
+            seamlessUpdateMatches();
             fetchUserBets();
+            // Обновляем данные пользователя
+            CheckForUser();
         }, 60000); // 60000 мс = 1 минута
 
         return () => {
@@ -306,7 +353,73 @@ export default function MatchesScreen() {
                 clearInterval(refreshIntervalRef.current);
             }
         };
-    }, [selectedGame, page, selectedPeriod]);
+    }, [selectedGame, selectedPeriod]);
+
+    // Функция для бесшовного обновления матчей без сброса фокуса
+    const seamlessUpdateMatches = async () => {
+        try {
+            api.init(token);
+
+            const dateRange = getDateRange(selectedPeriod);
+            const response = await get(
+                `/match/matches/${selectedGame ? `${selectedGame}` : ''}?page=1&perPage=10&filter=%7B%7D&order=asc&sort=time&from=${dateRange.from}&to=${dateRange.to}&upcoming=true`
+            );
+            const newMatches = response.data;
+
+            // Обновляем матчи, сохраняя фокус и состояние калькулятора
+            setMatches(prevMatches => {
+                // Создаем карту существующих матчей для быстрого поиска
+                const existingMatchesMap = new Map();
+                prevMatches.forEach(match => {
+                    existingMatchesMap.set(match.id, match);
+                });
+
+                // Обновляем или добавляем новые матчи
+                const updatedMatches = newMatches.map(newMatch => {
+                    const existingMatch = existingMatchesMap.get(newMatch.id);
+                    if (existingMatch) {
+                        // Если матч существует, обновляем его, сохраняя некоторые поля
+                        return {
+                            ...newMatch,
+                            // Сохраняем пользовательские данные, если они есть
+                            userData: existingMatch.userData
+                        };
+                    } else {
+                        // Если это новый матч, добавляем его
+                        return newMatch;
+                    }
+                });
+
+                // Проверяем, есть ли матчи, которые нужно удалить
+                const newMatchesIds = new Set(newMatches.map(match => match.id));
+                const matchesToKeep = prevMatches.filter(match => newMatchesIds.has(match.id));
+
+                // Объединяем обновленные и сохраненные матчи
+                const finalMatches = [...updatedMatches];
+                
+                // Добавляем матчи, которых нет в новом списке, но они были в предыдущем
+                // и находятся после последнего матча в новом списке
+                if (newMatches.length > 0) {
+                    const lastNewMatchId = newMatches[newMatches.length - 1].id;
+                    const additionalMatches = matchesToKeep.filter(match => {
+                        const matchIndex = prevMatches.findIndex(m => m.id === match.id);
+                        const lastNewMatchIndex = prevMatches.findIndex(m => m.id === lastNewMatchId);
+                        return matchIndex > lastNewMatchIndex;
+                    });
+                    
+                    finalMatches.push(...additionalMatches);
+                }
+
+                return finalMatches;
+            });
+
+            // Обновляем информацию о наличии дополнительных страниц
+            setHasMore(newMatches.length === 10);
+        } catch (error) {
+            console.error('Error during seamless update:', error);
+            // Не показываем ошибку пользователю при автоматическом обновлении
+        }
+    };
 
     useEffect(() => {
         if (!isAuthenticated || !token) {
@@ -346,8 +459,82 @@ export default function MatchesScreen() {
         setSelectedGame(game);
     };
 
-    const handleMatchPress = (matchId) => {
-        navigation.navigate('MatchDetails', { matchId });
+    const handleMatchPress = (matchId, index) => {
+        if (isCalculatorOpen && selectedMatchIndex !== index) {
+            // Если калькулятор открыт на другом матче, закрываем его
+            setIsCalculatorOpen(false);
+            setSelectedMatchIndex(null);
+            return;
+        }
+
+        if (!isCalculatorOpen) {
+            // Открываем калькулятор
+            setSelectedMatchIndex(index);
+            setIsCalculatorOpen(true);
+            
+            if (flatListRef.current) {
+                flatListRef.current.scrollToIndex({
+                    index,
+                    animated: true,
+                    viewPosition: 0
+                });
+            }
+        }
+    };
+
+    const handleCalculatorClose = () => {
+        setIsCalculatorOpen(false);
+        setSelectedMatchIndex(null);
+        
+        // Очищаем сохраненные данные для выбранного матча
+        if (selectedMatchIndex !== null && matches[selectedMatchIndex]) {
+            const matchId = matches[selectedMatchIndex].id;
+            AsyncStorage.removeItem(`bet_calculator_${matchId}`);
+        }
+    };
+
+    const handlePlaceBet = async (betData) => {
+        try {
+            console.log('Placing bet:', betData);
+            
+            // Проверяем, достаточно ли денег у пользователя
+            if (betData.amount > user.money) {
+                setErrorMessage('Not enough money to place a bet');
+                setShowErrorModal(true);
+                return;
+            }
+            
+            // Используем функцию handleBet из handleBet.js
+            await handleBet(
+                betData.amount.toString(),
+                betData.teamId,
+                user,
+                token,
+                betData.matchId,
+                updateUser,
+                (errorMsg) => {
+                    setErrorMessage(errorMsg);
+                    setShowErrorModal(true);
+                },
+                setSuccessBet,
+                setShowModal,
+                matches.find(match => match.id === betData.matchId)
+            );
+            
+            // Обновляем список ставок пользователя
+            await fetchUserBets();
+            
+            // Обновляем данные пользователя
+            await CheckForUser();
+            
+            // Закрываем калькулятор
+            setIsCalculatorOpen(false);
+            setSelectedMatchIndex(null);
+        } catch (error) {
+            console.error('Error placing bet:', error);
+            setErrorMessage('Error happend in placing bet');
+            setShowErrorModal(true);
+        }
     };
 
     const renderGameItem = ({ item }) => {
@@ -363,12 +550,18 @@ export default function MatchesScreen() {
         );
     };
 
-    const renderMatchItem = ({ item }) => {
+    const renderMatchItem = ({ item, index }) => {
         return (
             <MatchPlace 
                 match={item}
                 userBets={userBets}
                 onMatchPress={handleMatchPress}
+                index={index}
+                isCalculatorOpen={isCalculatorOpen}
+                isSelected={selectedMatchIndex === index}
+                onCalculatorClose={handleCalculatorClose}
+                totalMatches={matches.length}
+                onPlaceBet={handlePlaceBet}
             />
         );
     };
@@ -419,7 +612,7 @@ export default function MatchesScreen() {
 
     return (
         <SafeAreaView className="flex-1 bg-theme-accent">
-            <Header name="Matches" onSort={handleSort} type="log-out" />
+            <Header name="Matches" onSort={handleSort} type="add-money" />
 
             {isInitialLoading ? (
                 <View className="items-center justify-center flex-1">
@@ -471,7 +664,10 @@ export default function MatchesScreen() {
                             data={matches}
                             renderItem={renderMatchItem}
                             keyExtractor={(item) => item.id.toString()}
-                            contentContainerStyle={{ padding: 16 }}
+                            contentContainerStyle={{ 
+                                padding: 16,
+                                paddingBottom: 500 // Добавляем дополнительное пространство в конце списка
+                            }}
                             onEndReached={handleLoadMore}
                             onEndReachedThreshold={0.5}
                             ListFooterComponent={renderFooter}
@@ -487,11 +683,70 @@ export default function MatchesScreen() {
                                     <Text className="text-gray-500">No matches found for {selectedGame?.name || 'selected game'}</Text>
                                 </View>
                             }
+                            onScrollToIndexFailed={(info) => {
+                                const wait = new Promise(resolve => setTimeout(resolve, 500));
+                                wait.then(() => {
+                                    if (flatListRef.current) {
+                                        flatListRef.current.scrollToIndex({
+                                            index: info.index,
+                                            animated: true
+                                        });
+                                    }
+                                });
+                            }}
+                            scrollEnabled={!isCalculatorOpen} // Блокируем прокрутку при открытом калькуляторе
                         />
                     )}
                 </>
             )}
             <BottomNav />
+            
+            {/* Модальное окно для отображения успешной ставки */}
+            <Modal
+                animationType="slide"
+                transparent={true}
+                visible={showModal}
+                onRequestClose={() => setShowModal(false)}
+            >
+                <View className="items-center justify-center flex-1 bg-black bg-opacity-50">
+                    <View className="w-4/5 p-6 bg-gray-800 rounded-lg">
+                        <Text className="mb-4 text-xl text-center text-white">Ставка успешно размещена!</Text>
+                        {successBet && (
+                            <View className="mb-4">
+                                <Text className="text-center text-white">Команда: {successBet.team}</Text>
+                                <Text className="text-center text-white">Сумма: {successBet.amount}</Text>
+                            </View>
+                        )}
+                        <TouchableOpacity
+                            className="p-3 bg-blue-500 rounded-lg"
+                            onPress={() => setShowModal(false)}
+                        >
+                            <Text className="text-center text-white">OK</Text>
+                        </TouchableOpacity>
+                    </View>
+                </View>
+            </Modal>
+            
+            {/* Модальное окно для отображения ошибок */}
+            <Modal
+                animationType="slide"
+                transparent={true}
+                visible={showErrorModal}
+                onRequestClose={() => setShowErrorModal(false)}
+            >
+                <View className="items-center justify-center flex-1 bg-black bg-opacity-50">
+                    <View className="w-4/5 p-6 bg-gray-800 rounded-lg">
+                        <Text className="mb-4 text-xl text-center text-red-500">Error</Text>
+                        <Text className="mb-4 text-center text-white">{errorMessage}</Text>
+                        <TouchableOpacity
+                            className="p-3 bg-red-500 rounded-lg"
+                            onPress={() => setShowErrorModal(false)}
+                        >
+                            <Text className="text-center text-white">OK</Text>
+                        </TouchableOpacity>
+                    </View>
+                </View>
+            </Modal>
         </SafeAreaView>
     );
 }
