@@ -6,7 +6,7 @@ import Header from '../components/Header';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import BottomNav from '../components/BottomNav';
-import { API_URL, PANDASCORE_TOKEN } from '@env';
+import { API_URL } from '@env';
 import MatchPlace from './components/MatchPlace/MatchPlace';
 import { format, addDays, startOfWeek, endOfWeek } from 'date-fns';
 import React from 'react';
