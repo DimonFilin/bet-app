@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, Image } from 'react-native';
 import { PANDASCORE_TOKEN } from '@env';
-import defaultTeamImage from '../../assets/games/game.png';
+import defaultTeamImage from '../../../../assets/games/game.png';
 const teamImageCache = {};
 
 const TeamDisplay = ({ teamId, teamName, hasBet, isLeft, isSelected, isCalculatorOpen }) => {
