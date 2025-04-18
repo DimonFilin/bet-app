@@ -10,7 +10,7 @@ import { useMatchAnimation } from './useMatchAnimation';
 const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, isSelected, onCalculatorClose, totalMatches, onPlaceBet }) => {
     const [selectedTeam, setSelectedTeam] = useState(null);
     const { isExpanded, setIsExpanded, getAnimationStyles } = useMatchAnimation(isSelected, isCalculatorOpen);
-    
+
     const handlePress = () => {
         if (isCalculatorOpen && !isSelected) return;
         if (isSelected && isCalculatorOpen) return;
@@ -59,10 +59,10 @@ const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, is
         <Animated.View style={{ transform: [{ translateY: animationStyles.translateY }] }}>
             <TouchableOpacity onPress={handlePress} className="mb-3">
                 <View className={`p-4 pb-0 mb-4 rounded-lg bg-theme-accent ${getBorderColor()}`}>
-                    <MatchHeader 
-                        match={match} 
-                        hasBetOnTeamA={hasBetOnTeamA} 
-                        hasBetOnTeamB={hasBetOnTeamB} 
+                    <MatchHeader
+                        match={match}
+                        hasBetOnTeamA={hasBetOnTeamA}
+                        hasBetOnTeamB={hasBetOnTeamB}
                     />
 
                     <TeamsSection
@@ -89,6 +89,10 @@ const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, is
                     <MatchTimeStatus match={match} />
                 </View>
             </TouchableOpacity>
+            {isCalculatorOpen && isSelected && (
+                <View style={{ height: 230 }} />
+            )}
+
         </Animated.View>
     );
 };

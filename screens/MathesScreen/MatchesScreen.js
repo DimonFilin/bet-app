@@ -12,70 +12,18 @@ import { format, addDays, startOfWeek, endOfWeek } from 'date-fns';
 import React from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { handleBet } from './handleBet';
-import defaultGameImage from '../../assets/games/game.png';
+import GameItem from './components/GameItem/GameItem';
+import PeriodSelector from './components/PeriodSelector/PeriodSelector';
+import BetModals from './components/Modals/BetModals';
 
+import defaultGameImage from '../../assets/games/game.png';
 const gameImages = {
     'default': defaultGameImage,
 };
 
-const gameDisplayNames = {
-    'Counter-Strike': 'CS:GO',
-    'cs-go': 'CS:GO',
-    'kog': 'King of Glory',
-    'league-of-legends': 'LoL',
-    'starcraft-2': 'SC2',
-    'valorant': 'Valorant'
-};
 
-const GameItem = React.memo(({ item, isSelected, onSelect, gameImagesCache, setGameImagesCache }) => {
-    const [imageSource, setImageSource] = useState(defaultGameImage);
 
-    const getGameImage = async (slug) => {
-        if (gameImagesCache[slug]) {
-            return gameImagesCache[slug];
-        }
 
-        try {
-            const imageUrl = `https://dimaf.edu.andarrr.co.uk/api/upload/${slug}.webp`;
-            const response = await fetch(imageUrl);
-            
-            if (response.ok) {
-                setGameImagesCache(prev => ({
-                    ...prev,
-                    [slug]: imageUrl
-                }));
-                return imageUrl;
-            } else {
-                return defaultGameImage;
-            }
-        } catch (error) {
-            console.error(`Error in image${slug}:`, error);
-            return defaultGameImage;
-        }
-    };
-
-    useEffect(() => {
-        getGameImage(item).then(url => {
-            setImageSource(url);
-        });
-    }, [item]);
-
-    return (
-        <TouchableOpacity
-            onPress={() => onSelect(item)}
-            className={`items-center mx-2 p-2  flex-row ${isSelected ? 'border-b-2 border-white pb-1' : 'pb-3'}`}
-        >
-            <Image
-                source={typeof imageSource === 'string' ? { uri: imageSource } : imageSource}
-                className="w-10 h-10 mr-2"
-                resizeMode="contain"
-            />
-            <Text className="text-xs text-center text-white" numberOfLines={1}>
-                {gameDisplayNames[item] || item}
-            </Text>
-        </TouchableOpacity>
-    );
-});
 
 export default function MatchesScreen() {
     const { user, token, logout, isAuthenticated, updateUser } = useAuth();
@@ -127,13 +75,11 @@ export default function MatchesScreen() {
 
     const fetchGames = async () => {
         try {
-            console.log('Fetching games from API');
+            //console.log('Fetching games from API');
             const response = await get('/match/active-sport-types');
-            console.log(response);
-            console.log("RESP");
             
             if (Array.isArray(response)) {
-                console.log(`Fetched ${response.length} games from API`);
+                //console.log(`Fetched ${response.length} games from API`);
                 setGames(response);
 
                 if (response.length > 0 && !selectedGame) {
@@ -292,14 +238,14 @@ export default function MatchesScreen() {
             );
             let filteredMatches = response.data;
 
-            console.log('Match data structure:', JSON.stringify(filteredMatches[0], null, 2));
-            console.log('Team IDs for first match:', {
-                teamAId: filteredMatches[0]?.teamAId,
-                teamBId: filteredMatches[0]?.teamBId,
-                teamA: filteredMatches[0]?.teamA,
-                teamB: filteredMatches[0]?.teamB
-            });
-            console.log(`Fetched ${filteredMatches.length} matches for page ${pageNum}`);
+            // console.log('Match data structure:', JSON.stringify(filteredMatches[0], null, 2));
+            // console.log('Team IDs for first match:', {
+            //     teamAId: filteredMatches[0]?.teamAId,
+            //     teamBId: filteredMatches[0]?.teamBId,
+            //     teamA: filteredMatches[0]?.teamA,
+            //     teamB: filteredMatches[0]?.teamB
+            // });
+            //console.log(`Fetched ${filteredMatches.length} matches for page ${pageNum}`);
 
             if (shouldRefresh) {
                 setMatches(filteredMatches);
@@ -341,17 +287,16 @@ export default function MatchesScreen() {
     const handleLoadMore = () => {
         if (!isLoadingMore && hasMore) {
             const nextPage = page + 1;
-            console.log(`Loading more matches, page ${nextPage}`);
+            //console.log(`Loading more matches, page ${nextPage}`);
             fetchMatches(nextPage);
             setPage(nextPage);
         }
     };
     
-
     useEffect(() => {
         CheckForUser();
         refreshIntervalRef.current = setInterval(() => {
-            console.log('Auto-refreshing matches data');
+            //console.log('Auto-refreshing matches data');
             seamlessUpdateMatches();
             fetchUserBets();
 
@@ -569,40 +514,6 @@ export default function MatchesScreen() {
         );
     };
 
-    const renderPeriodSelector = () => {
-        const periods = [
-            { id: 'today', label: 'Today' },
-            { id: 'tomorrow', label: 'Tomorrow' },
-            { id: 'week', label: 'This Week' }
-        ];
-
-        return (
-            <View className="flex-row justify-center mb-4">
-                <View className="flex-row overflow-hidden bg-black border border-blue-500 rounded-lg">
-                    {periods.map((period) => (
-                        <TouchableOpacity
-                            key={period.id}
-                            onPress={() => setSelectedPeriod(period.id)}
-                            className={`px-4 py-2 ${
-                                selectedPeriod === period.id
-                                    ? 'bg-blue-500'
-                                    : 'bg-black'
-                            }`}
-                        >
-                            <Text className={`text-sm ${
-                                selectedPeriod === period.id
-                                    ? 'text-white font-bold'
-                                    : 'text-white'
-                            }`}>
-                                {period.label}
-                            </Text>
-                        </TouchableOpacity>
-                    ))}
-                </View>
-            </View>
-        );
-    };
-
     return (
         <SafeAreaView className="flex-1 bg-theme-base">
             <Header name="Matches" onSort={handleSort} type="add-money" />
@@ -628,7 +539,10 @@ export default function MatchesScreen() {
                         </ScrollView>
                     </View>
 
-                    {renderPeriodSelector()}
+                    <PeriodSelector 
+                        selectedPeriod={selectedPeriod}
+                        onSelectPeriod={setSelectedPeriod}
+                    />
 
                     {isLoading ? (
                         <View className="items-center justify-center flex-1">
@@ -692,50 +606,14 @@ export default function MatchesScreen() {
             )}
             <BottomNav />
             
-            <Modal
-                animationType="slide"
-                transparent={true}
-                visible={showModal}
-                onRequestClose={() => setShowModal(false)}
-            >
-                <View className="items-center justify-center flex-1 bg-black bg-opacity-50">
-                    <View className="w-4/5 p-6 bg-gray-800 rounded-lg">
-                        <Text className="mb-4 text-xl text-center text-white">Bet successful!</Text>
-                        {successBet && (
-                            <View className="mb-4">
-                                <Text className="text-center text-white">Team: {successBet.team}</Text>
-                                <Text className="text-center text-white">Summ: {successBet.amount}</Text>
-                            </View>
-                        )}
-                        <TouchableOpacity
-                            className="p-3 bg-blue-500 rounded-lg"
-                            onPress={() => setShowModal(false)}
-                        >
-                            <Text className="text-center text-white">OK</Text>
-                        </TouchableOpacity>
-                    </View>
-                </View>
-            </Modal>
-        
-            <Modal
-                animationType="slide"
-                transparent={true}
-                visible={showErrorModal}
-                onRequestClose={() => setShowErrorModal(false)}
-            >
-                <View className="items-center justify-center flex-1 bg-black bg-opacity-50">
-                    <View className="w-4/5 p-6 bg-gray-800 rounded-lg">
-                        <Text className="mb-4 text-xl text-center text-red-500">Error</Text>
-                        <Text className="mb-4 text-center text-white">{errorMessage}</Text>
-                        <TouchableOpacity
-                            className="p-3 bg-red-500 rounded-lg"
-                            onPress={() => setShowErrorModal(false)}
-                        >
-                            <Text className="text-center text-white">OK</Text>
-                        </TouchableOpacity>
-                    </View>
-                </View>
-            </Modal>
+            <BetModals
+                showModal={showModal}
+                setShowModal={setShowModal}
+                showErrorModal={showErrorModal}
+                setShowErrorModal={setShowErrorModal}
+                successBet={successBet}
+                errorMessage={errorMessage}
+            />
         </SafeAreaView>
     );
 }

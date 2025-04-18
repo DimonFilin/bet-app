@@ -40,11 +40,10 @@ export default function BottomNav({ currentRoute }) {
 
     const handleTabPress = (tab) => {
         setSelectedTab(tab.name);
-        console.log(tab.name);
-        console.log(tab.route);
+        //console.log(tab.name);
+        //console.log(tab.route);
         navigation.replace(tab.route);
     };
-    console.log(selectedTab);
     
     return (
         <View className="absolute bottom-0 w-full">
