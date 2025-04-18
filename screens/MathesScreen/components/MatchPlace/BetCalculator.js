@@ -84,7 +84,7 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
         <View className="rounded-lg ">
             {internalSelectedTeam && (
                 <View className="flex-row justify-center mb-2">
-                    <Text className="text-lg text-center text-white">
+                    <Text className="text-sm text-center text-white">
                         {getSelectedTeamName()} wins
                     </Text>
                 </View>
