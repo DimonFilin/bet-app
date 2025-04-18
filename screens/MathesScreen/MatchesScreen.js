@@ -15,6 +15,23 @@ import { handleBet } from './handleBet';
 import GameItem from './components/GameItem/GameItem';
 import PeriodSelector from './components/PeriodSelector/PeriodSelector';
 import BetModals from './components/Modals/BetModals';
+import {
+    checkForUser,
+    fetchUserBets,
+    fetchGames,
+    preloadGameImages,
+    initialLoad,
+    getDateRange,
+    fetchMatches,
+    seamlessUpdateMatches,
+    handleRefresh,
+    handleLoadMore,
+    handleSort,
+    handleGameSelect,
+    handleMatchPress,
+    handleCalculatorClose,
+    handlePlaceBet
+} from './@MatchScreenParts';
 
 import defaultGameImage from '../../assets/games/game.png';
 const gameImages = {
@@ -52,255 +69,18 @@ export default function MatchesScreen() {
     const [errorMessage, setErrorMessage] = useState('');
     const [showErrorModal, setShowErrorModal] = useState(false);
 
-    const CheckForUser = async () => {
-        try {
-            const response = await fetch(`${API_URL}/auth/login`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    email: user.email,
-                    password: user.password,
-
-                })
-            });
-            const data = await response.json()
-            updateUser({money: data.user.money});
-        } catch (error) {
-            console.error('Error :', error);
-            throw error;
-        }
-    };
-
-    const fetchGames = async () => {
-        try {
-            //console.log('Fetching games from API');
-            const response = await get('/match/active-sport-types');
-            
-            if (Array.isArray(response)) {
-                //console.log(`Fetched ${response.length} games from API`);
-                setGames(response);
-
-                if (response.length > 0 && !selectedGame) {
-                    setSelectedGame(response[0]);
-                }
-            } else {
-                console.error('Response is not an array:', response);
-                setGames([]);
-            }
-        } catch (error) {
-            console.error('Error fetching games:', error);
-            setGames([]);
-        }
-    };
-    const preloadGameImages = async (gameSlugs) => {
-        const imagePromises = gameSlugs.map(async (slug) => {
-            try {
-                const imageUrl = `https://dimaf.edu.andarrr.co.uk/api/upload/${slug}.webp`;
-                const response = await fetch(imageUrl);
-                
-                if (response.ok) {
-                    setGameImagesCache(prev => ({
-                        ...prev,
-                        [slug]: imageUrl
-                    }));
-                } else {
-                    setGameImagesCache(prev => ({
-                        ...prev,
-                        [slug]: gameImages.default
-                    }));
-                }
-            } catch (error) {
-                console.error(`Error in getting image ${slug}:`, error);
-                setGameImagesCache(prev => ({
-                    ...prev,
-                    [slug]: gameImages.default
-                }));
-            }
-        });
-
-        await Promise.all(imagePromises);
-    };
-
-     const fetchUserBets = async () => {
-        if (!user || !user.id) {
-           return;
-        }
-
-        try {
-            api.init(token);
-            
-            const response = await get(`/bet/betByUserId/${user.id}`);
-            
-            if (response && Array.isArray(response)) {
-                setUserBets(response);
-            } else if (response && response.data && Array.isArray(response.data)) {
-                setUserBets(response.data);
-            } else {
-                console.log('No bets or wrong format', response);
-                setUserBets([]);
-            }
-        } catch (error) {
-            console.error('Error in bets:', error);
-            setUserBets([]);
-        }
-    };
-
-
-    const initialLoad = async () => {
-        try {
-            setIsInitialLoading(true);
-            setError(null);
-            
-            api.init(token);
-
-            const gamesResponse = await get('/match/active-sport-types');
-            if (!Array.isArray(gamesResponse)) {
-                throw new Error('Invalid games response');
-            }
-            setGames(gamesResponse);
-
-            if (user && user.id) {
-                const betsResponse = await get(`/bet/betByUserId/${user.id}`);
-                
-                if (betsResponse && Array.isArray(betsResponse)) {
-                    setUserBets(betsResponse);
-                } else if (betsResponse && betsResponse.data && Array.isArray(betsResponse.data)) {
-                    setUserBets(betsResponse.data);
-                } else {
-                    setUserBets([]);
-                }
-            }
-
-            const dateRange = getDateRange(selectedPeriod);
-            const matchesResponse = await get(
-                `/match/matches/${gamesResponse[0] ? `${gamesResponse[0]}` : ''}?page=1&perPage=10&filter=%7B%7D&order=asc&sort=time&from=${dateRange.from}&to=${dateRange.to}&upcoming=true`
-            );
-            setMatches(matchesResponse.data);
-            setSelectedGame(gamesResponse[0]);
-
-            await preloadGameImages(gamesResponse);
-
-        } catch (error) {
-            console.error('Error during initial load:', error);
-            setError('Failed to load initial data. Please try again.');
-        } finally {
-            setIsInitialLoading(false);
-            setIsLoading(false);
-        }
-    };
-
-    const getDateRange = (period) => {
-        const today = new Date();
-        const tomorrow = addDays(today, 1);
-        const aftertomorrow = addDays(today, 2);
-
-        switch (period) {
-            case 'today':
-                return {
-                    from: format(today, 'yyyy-MM-dd'),
-                    to: format(tomorrow, 'yyyy-MM-dd')
-                };
-            case 'tomorrow':
-
-                return {
-                    from: format(tomorrow, 'yyyy-MM-dd'),
-                    to: format(aftertomorrow, 'yyyy-MM-dd')
-                };
-            case 'week':
-                return {
-                    from: format(startOfWeek(today), 'yyyy-MM-dd'),
-                    to: format(endOfWeek(today), 'yyyy-MM-dd')
-                };
-            default:
-                return {
-                    from: format(yesterday, 'yyyy-MM-dd'),
-                    to: format(today, 'yyyy-MM-dd')
-                };
-        }
-    };
-
-    const fetchMatches = async (pageNum = 1, shouldRefresh = false) => {
-        try {
-            if (pageNum === 1) {
-                setIsLoading(true);
-            } else {
-                setIsLoadingMore(true);
-            }
-
-            setError(null);
-            api.init(token);
-
-            const dateRange = getDateRange(selectedPeriod);
-            const response = await get(
-                `/match/matches/${selectedGame ? `${selectedGame}` : ''}?page=${pageNum}&perPage=10&filter=%7B%7D&order=asc&sort=time&from=${dateRange.from}&to=${dateRange.to}&upcoming=true`
-            );
-            let filteredMatches = response.data;
-
-            // console.log('Match data structure:', JSON.stringify(filteredMatches[0], null, 2));
-            // console.log('Team IDs for first match:', {
-            //     teamAId: filteredMatches[0]?.teamAId,
-            //     teamBId: filteredMatches[0]?.teamBId,
-            //     teamA: filteredMatches[0]?.teamA,
-            //     teamB: filteredMatches[0]?.teamB
-            // });
-            //console.log(`Fetched ${filteredMatches.length} matches for page ${pageNum}`);
-
-            if (shouldRefresh) {
-                setMatches(filteredMatches);
-            } else if (pageNum === 1) {
-                setMatches(filteredMatches);
-            } else {
-                setMatches(prevMatches => [...prevMatches, ...filteredMatches]);
-            }
-
-            setHasMore(filteredMatches.length === 10);
-            setPage(pageNum);
-        } catch (error) {
-            console.error('Error fetching matches:', error);
-            
-            if (error.status === 401 || error.status === 403) {
-                logout();
-                navigation.replace('Login');
-                return;
-            }
-            
-            setError('Failed to load matches. Please try again.');
-        } finally {
-            setIsLoading(false);
-            setIsLoadingMore(false);
-            setIsRefreshing(false);
-        }
-    };
-
-    const handleRefresh = useCallback(() => {
-        setIsRefreshing(true);
-        setPage(1);
-        
-        seamlessUpdateMatches().finally(() => {
-            setIsRefreshing(false);
-        });
-        fetchUserBets();
-    }, [selectedGame, selectedPeriod]);
-
-    const handleLoadMore = () => {
-        if (!isLoadingMore && hasMore) {
-            const nextPage = page + 1;
-            //console.log(`Loading more matches, page ${nextPage}`);
-            fetchMatches(nextPage);
-            setPage(nextPage);
-        }
-    };
-    
     useEffect(() => {
-        CheckForUser();
+        checkForUser(user, updateUser);
         refreshIntervalRef.current = setInterval(() => {
-            //console.log('Auto-refreshing matches data');
-            seamlessUpdateMatches();
-            fetchUserBets();
-
-            CheckForUser();
+            seamlessUpdateMatches(
+                selectedGame,
+                selectedPeriod,
+                token,
+                setMatches,
+                setHasMore
+            );
+            fetchUserBets(user, token, setUserBets);
+            checkForUser(user, updateUser);
         }, 60000);
 
         return () => {
@@ -310,60 +90,6 @@ export default function MatchesScreen() {
         };
     }, [selectedGame, selectedPeriod]);
 
-    const seamlessUpdateMatches = async () => {
-        try {
-            api.init(token);
-
-            const dateRange = getDateRange(selectedPeriod);
-            const response = await get(
-                `/match/matches/${selectedGame ? `${selectedGame}` : ''}?page=1&perPage=10&filter=%7B%7D&order=asc&sort=time&from=${dateRange.from}&to=${dateRange.to}&upcoming=true`
-            );
-            const newMatches = response.data;
-
-            setMatches(prevMatches => {
-                const existingMatchesMap = new Map();
-                prevMatches.forEach(match => {
-                    existingMatchesMap.set(match.id, match);
-                });
-
-                const updatedMatches = newMatches.map(newMatch => {
-                    const existingMatch = existingMatchesMap.get(newMatch.id);
-                    if (existingMatch) {
-                        return {
-                            ...newMatch,
-                           userData: existingMatch.userData
-                        };
-                    } else {
-                       return newMatch;
-                    }
-                });
-
-                const newMatchesIds = new Set(newMatches.map(match => match.id));
-                const matchesToKeep = prevMatches.filter(match => newMatchesIds.has(match.id));
-
-                 const finalMatches = [...updatedMatches];
-                
-               if (newMatches.length > 0) {
-                    const lastNewMatchId = newMatches[newMatches.length - 1].id;
-                    const additionalMatches = matchesToKeep.filter(match => {
-                        const matchIndex = prevMatches.findIndex(m => m.id === match.id);
-                        const lastNewMatchIndex = prevMatches.findIndex(m => m.id === lastNewMatchId);
-                        return matchIndex > lastNewMatchIndex;
-                    });
-                    
-                    finalMatches.push(...additionalMatches);
-                }
-
-                return finalMatches;
-            });
-
-            
-            setHasMore(newMatches.length === 10);
-        } catch (error) {
-            console.error('Error during seamless update:', error);
-        }
-    };
-
     useEffect(() => {
         if (!isAuthenticated || !token) {
             console.log("User not authenticated, redirecting to login");
@@ -371,109 +97,63 @@ export default function MatchesScreen() {
             return;
         }
 
-        initialLoad();
+        initialLoad(
+            token,
+            user,
+            setGames,
+            setUserBets,
+            selectedPeriod,
+            setMatches,
+            setSelectedGame,
+            preloadGameImages,
+            setIsInitialLoading,
+            setIsLoading,
+            setError,
+            setGameImagesCache
+        );
     }, [isAuthenticated, token]);
 
     useEffect(() => {
         if (selectedGame) {
             setPage(1);
-            fetchMatches(1, true);
+            fetchMatches(
+                1,
+                true,
+                selectedGame,
+                selectedPeriod,
+                token,
+                setMatches,
+                setHasMore,
+                setPage,
+                setIsLoading,
+                setIsLoadingMore,
+                setIsRefreshing,
+                setError,
+                logout,
+                navigation
+            );
         }
     }, [selectedGame]);
 
     useEffect(() => {
         setPage(1);
-        fetchMatches(1, true);
+        fetchMatches(
+            1,
+            true,
+            selectedGame,
+            selectedPeriod,
+            token,
+            setMatches,
+            setHasMore,
+            setPage,
+            setIsLoading,
+            setIsLoadingMore,
+            setIsRefreshing,
+            setError,
+            logout,
+            navigation
+        );
     }, [selectedPeriod]);
-
-    const handleSort = () => {
-        const sorted = [...matches].sort((a, b) => {
-            const dateA = new Date(a.date);
-            const dateB = new Date(b.date);
-            return sortOrder === 'desc' ? dateA - dateB : dateB - dateA;
-        });
-        setMatches(sorted);
-        setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
-    };
-
-    
-
-    const handleGameSelect = (game) => {
-        setSelectedGame(game);
-    };
-
-    const handleMatchPress = (matchId, index) => {
-        if (isCalculatorOpen && selectedMatchIndex !== index) {
-            setIsCalculatorOpen(false);
-            setSelectedMatchIndex(null);
-            return;
-        }
-
-        if (!isCalculatorOpen) {
-            setSelectedMatchIndex(index);
-            setIsCalculatorOpen(true);
-            
-            if (flatListRef.current) {
-                flatListRef.current.scrollToIndex({
-                    index,
-                    animated: true,
-                    viewPosition: 0
-                });
-            }
-        }
-    };
-
-    const handleCalculatorClose = () => {
-        setIsCalculatorOpen(false);
-        setSelectedMatchIndex(null);
-        
-        if (selectedMatchIndex !== null && matches[selectedMatchIndex]) {
-            const matchId = matches[selectedMatchIndex].id;
-            AsyncStorage.removeItem(`bet_calculator_${matchId}`);
-        }
-    };
-
-    const handlePlaceBet = async (betData) => {
-        try {
-            if (betData.amount > user.money) {
-                setErrorMessage('Insufficient funds for placing bet');
-                setShowErrorModal(true);
-                return;
-            }
-            
-            await handleBet(
-                betData.amount.toString(),
-                betData.teamId,
-                user,
-                token,
-                betData.matchId,
-                updateUser,
-                (errorMsg) => {
-                    setErrorMessage(errorMsg);
-                    setShowErrorModal(true);
-                },
-                setSuccessBet,
-                setShowModal,
-                matches.find(match => match.id === betData.matchId)
-            );
-            
-            await fetchUserBets();
-            await CheckForUser();
-            
-            setIsCalculatorOpen(false);
-            setSelectedMatchIndex(null);
-            
-            setTimeout(async () => {
-                await fetchUserBets();
-                await CheckForUser();
-            }, 2000); 
-            
-        } catch (error) {
-            console.error('Error placing bet:', error);
-            setErrorMessage('An error occurred while placing bet');
-            setShowErrorModal(true);
-        }
-    };
 
     const renderGameItem = ({ item }) => {
         const isSelected = selectedGame === item;
@@ -481,7 +161,7 @@ export default function MatchesScreen() {
             <GameItem
                 item={item}
                 isSelected={isSelected}
-                onSelect={handleGameSelect}
+                onSelect={() => handleGameSelect(item, setSelectedGame)}
                 gameImagesCache={gameImagesCache}
                 setGameImagesCache={setGameImagesCache}
             />
@@ -493,13 +173,15 @@ export default function MatchesScreen() {
             <MatchPlace 
                 match={item}
                 userBets={userBets}
-                onMatchPress={handleMatchPress}
+                onMatchPress={() => handleMatchPress(item.id, index, isCalculatorOpen, selectedMatchIndex, setIsCalculatorOpen, setSelectedMatchIndex, flatListRef)}
                 index={index}
                 isCalculatorOpen={isCalculatorOpen}
                 isSelected={selectedMatchIndex === index}
-                onCalculatorClose={handleCalculatorClose}
+                onCalculatorClose={() => handleCalculatorClose(setIsCalculatorOpen, setSelectedMatchIndex, selectedMatchIndex, matches)}
                 totalMatches={matches.length}
-                onPlaceBet={handlePlaceBet}
+                onPlaceBet={(betData) =>
+                    handlePlaceBet(betData, user, token, updateUser, setErrorMessage, setShowErrorModal, setSuccessBet, setShowModal, matches,() => fetchUserBets(user, token, setUserBets), () =>checkForUser(user, updateUser), setIsCalculatorOpen, setSelectedMatchIndex)
+                }
             />
         );
     };
@@ -516,7 +198,7 @@ export default function MatchesScreen() {
 
     return (
         <SafeAreaView className="flex-1 bg-theme-base">
-            <Header name="Matches" onSort={handleSort} type="add-money" />
+            <Header name="Play" onSort={() => handleSort(matches, sortOrder, setMatches, setSortOrder)} type="add-money" />
 
             {isInitialLoading ? (
                 <View className="items-center justify-center flex-1">
@@ -557,7 +239,22 @@ export default function MatchesScreen() {
                                 onPress={() => {
                                     setIsLoading(true);
                                     setError(null);
-                                    fetchMatches(1, true);
+                                    fetchMatches(
+                                        1,
+                                        true,
+                                        selectedGame,
+                                        selectedPeriod,
+                                        token,
+                                        setMatches,
+                                        setHasMore,
+                                        setPage,
+                                        setIsLoading,
+                                        setIsLoadingMore,
+                                        setIsRefreshing,
+                                        setError,
+                                        logout,
+                                        navigation
+                                    );
                                 }}
                             >
                                 <Text className="text-white">Try Again</Text>
@@ -573,13 +270,47 @@ export default function MatchesScreen() {
                                 padding: 16,
                                 paddingBottom: 500 
                             }}
-                            onEndReached={handleLoadMore}
+                            onEndReached={() => handleLoadMore(
+                                isLoadingMore,
+                                hasMore,
+                                page,
+                                (nextPage) => fetchMatches(
+                                    nextPage,
+                                    false,
+                                    selectedGame,
+                                    selectedPeriod,
+                                    token,
+                                    setMatches,
+                                    setHasMore,
+                                    setPage,
+                                    setIsLoading,
+                                    setIsLoadingMore,
+                                    setIsRefreshing,
+                                    setError,
+                                    logout,
+                                    navigation
+                                ),
+                                setPage
+                            )}
                             onEndReachedThreshold={0.5}
                             ListFooterComponent={renderFooter}
                             refreshControl={
                                 <RefreshControl
                                     refreshing={isRefreshing}
-                                    onRefresh={handleRefresh}
+                                    onRefresh={() => handleRefresh(
+                                        setIsRefreshing,
+                                        setPage,
+                                        () => seamlessUpdateMatches(
+                                            selectedGame,
+                                            selectedPeriod,
+                                            token,
+                                            setMatches,
+                                            setHasMore
+                                        ),
+                                        fetchUserBets,
+                                        selectedGame,
+                                        selectedPeriod
+                                    )}
                                     colors={['#0000ff']}
                                 />
                             }

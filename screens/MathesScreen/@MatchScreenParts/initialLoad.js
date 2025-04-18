@@ -1,0 +1,57 @@
+import { api } from '../../../dataConnection/apiRequests';
+import { getDateRange } from './matchFunctions';
+export const initialLoad = async (
+    token,
+    user,
+    setGames,
+    setUserBets,
+    selectedPeriod,
+    setMatches,
+    setSelectedGame,
+    preloadGameImages,
+    setIsInitialLoading,
+    setIsLoading,
+    setError,
+    setGameImagesCache
+) => {
+    try {
+        setIsInitialLoading(true);
+        setError(null);
+        
+        api.init(token);
+
+        const gamesResponse = await api.get('/match/active-sport-types');
+        if (!Array.isArray(gamesResponse)) {
+            throw new Error('Invalid games response');
+        }
+        setGames(gamesResponse);
+
+        if (user && user.id) {
+            const betsResponse = await api.get(`/bet/betByUserId/${user.id}`);
+            
+            if (betsResponse && Array.isArray(betsResponse)) {
+                setUserBets(betsResponse);
+            } else if (betsResponse && betsResponse.data && Array.isArray(betsResponse.data)) {
+                setUserBets(betsResponse.data);
+            } else {
+                setUserBets([]);
+            }
+        }
+
+        const dateRange = getDateRange(selectedPeriod);
+        const matchesResponse = await api.get(
+            `/match/matches/${gamesResponse[0] ? `${gamesResponse[0]}` : ''}?page=1&perPage=10&filter=%7B%7D&order=asc&sort=time&from=${dateRange.from}&to=${dateRange.to}&upcoming=true`
+        );
+        setMatches(matchesResponse.data);
+        setSelectedGame(gamesResponse[0]);
+
+        await preloadGameImages(gamesResponse, setGameImagesCache);
+
+    } catch (error) {
+        console.error('Error during initial load:', error);
+        setError('Failed to load initial data. Please try again.');
+    } finally {
+        setIsInitialLoading(false);
+        setIsLoading(false);
+    }
+}; 
