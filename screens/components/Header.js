@@ -7,13 +7,13 @@ import { useEffect, useState, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { api } from '../../dataConnection/apiRequests';
 import { API_URL } from '@env';
+import moneyImage from '../../assets/games/money.png';
 
 export default function Header({ onSort, name, type = 'with-sort', top = -0.6 }) {
     const statusBarHeight = Platform.OS === 'android' ? StatusBar.currentHeight : 0;
     const navigation = useNavigation();
     const { user, updateUser, logout } = useAuth();
     const [money, setMoney] = useState(0);
-    const [imageUri, setImageUri] = useState(null);
 
     const fetchMoney = async () => {
         console.log("fetch Money");
@@ -46,7 +46,6 @@ export default function Header({ onSort, name, type = 'with-sort', top = -0.6 })
     const addMoney = async () => {
         try {
             const data = await api.put(`/user/user/${user.id}/add-money`, { sum: 10 });
-            // Обновляем данные пользователя после добавления денег
             await checkForUser();
             console.log(data);
         } catch (error) {
@@ -63,20 +62,11 @@ export default function Header({ onSort, name, type = 'with-sort', top = -0.6 })
         });
     };
     
-    const loadImage = async () => {
-        try {
-            setImageUri('https://dimaf.edu.andarrr.co.uk/api/upload/money.webp');
-        } catch (error) {
-            console.error('Error loading image:', error);
-        }
-    };
-    
     // Обновляем данные пользователя при фокусе на экране
     useFocusEffect(
         useCallback(() => {
             fetchMoney();
             checkForUser();
-            loadImage();
         }, [])
     );
     
@@ -107,13 +97,11 @@ export default function Header({ onSort, name, type = 'with-sort', top = -0.6 })
                 <View className="flex-row items-center">
                     <Text className="text-white">{money}gg</Text>
                     <TouchableOpacity onPress={addMoney} className="">
-                        {imageUri && (
-                            <Image
-                                source={{ uri: imageUri }}
-                                style={{ width: 34, height: 34, marginRight: 8 }}
-                                resizeMode="contain"
-                            />
-                        )}
+                        <Image
+                            source={moneyImage}
+                            style={{ width: 34, height: 34, marginRight: 8 }}
+                            resizeMode="contain"
+                        />
                     </TouchableOpacity>
                 </View>
             )}

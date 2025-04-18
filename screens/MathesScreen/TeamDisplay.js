@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, Image } from 'react-native';
 import { PANDASCORE_TOKEN } from '@env';
-
+import defaultTeamImage from '../../assets/games/game.png';
 const teamImageCache = {};
 
 const TeamDisplay = ({ teamId, teamName, hasBet, isLeft, isSelected, isCalculatorOpen }) => {
-    const [teamImage, setTeamImage] = useState('https://dimaf.edu.andarrr.co.uk/api/upload/swords.webp');
+    const [teamImage, setTeamImage] = useState(defaultTeamImage);
     const [isDefaultImage, setIsDefaultImage] = useState(true);
     const [isCustomImage, setIsCustomImage] = useState(false);
     const ICONH = 'h-[30px] w-[30px]';
@@ -72,7 +72,8 @@ const TeamDisplay = ({ teamId, teamName, hasBet, isLeft, isSelected, isCalculato
         if (isDefaultImage) {
             return (
                 <Image
-                    source={{ uri: teamImage }}
+                    
+                source={typeof teamImage === 'string' ? { uri: teamImage } : teamImage}
                     className={`${ICONH} ${right? 'mr-1': 'ml-2'}`}
                     resizeMode="contain"
                 />

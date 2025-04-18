@@ -12,9 +12,10 @@ import { format, addDays, startOfWeek, endOfWeek } from 'date-fns';
 import React from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { handleBet } from './handleBet';
+import defaultGameImage from '../../assets/games/game.png';
 
 const gameImages = {
-    'default': 'https://dimaf.edu.andarrr.co.uk/api/upload/default.webp',
+    'default': defaultGameImage,
 };
 
 const gameDisplayNames = {
@@ -27,7 +28,7 @@ const gameDisplayNames = {
 };
 
 const GameItem = React.memo(({ item, isSelected, onSelect, gameImagesCache, setGameImagesCache }) => {
-    const [imageSource, setImageSource] = useState(gameImages.default);
+    const [imageSource, setImageSource] = useState(defaultGameImage);
 
     const getGameImage = async (slug) => {
         if (gameImagesCache[slug]) {
@@ -45,11 +46,11 @@ const GameItem = React.memo(({ item, isSelected, onSelect, gameImagesCache, setG
                 }));
                 return imageUrl;
             } else {
-                return gameImages.default;
+                return defaultGameImage;
             }
         } catch (error) {
             console.error(`Error in image${slug}:`, error);
-            return gameImages.default;
+            return defaultGameImage;
         }
     };
 
@@ -65,7 +66,7 @@ const GameItem = React.memo(({ item, isSelected, onSelect, gameImagesCache, setG
             className={`items-center mx-2 p-2  flex-row ${isSelected ? 'border-b-2 border-white pb-1' : 'pb-3'}`}
         >
             <Image
-                source={{ uri: imageSource }}
+                source={typeof imageSource === 'string' ? { uri: imageSource } : imageSource}
                 className="w-10 h-10 mr-2"
                 resizeMode="contain"
             />
