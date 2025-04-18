@@ -14,27 +14,23 @@ const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, is
     const scaleAnimation = useRef(new Animated.Value(0)).current;
     const screenHeight = Dimensions.get('window').height;
     
-    // Константы для анимации
-    const ANIMATION_DURATION = 600; // Увеличиваем длительность для более плавной анимации
-    const SPRING_FRICTION = 5; // Уменьшаем трение для более плавной пружинной анимации
-    const SPRING_TENSION = 25; // Уменьшаем натяжение для более плавной пружинной анимации
-    const ICONH = 'h-[35px] w-[35px]';
-
-    // Синхронизируем состояние с родительским компонентом
+    const ANIMATION_DURATION = 600; 
+    const SPRING_FRICTION = 5; 
+    const SPRING_TENSION = 25;
+    
     useEffect(() => {
         if (isSelected && isCalculatorOpen) {
             setIsExpanded(true);
             animateExpand(true);
+            setSelectedTeam(null);
         } else {
             setIsExpanded(false);
             animateExpand(false);
-            // Сбрасываем выбранную команду при закрытии калькулятора
             setSelectedTeam(null);
         }
     }, [isSelected, isCalculatorOpen]);
 
     const animateExpand = (expand) => {
-        // Используем только нативный драйвер для всех анимаций
         Animated.parallel([
             Animated.timing(expandAnimation, {
                 toValue: expand ? 1 : 0,
@@ -57,11 +53,9 @@ const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, is
 
     const handlePress = () => {
         if (isCalculatorOpen && !isSelected) {
-            // Если калькулятор уже открыт на другом матче, не делаем ничего
             return;
         }
         
-        // Если калькулятор уже открыт на этом матче, не запускаем анимацию
         if (isSelected && isCalculatorOpen) {
             return;
         }
@@ -70,14 +64,13 @@ const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, is
     };
 
     const handleTeamSelect = (teamId) => {
-        // Выбираем команду только если калькулятор открыт
         if (isCalculatorOpen && isSelected) {
             setSelectedTeam(teamId);
         }
     };
 
     const handlePlaceBet = (betData) => {
-        console.log('Placing bet:', betData);
+        setSelectedTeam(null);
         setIsExpanded(false);
         onCalculatorClose();
         onPlaceBet(betData);
@@ -88,7 +81,6 @@ const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, is
         onCalculatorClose();
     };
 
-    // Форматирование времени до матча
     const renderTimeOrStatus = (match) => {
         const matchDate = new Date(match.date);
         const now = new Date();
@@ -126,7 +118,7 @@ const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, is
         }
     
         return (
-            <View>
+            <View >
                 {!isBefore && (
                     <Text className="text-white">{`Starts in: ${timeText}`}</Text>
                 )}
@@ -141,22 +133,30 @@ const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, is
     
 
     const hasBetOnMatch = (matchId, teamId) => {
-        return userBets?.some(bet => bet.matchId === matchId && bet.teamId === teamId) || false;
+         
+        if (!userBets || !Array.isArray(userBets)) {
+            console.log('userBets is not an array');
+            return false;
+        }
+        
+        const hasBet = userBets.some(bet => {
+            const isMatch = bet.matchId === matchId;
+            const isTeam = bet.team === teamId;
+            return isMatch && isTeam;
+        });
+        
+        return hasBet;
     };
 
-    const hasBetOnTeamA = hasBetOnMatch(match.id, match.teamAId);
-    const hasBetOnTeamB = hasBetOnMatch(match.id, match.teamBId);
+    const hasBetOnTeamA = hasBetOnMatch(match.id, 1);
+    const hasBetOnTeamB = hasBetOnMatch(match.id, 2);
 
-    // Вычисляем дополнительное смещение для матчей в конце списка
     const isLastMatch = index === totalMatches - 1;
     const isSecondLastMatch = index === totalMatches - 2;
     
-    // Вычисляем, сколько места нужно для полного отображения калькулятора
-    const calculatorHeight = 0; // Высота калькулятора
-    const matchHeight = 200; // Примерная высота матча
-    const bottomPadding = 0; // Дополнительный отступ снизу
-    
-    // Для последнего матча нужно больше места, чтобы калькулятор полностью отображался
+    const calculatorHeight = 0; 
+    const matchHeight = 200; 
+    const bottomPadding = 0;
     const additionalOffset = isLastMatch ? 
         (calculatorHeight + bottomPadding) : 
         (isSecondLastMatch ? calculatorHeight / 2 : 0);
@@ -166,7 +166,6 @@ const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, is
         outputRange: [0, -additionalOffset]
     });
 
-    // Анимация для калькулятора
     const calculatorTranslateY = expandAnimation.interpolate({
         inputRange: [0, 1],
         outputRange: [-50, 0]
@@ -188,7 +187,7 @@ const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, is
                 className="mb-3"
             >
                 <View
-                    className={`p-4 mb-4 rounded-lg ${match.status === 'running'
+                    className={`p-4 pb-0 mb-4 rounded-lg bg-theme-accent ${match.status === 'running'
                             ? 'border-yellow-100 border-2':
                             match.status === 'finished'
                             ? 'border-green-900 border-2'
@@ -197,16 +196,24 @@ const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, is
                                 : 'border-gray-600 border'
                         }`}
                 >
-                    {/* Название матча */}
+                    {(hasBetOnTeamA || hasBetOnTeamB) && (
+                        <View className="absolute z-10 top-2 left-2">
+                            <View className="p-1 border-2 border-dashed rounded-full border-theme-secondary">
+                               <Text className="text-theme-primary text-[10px] px-2">Voted</Text>
+                            </View>
+                        </View>
+                        
+                    )}
+                    
                     <View className="items-center mb-3">
-                        <Text className="text-sm text-center text-theme-subtle">
+                        <Text className="mx-[60px] text-sm text-center text-theme-subtle">
                             {match.name || `${match.teamA} vs ${match.teamB}`}
                         </Text>
                     </View>
 
-                    {/* Команды */}
+                    {/* Teams */}
                     <View className="flex-row items-center justify-between mb-3">
-                        {/* Команда A */}
+                        {/* Team A */}
                         <TouchableOpacity 
                             onPress={() => handleTeamSelect(1)}
                             disabled={!isCalculatorOpen || !isSelected}
@@ -226,13 +233,13 @@ const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, is
                             <Text className="text-xl text-gray-100">VS</Text>
                         </View>
 
-                        {/* Команда B */}
+                        {/* Team B */}
                         <TouchableOpacity 
                             onPress={() => handleTeamSelect(2)}
                             disabled={!isCalculatorOpen || !isSelected}
                         >
                             <TeamDisplay
-                                teamId={2}
+                                teamId={match.teamBId}
                                 teamName={match.teamB}
                                 hasBet={hasBetOnTeamB}
                                 isLeft={false}
@@ -242,7 +249,7 @@ const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, is
                         </TouchableOpacity>
                     </View>
 
-                    {/* Калькулятор ставок */}
+                    {/* Bets Calculator */}
                     <Animated.View
                         style={{
                             opacity: calculatorOpacity,
@@ -257,7 +264,13 @@ const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, is
                     >
                         {isExpanded && (
                             <BetCalculator
-                                match={match}
+                                match={{
+                                    ...match,
+                                    teamA_id: 1,
+                                    teamB_id: 2,
+                                    teamA: match.teamA,
+                                    teamB: match.teamB
+                                }}
                                 onCancel={handleCancel}
                                 onPlaceBet={handlePlaceBet}
                                 selectedTeam={selectedTeam}
@@ -265,9 +278,9 @@ const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, is
                         )}
                     </Animated.View>
 
-                    {/* Время до матча */}
+                    {/* Time before a match */}
                     <View className="items-center">
-                        <View className="flex-row items-center px-3 py-2 bg-gray-700 rounded-lg">
+                        <View className="flex-row items-center px-3 py-2 rounded-t-lg bg-theme-base">
                             <View className="mt-[5px] mr-1">
                                 <Ionicons name="time-outline" size={16} color="white" />
                             </View>

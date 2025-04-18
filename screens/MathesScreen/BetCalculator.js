@@ -9,17 +9,16 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
     useEffect(() => {
         if (match.id) {
         }
-        
+
         if (selectedTeam) {
-            const team = selectedTeam === match.teamAId ? 1 : 2;
-            setInternalSelectedTeam(team);
+            setInternalSelectedTeam(selectedTeam);
         } else {
             setInternalSelectedTeam(null);
         }
     }, [match.id, selectedTeam]);
 
     const handleNumberPress = (number) => {
-        if (betAmount.length < 7) { // Ограничиваем длину суммы
+        if (betAmount.length < 7) {
             const newAmount = betAmount + number;
             setBetAmount(newAmount);
         }
@@ -30,18 +29,14 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
         setBetAmount(newAmount);
     };
 
-    const handleTeamSelect = (team) => {
-        setInternalSelectedTeam(team);
-    };
     const handlePlaceBet = () => {
         if (internalSelectedTeam && betAmount) {
             const teamId = internalSelectedTeam;
-            
+
             if (!teamId) {
-                console.error('Team ID is undefined for match:', match);
                 return;
             }
-            
+
             onPlaceBet({
                 matchId: match.id,
                 teamId: teamId,
@@ -50,57 +45,117 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
         }
     };
 
-    const renderButton = (text, onPress, className = '') => (
+    const handleIncrement = () => {
+        if (betAmount) {
+            const newAmount = parseInt(betAmount) + 10;
+            setBetAmount(newAmount.toString());
+        } else {
+            setBetAmount('10');
+        }
+    };
+
+    const handleDecrement = () => {
+        if (betAmount) {
+            const newAmount = Math.max(0, parseInt(betAmount) - 10);
+            setBetAmount(newAmount.toString());
+        }
+    };
+
+    const getSelectedTeamName = () => {
+        if (!internalSelectedTeam) return '';
+
+        if (internalSelectedTeam === 1) {
+            return match.teamA;
+        } else if (internalSelectedTeam === 2) {
+            return match.teamB;
+        }
+        return '';
+    };
+    const renderButton = (text, onPress, className = '', width = 'w-9') => (
         <TouchableOpacity
             onPress={onPress}
-            className={`w-16 h-12 m-1 rounded-lg border border-gray-300 items-center justify-center ${className}`}
+            className={`${width} h-9 m-0.5 rounded-lg border border-gray-300 items-center justify-center ${className}`}
         >
-            <Text className="text-lg text-white">{text}</Text>
+            <Text className="text-sm text-white">{text}</Text>
         </TouchableOpacity>
     );
 
     return (
-        <View className="bg-gray-800 rounded-lg">
-            {/* Команды */}
-            <View className="flex-row justify-between mb-4">
-                {/* <TouchableOpacity
-                    onPress={() => handleTeamSelect('A')}
-                    className={`flex-1 p-3 rounded-lg border mr-2 ${
-                        internalSelectedTeam === 'A' ? 'border-blue-400' : 'border-gray-300'
-                    }`}
-                >
-                    <Text className="text-center text-white">{match.teamA}</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                    onPress={() => handleTeamSelect('B')}
-                    className={`flex-1 p-3 rounded-lg border ml-2 ${
-                        internalSelectedTeam === 'B' ? 'border-blue-400' : 'border-gray-300'
-                    }`}
-                >
-                    <Text className="text-center text-white">{match.teamB}</Text>
-                </TouchableOpacity> */}
-            </View>
+        <View className="rounded-lg ">
+            {internalSelectedTeam && (
+                <View className="flex-row justify-center mb-2">
+                    <Text className="text-lg text-center text-white">
+                        {getSelectedTeamName()} wins
+                    </Text>
+                </View>
+            )}
 
-            {/* Поле ввода суммы */}
-            <View className="p-4 mb-4 bg-gray-700 rounded-lg">
-                <Text className="text-2xl text-right text-white">
-                    {betAmount || '0'}
-                </Text>
-            </View>
+            <View className="flex-row justify-between mb-2 ">
+                <View className="flex-row overflow-hidden rounded-lg my-0.5 ml-0.5 ">
+                    <TouchableOpacity
+                        onPress={handleDecrement}
+                        className="items-center justify-center w-[38px] bg-gray-100 rounded-l-lg h-9"
+                    >
+                        <Text className="text-lg text-black">−</Text>
+                    </TouchableOpacity>
 
-            {/* Калькулятор */}
-            <View className="flex-row flex-wrap justify-center">
-                {[1, 2, 3, 4, 5, 6, 7, 8, 9, '00', 0].map((number) => (
-                    <View key={number}>
-                        {renderButton(number.toString(), () => handleNumberPress(number.toString()))}
+                    <View className="items-center justify-center w-20 bg-white h-9">
+                        <Text className="text-sm text-black">{betAmount || '0'}</Text>
                     </View>
-                ))}
-                {renderButton('⌫', handleDelete)}
-                {renderButton('Cancel', onCancel, 'bg-red-500')}
-                {renderButton('Bet', handlePlaceBet, 'bg-green-500')}
+
+                    <TouchableOpacity
+                        onPress={handleIncrement}
+                        className="items-center justify-center bg-gray-100 rounded-r-lg w-[38px] h-9"
+                    >
+                        <Text className="text-lg text-black">+</Text>
+                    </TouchableOpacity>
+                </View>
+
+                {renderButton('⌫', handleDelete, 'w-20')}
+                {renderButton('Cancel', onCancel, '', 'w-[95px]')}
+            </View>
+
+            <View className="relative">
+                <View className="flex-row flex-wrap justify-between mb-2">
+                    {[1, 2, 3, 4, 5, 6].map((number) => (
+                        <View key={number}>
+                            {renderButton(number.toString(), () => handleNumberPress(number.toString()))}
+                        </View>
+                    ))}
+                    <View className='w-[100px] h-10'/>
+                </View>
+
+                <View className="flex-row flex-wrap justify-start">
+                    {[7, 8, 9, 0].map((number) => (
+                        <View key={number}>
+                            {renderButton(number.toString(), () => handleNumberPress(number.toString()))}
+                        </View>
+                    ))}
+                    {renderButton('00', () => handleNumberPress('00'), '', 'w-20')}
+
+                    <View style={{ width: 48 * 2 + 4, height: 10, margin: 1 }} />
+                </View>
+
+                <TouchableOpacity
+                    onPress={handlePlaceBet}
+                    style={{
+                        position: 'absolute',
+                        right: 0,
+                        top: 0,
+                        width: 96,
+                        height: 87,
+                        margin: 2,
+                        borderRadius: 8,
+                        backgroundColor: 'rgba(255, 168, 0, 1)',
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                    }}
+                >
+                    <Text className="text-sm text-center text-white">Vote</Text>
+                    <Text className="text-xs text-center text-white">(win 2x bonus)</Text>
+                </TouchableOpacity>
             </View>
         </View>
     );
-};
-
+}
 export default BetCalculator; 

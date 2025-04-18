@@ -7,27 +7,36 @@ export const handleBet = async (betAmount, selectedTeam, user, token, matchId, u
     }
     
     if (amount > user.money) {
-        setError('Not enough money');
+        setError('Insufficient funds');
         return;
     }
+    
     if (!selectedTeam) {
         setError('Please select a team');
         return;
     }
 
     try {
-         await api.init(token);
+        await api.init(token);
         const response = await api.post(`/bet/createbet`, {
             team: selectedTeam,
             userId: user.id,
             matchId: matchId,
             sum: amount
         });
-        console.log(response);
-        updateUser({ money: user.money - amount });
+        
+        if (!response || response.error) {
+            setError('Failed to create bet');
+            return;
+        }
+        
+        const newBalance = user.money - amount;
+        updateUser({ money: newBalance });
+        
+        const teamName = selectedTeam === 1 ? match.teamA : match.teamB;
         setSuccessBet({
             amount: amount,
-            team: selectedTeam === 1 ? match.teamA : match.teamB
+            team: teamName
         });
         setShowModal(true);
     } catch (error) {
