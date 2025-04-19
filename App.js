@@ -10,7 +10,8 @@ import ForgotPasswordScreen from './screens/ForgotPasswordScreen';
 import { AuthProvider } from './dataConnection/AuthContext';
 import MatchesScreen from './screens/MathesScreen/MatchesScreen';
 import UserBetsScreen from './screens/UserBetsScreen';
-
+import MyAccountScreen from './screens/AccountScreen/MyAccountScreen';
+import EditAccountScreen from './screens/AccountScreen/EditAccountScreen';
 const Stack = createNativeStackNavigator();
 
 export default function App() {
@@ -25,6 +26,8 @@ export default function App() {
           <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
           <Stack.Screen name="Matches" component={MatchesScreen} />
           <Stack.Screen name="Bets" component={UserBetsScreen} />
+          <Stack.Screen name="MyAccount" component={MyAccountScreen} />
+          <Stack.Screen name="EditAccount" component={EditAccountScreen} />
         </Stack.Navigator>
       </NavigationContainer>
     </AuthProvider>);

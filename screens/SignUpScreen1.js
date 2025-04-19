@@ -9,6 +9,7 @@ import { themeColors } from '../hooks/themeColors.js';
 import { useAuth } from '../dataConnection/AuthContext';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { api } from '../dataConnection/apiRequests.js';
+import BlueButton from './components/BlueButton';
 
 export default function SignUpScreen1() {
     const navigation = useNavigation();
@@ -296,17 +297,11 @@ export default function SignUpScreen1() {
                             {error ? (
                                 <Text className="mb-2 text-xs text-red-500">{error}</Text>
                             ) : null}
-                            <Pressable
+                            <BlueButton
+                                text="Enter"
                                 onPress={handleSignup}
                                 disabled={isLoading}
-                                className={`py-[15px] mb-auto rounded-[50px] w-[80vw] ${isLoading ? 'bg-gray-500' : 'bg-theme-secondary'}`}
-                            >
-                                {isLoading ? (
-                                    <ActivityIndicator color="white" />
-                                ) : (
-                                    <Text className="text-lg text-center text-white">Enter</Text>
-                                )}
-                            </Pressable>
+                            />
                         </View>
                         <View className='w-[80%]'>
                             <Text className="text-sm text-center b-8 text-theme-primary">{message}</Text>

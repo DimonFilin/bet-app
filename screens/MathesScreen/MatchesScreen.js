@@ -326,7 +326,8 @@ export default function MatchesScreen() {
                     )}
                 </>
             )}
-            <BottomNav />
+            <BottomNav currentRoute="Matches"  />
+            
             
             <BetModals
                 showModal={showModal}

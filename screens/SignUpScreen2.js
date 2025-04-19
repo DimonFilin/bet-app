@@ -9,14 +9,16 @@ import { themeColors } from '../hooks/themeColors.js';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useAuth } from '../dataConnection/AuthContext';
 import { Ionicons } from '@expo/vector-icons';
+import BlueButton from './components/BlueButton';
 
 export default function SignUpScreen2() {
     const navigation = useNavigation();
+    const { email, password } = route.params;
+    const { login } = useAuth();
     const [formData, setFormData] = useState({
         email: '',
         password: ''
     });
-    const { login } = useAuth();
     const [keyboardOpen, setKeyboardOpen] = useState(false);
     const [error, setError] = useState('');
     const [message, setMessage] = useState('');
@@ -31,6 +33,7 @@ export default function SignUpScreen2() {
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [confirmPassword, setConfirmPassword] = useState('');
     const [confirmPasswordError, setConfirmPasswordError] = useState('');
+
     useEffect(() => {
         const getEmail = async () => {
             try {
@@ -48,6 +51,7 @@ export default function SignUpScreen2() {
 
         getEmail();
     }, []);
+
     const handleFocus = () => {
         setIsFocused(true);
         setPlaceholderText("Password");
@@ -133,8 +137,6 @@ export default function SignUpScreen2() {
         };
     }, []);
 
-
-
     const validateForm = () => {
         if (!formData.password) {
             setError('Password is required field');
@@ -209,7 +211,6 @@ export default function SignUpScreen2() {
         }
     };
 
-    
     const CheckForUser = async (email, password) => {
         try {
             const response = await fetch(`${API_URL}/auth/login`, {
@@ -220,7 +221,6 @@ export default function SignUpScreen2() {
                 body: JSON.stringify({
                     email: email,
                     password: password,
-
                 })
             });
             return response;
@@ -229,8 +229,6 @@ export default function SignUpScreen2() {
             throw error;
         }
     };
-
-
 
     return (
         <LinearGradient
@@ -247,8 +245,6 @@ export default function SignUpScreen2() {
                 behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 style={{ flex: 1 }}
             >
-
-
                 <View className="items-center w-full h-full ">
                     <View className="w-full h-[20%] ">
                     </View>
