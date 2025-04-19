@@ -1,27 +1,21 @@
 import { useAuth } from '../../dataConnection/AuthContext';
-import { View, Text, FlatList, TouchableOpacity, ActivityIndicator, Image, ScrollView, RefreshControl, Modal } from 'react-native';
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { View, Text, FlatList, TouchableOpacity, ActivityIndicator, ScrollView, RefreshControl } from 'react-native';
+import { useState, useEffect, useRef } from 'react';
 import { api } from '../../dataConnection/apiRequests';
 import Header from '../components/Header';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import BottomNav from '../components/BottomNav';
-import { API_URL } from '@env';
 import MatchPlace from './components/MatchPlace/MatchPlace';
-import { format, addDays, startOfWeek, endOfWeek } from 'date-fns';
 import React from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { handleBet } from './handleBet';
 import GameItem from './components/GameItem/GameItem';
 import PeriodSelector from './components/PeriodSelector/PeriodSelector';
 import BetModals from './components/Modals/BetModals';
 import {
     checkForUser,
     fetchUserBets,
-    fetchGames,
     preloadGameImages,
     initialLoad,
-    getDateRange,
     fetchMatches,
     seamlessUpdateMatches,
     handleRefresh,
@@ -31,15 +25,12 @@ import {
     handleMatchPress,
     handleCalculatorClose,
     handlePlaceBet
-} from './@MatchScreenParts';
+} from './MatchScreenParts';
 
 import defaultGameImage from '../../assets/games/game.png';
 const gameImages = {
     'default': defaultGameImage,
 };
-
-
-
 
 
 export default function MatchesScreen() {
