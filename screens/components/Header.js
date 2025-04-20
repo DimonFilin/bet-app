@@ -62,7 +62,6 @@ export default function Header({ onSort, name, type = 'with-sort', top = -0.6 })
         });
     };
     
-    // Обновляем данные пользователя при фокусе на экране
     useFocusEffect(
         useCallback(() => {
             fetchMoney();
@@ -70,10 +69,11 @@ export default function Header({ onSort, name, type = 'with-sort', top = -0.6 })
         }, [])
     );
     
-    // Обновляем данные пользователя при изменении user.money
     useEffect(() => {
-        setMoney(user.money);
-    }, [user.money]);
+        if (user) {
+            setMoney(user.money);
+        }
+    }, [user?.money]);
 
     return (
         <View style={{ marginTop: statusBarHeight * (top) }} className="flex-row items-center justify-between px-4 py-3 bg-theme-accent">

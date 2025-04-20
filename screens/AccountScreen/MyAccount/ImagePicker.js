@@ -55,6 +55,7 @@ const ImagePickerComponent = ({ userId, onImageChange, onImagePress }) => {
       if (exists) {
         const imageUrl = await api.getImage(id);
         setCurrentImageUri(imageUrl);
+        setTempImageUri(imageUrl);
         setImageTimestamp(Date.now());
       }
     } catch (error) {
@@ -77,7 +78,7 @@ const ImagePickerComponent = ({ userId, onImageChange, onImagePress }) => {
   return (
     <View className="relative mb-10">
       <TouchableOpacity
-        onPress={handleMainImagePress}
+        onPress={handleImagePick}
         className="w-32 h-32 overflow-hidden rounded-full"
       >
         {getImageUri() ? (

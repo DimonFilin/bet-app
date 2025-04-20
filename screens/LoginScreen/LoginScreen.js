@@ -110,6 +110,7 @@ export default function LoginScreen() {
                 setIsLoading(true);
                 const response2 = await CheckForUser(formData.email, formData.password);
                 const data = await response2.json();
+                
                 if (!response2.ok) {
                     if(response2.status == 403){}
                     if (response2.status === 401) {
@@ -121,17 +122,23 @@ export default function LoginScreen() {
                     return;
                 }
 
-                login({...data.user, password: formData.password}, data.access_token);
+                // Сохраняем данные пользователя и токен
+                await login({...data.user, password: formData.password}, data.access_token);
                 
                 // Проверяем имя пользователя напрямую из данных
                 if (data.user.name !== 'none') {
-                    navigation.navigate('Matches');
+                    navigation.reset({
+                        index: 0,
+                        routes: [{ name: 'Matches' }]
+                    });
                 } else {
-                    navigation.navigate('SignUp3');
+                    navigation.reset({
+                        index: 0,
+                        routes: [{ name: 'SignUp3' }]
+                    });
                 }
             } catch (error) {
-                console.error(error.message);
-                console.log("Cathed error");
+                console.error('Error during login:', error);
                 setError("Something went wrong. Try to input password again");
                 setIsLoading(false);
             }
@@ -150,12 +157,11 @@ export default function LoginScreen() {
                 body: JSON.stringify({
                     email: email,
                     password: password,
-
                 })
             });
             return response;
         } catch (error) {
-            console.error('Error :', error);
+            console.error('Error during login request:', error);
             throw error;
         }
     };

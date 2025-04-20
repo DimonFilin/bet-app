@@ -11,7 +11,7 @@ import Spinner from 'react-native-loading-spinner-overlay';
 import { api } from '../../dataConnection/apiRequests';
 
 const EditAccountScreen = () => {
-  const { user } = useAuth();
+  const { user, updateUser } = useAuth();
   const navigation = useNavigation();
   const [name, setName] = useState(user?.name || '');
   const [error, setError] = useState('');
@@ -39,10 +39,11 @@ const EditAccountScreen = () => {
       let hasChanges = false;
 
       if (name !== user?.name) {
-        await api.updateUserName(user.id, name);
+        await api.updateName(user.id, name);
+        await api.updateUserData(user, updateUser);
         hasChanges = true;
       }
-
+      
       if (tempImageUri && tempImageUri !== `https://dimaf.edu.andarrr.co.uk/api/upload/${user.id}.webp`) {
         await api.uploadImage(user.id, { uri: tempImageUri });
         hasChanges = true;

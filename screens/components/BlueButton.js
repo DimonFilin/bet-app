@@ -2,7 +2,6 @@ import React from 'react';
 import { TouchableOpacity, Text, Image} from 'react-native';
 
 const BlueButton = ({ icon, text, onPress, classname = ''}) => {
-  console.log(classname);
   return (
     <TouchableOpacity
       onPress={onPress}

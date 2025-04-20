@@ -28,35 +28,35 @@ export default function SignUpScreen1() {
 
     useEffect(() => {
         const checkAuth = async () => {
-            
             await loadStoredData();
             setTimeout(async () => {
-                console.log(user.email, user.password);
-                if (isAuthenticated) {
-                    const response2 = await CheckForUser(user.email, user.password);
-                    const data = await response2.json();
+                if (isAuthenticated && user && user.email && user.password) {
+                    try {
+                        const response2 = await CheckForUser(user.email, user.password);
+                        const data = await response2.json();
 
-                    if (!response2.ok) {
-                        if(response2.status == 403){}
-                        if (response2.status === 401) {
-                            setError(data.message || 'Wrong email or password');
-                        } else {
-                            setError('Something went wrong');
+                        if (!response2.ok) {
+                            if(response2.status == 403){}
+                            if (response2.status === 401) {
+                                setError(data.message || 'Wrong email or password');
+                            } else {
+                                setError('Something went wrong');
+                            }
+                            return;
                         }
-                        return;
-                    }
+                       
+                        login({...data.user, password: user.password}, data.access_token);
                    
-                    login({...data.user, password: user.password}, data.access_token);
-               
-                    if (isRegistrationComplete) {
-                        navigation.replace('Matches');
-                    } else {
-                        navigation.replace('SignUp3');
+                        if (isRegistrationComplete) {
+                            navigation.replace('Matches');
+                        } else {
+                            navigation.replace('SignUp3');
+                        }
+                    } catch (error) {
+                        console.error('Error during auto login:', error);
                     }
                 }
-               
-              }, 1000);             
-            
+            }, 1000);             
         };
         
         checkAuth();
@@ -301,6 +301,7 @@ export default function SignUpScreen1() {
                                 text="Enter"
                                 onPress={handleSignup}
                                 disabled={isLoading}
+                                classname='w-[80%]'
                             />
                         </View>
                         <View className='w-[80%]'>

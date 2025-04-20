@@ -15,15 +15,21 @@ export function AuthProvider({ children }) {
             setUser(userData);
             setToken(accessToken);
             setIsRegistrationComplete(userData.name !== 'none');
+            const storedUser = await AsyncStorage.getItem('user');
+            const storedToken = await AsyncStorage.getItem('token');
+            
+            if (!storedUser || !storedToken) {
+                throw new Error('Failed to save authentication data');
+            }
         } catch (error) {
             console.error('Error saving auth data:', error);
+            throw error;
         }
     };
 
     const logout = async () => {
         try {
-            await AsyncStorage.removeItem('user');
-            await AsyncStorage.removeItem('token');
+            await AsyncStorage.clear();
             setUser(null);
             setToken(null);
             setIsRegistrationComplete(false);
