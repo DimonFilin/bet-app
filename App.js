@@ -2,6 +2,7 @@ import 'nativewind';
 import * as React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import LoginScreen from './screens/LoginScreen/LoginScreen';
 import SignUpScreen1 from './screens/SignUpScreen1';
 import SignUpScreen2 from './screens/SignUpScreen2';
@@ -16,19 +17,24 @@ const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
-    <AuthProvider>
-      <NavigationContainer>
-        <Stack.Navigator initialRouteName="SignUp1" screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="SignUp1" component={SignUpScreen1} />
-          <Stack.Screen name="SignUp2" component={SignUpScreen2} />
-          <Stack.Screen name="SignUp3" component={SignUpScreen3} />
-          <Stack.Screen name="Login" component={LoginScreen} />
-          <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
-          <Stack.Screen name="Matches" component={MatchesScreen} />
-          <Stack.Screen name="Bets" component={UserBetsScreen} />
-          <Stack.Screen name="MyAccount" component={MyAccountScreen} />
-          <Stack.Screen name="EditAccount" component={EditAccountScreen} />
-        </Stack.Navigator>
-      </NavigationContainer>
-    </AuthProvider>);
+    <SafeAreaProvider>
+      <SafeAreaView style={{ flex: 1 }} edges={['top', 'left', 'right']}>
+        <AuthProvider>
+          <NavigationContainer>
+            <Stack.Navigator initialRouteName="SignUp1" screenOptions={{ headerShown: false }}>
+              <Stack.Screen name="SignUp1" component={SignUpScreen1} />
+              <Stack.Screen name="SignUp2" component={SignUpScreen2} />
+              <Stack.Screen name="SignUp3" component={SignUpScreen3} />
+              <Stack.Screen name="Login" component={LoginScreen} />
+              <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
+              <Stack.Screen name="Matches" component={MatchesScreen} />
+              <Stack.Screen name="Bets" component={UserBetsScreen} />
+              <Stack.Screen name="MyAccount" component={MyAccountScreen} />
+              <Stack.Screen name="EditAccount" component={EditAccountScreen} />
+            </Stack.Navigator>
+          </NavigationContainer>
+        </AuthProvider>
+      </SafeAreaView>
+    </SafeAreaProvider>
+  );
 }

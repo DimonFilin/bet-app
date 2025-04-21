@@ -7,6 +7,7 @@ import { API_URL } from '@env';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useAuth } from '../../dataConnection/AuthContext';
 import { Ionicons } from '@expo/vector-icons';
+import BlueButton from '../components/BlueButton';
 
 export default function LoginScreen() {
     const navigation = useNavigation();
@@ -27,11 +28,11 @@ export default function LoginScreen() {
         const getEmail = async () => {
             try {
                 const storedEmail = await AsyncStorage.getItem('email');
+                console.log(storedEmail);
                 if (storedEmail) {
                     const email = JSON.parse(storedEmail);
                     setFormData(prev => ({ ...prev, email: email }));
                     console.log(`Email loaded: ${email}`);
-                    await AsyncStorage.removeItem('email');
                 }
             } catch (error) {
                 console.error('Error loading email:', error);
@@ -122,11 +123,10 @@ export default function LoginScreen() {
                     return;
                 }
 
-                // Сохраняем данные пользователя и токен
                 await login({...data.user, password: formData.password}, data.access_token);
                 
-                // Проверяем имя пользователя напрямую из данных
                 if (data.user.name !== 'none') {
+                    await AsyncStorage.removeItem('email');
                     navigation.reset({
                         index: 0,
                         routes: [{ name: 'Matches' }]
@@ -257,7 +257,7 @@ export default function LoginScreen() {
                             {error ? (
                                 <Text className="mb-2 text-xs text-red-500">{error}</Text>
                             ) : null}
-                            <Pressable
+                            {/* <Pressable
                                 onPress={handleSignup}
                                 disabled={isLoading}
                                 className={`py-[15px] mb-auto rounded-[50px] w-[80vw] ${isLoading ? 'bg-gray-500' : 'bg-theme-secondary'}`}
@@ -267,7 +267,13 @@ export default function LoginScreen() {
                                 ) : (
                                     <Text className="text-lg text-center text-white">Enter</Text>
                                 )}
-                            </Pressable>
+                            </Pressable> */}
+                            <BlueButton
+                            text="Enter"
+                            onPress={handleSignup}
+                            disabled={isLoading}
+                            classname='w-[80%]'
+                            ></BlueButton>
                             <TouchableOpacity
                                 onPress={() => {
                                     navigation.navigate('ForgotPassword');
@@ -278,6 +284,7 @@ export default function LoginScreen() {
                                     Forget your password?
                                 </Text>
                             </TouchableOpacity>
+                           
                         </View>
                     </View>
                 </View>

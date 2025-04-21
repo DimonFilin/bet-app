@@ -71,7 +71,7 @@ const ImagePickerComponent = ({ userId, onImageChange, onImagePress }) => {
     }
   };
 
-  const getImageUri = () => {
+  const getImageUrl = () => {
     return tempImageUri || currentImageUri;
   };
 
@@ -79,29 +79,35 @@ const ImagePickerComponent = ({ userId, onImageChange, onImagePress }) => {
     <View className="relative mb-10">
       <TouchableOpacity
         onPress={handleImagePick}
-        className="w-32 h-32 overflow-hidden rounded-full"
+        className="items-center justify-center w-32 h-32 overflow-hidden rounded-full  border-2 border-[#0166FE] "
       >
-        {getImageUri() ? (
-          <Image 
-            source={{ 
-              uri: `${getImageUri()}?t=${imageTimestamp}`,
+        {getImageUrl() ? (
+          <Image
+            source={{
+              uri: `${getImageUrl()}?t=${imageTimestamp}`,
               cache: 'reload'
-            }} 
+            }}
             className="w-full h-full"
           />
         ) : (
-          <View className="items-center justify-center w-full h-full bg-gray-200">
-            <Icon name="camera" size={40} color="#000" />
-          </View>
+          <Image
+            source={require('../../../assets/games/camera.png')}
+            className='w-10 h-10 rounded-full '
+          />
         )}
+
       </TouchableOpacity>
 
       <TouchableOpacity
         onPress={handleImagePick}
-        className="absolute items-center justify-center w-8 h-8 rounded-full -bottom-0 -right-0 bg-theme-secondary"
+        className="absolute items-center justify-center w-[40px] h-[40px] rounded-full -bottom-0 -right-0 bg-theme-secondary"
       >
-        <Icon name="add" size={20} color="white" />
+         <Image
+          source={require('../../../assets/games/bold-plus.png')}
+          className='w-[20px] h-[20px]'
+        />
       </TouchableOpacity>
+
 
       <Modal
         visible={isModalVisible}
@@ -115,8 +121,8 @@ const ImagePickerComponent = ({ userId, onImageChange, onImagePress }) => {
         >
           <View className="w-[80%] aspect-square">
             <Image
-              source={{ 
-                uri: `${getImageUri()}?t=${imageTimestamp}`,
+              source={{
+                uri: `${getImageUrl()}?t=${imageTimestamp}`,
                 cache: 'reload'
               }}
               className="w-full h-full rounded-lg"

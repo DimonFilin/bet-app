@@ -1,5 +1,4 @@
 import { View, Text, TouchableOpacity, Image } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import { Platform, StatusBar } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useAuth } from '../../dataConnection/AuthContext';
@@ -9,16 +8,18 @@ import { api } from '../../dataConnection/apiRequests';
 import { API_URL } from '@env';
 import moneyImage from '../../assets/games/money.png';
 
-export default function Header({ onSort, name, type = 'with-sort', top = -0.6 }) {
+export default function Header({ title = "no title", showBackButton = false }) {
     const statusBarHeight = Platform.OS === 'android' ? StatusBar.currentHeight : 0;
     const navigation = useNavigation();
-    const { user, updateUser, logout } = useAuth();
+    const { user, updateUser } = useAuth();
     const [money, setMoney] = useState(0);
 
-    const fetchMoney = async () => {
-        console.log("fetch Money");
-        console.log(user.money);
-        setMoney(user.money);
+    const handleGoBack = () => {
+        if (navigation.canGoBack()) {
+            navigation.goBack();
+        } else {
+            navigation.navigate('Match');
+        }
     };
 
     const checkForUser = async () => {
@@ -34,9 +35,7 @@ export default function Header({ onSort, name, type = 'with-sort', top = -0.6 })
                 })
             });
             const data = await response.json();
-            console.log("User data updated in header");
-            console.log({money: data.user.money});
-            updateUser({money: data.user.money});
+            updateUser({ money: data.user.money });
             setMoney(data.user.money);
         } catch (error) {
             console.error('Error updating user data in header:', error);
@@ -45,30 +44,19 @@ export default function Header({ onSort, name, type = 'with-sort', top = -0.6 })
 
     const addMoney = async () => {
         try {
-            const data = await api.put(`/user/user/${user.id}/add-money`, { sum: 10 });
+            await api.put(`/user/user/${user.id}/add-money`, { sum: 10 });
             await checkForUser();
-            console.log(data);
         } catch (error) {
             console.error('Error adding money:', error);
         }
     };
-    
-    const LogoutNav = async () => {
-        console.log("logout doing");
-        await logout();
-        navigation.reset({
-            index: 0,
-            routes: [{ name: 'SignUp1' }]
-        });
-    };
-    
+
     useFocusEffect(
         useCallback(() => {
-            fetchMoney();
             checkForUser();
         }, [])
     );
-    
+
     useEffect(() => {
         if (user) {
             setMoney(user.money);
@@ -76,35 +64,33 @@ export default function Header({ onSort, name, type = 'with-sort', top = -0.6 })
     }, [user?.money]);
 
     return (
-        <View style={{ marginTop: statusBarHeight * (top) }} className="flex-row items-center justify-between px-4 py-3 bg-theme-accent">
-            <Text className="text-xl font-bold text-white">{name}</Text>
-            {type === 'with-sort' && (
-                <TouchableOpacity onPress={onSort}>
-                    <Ionicons name="funnel-outline" size={24} color="white" />
-                </TouchableOpacity>
-            )}
-            {type === 'with-back' && (
-                <TouchableOpacity onPress={() => navigation.goBack()}>
-                    <Ionicons name="arrow-back-outline" size={24} color="white" />
-                </TouchableOpacity>
-            )}
-            {type === 'log-out' && (
-                <TouchableOpacity onPress={LogoutNav}>
-                    {/* <Ionicons name="log-out" size={24} color="white" /> */}
-                </TouchableOpacity>
-            )}
-            {type === 'add-money' && (
-                <View className="flex-row items-center">
-                    <Text className="text-white">{money}gg</Text>
-                    <TouchableOpacity onPress={addMoney} className="">
+        <View style={{ marginTop: statusBarHeight * -0.6 }} className="flex-row items-center justify-between px-4 py-3 bg-theme-base min-h-[60px]">
+            {showBackButton ? (
+                <>
+                    <TouchableOpacity onPress={handleGoBack} className='w-[25%]'>
                         <Image
-                            source={moneyImage}
-                            style={{ width: 34, height: 34, marginRight: 8 }}
-                            resizeMode="contain"
+                            source={require('../../assets/games/back.png')}
+                            className='mt-1 w-fit'
                         />
                     </TouchableOpacity>
-                </View>
+                    <Text className="flex-1 mx-2 text-xl font-bold text-center text-white">
+                        {title}
+                    </Text>
+                </>
+            ) : (
+                <Text className="text-xl font-bold text-white">{title}</Text>
             )}
+            
+            <View className="flex-row items-end">
+                <Text className="mr-2 text-white">{money}gg</Text>
+                <TouchableOpacity onPress={addMoney}>
+                    <Image
+                        source={moneyImage}
+                        style={{ width: 34, height: 34, marginRight: 8 }}
+                        resizeMode="contain"
+                    />
+                </TouchableOpacity>
+            </View>
         </View>
     );
 }

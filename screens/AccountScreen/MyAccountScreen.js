@@ -27,7 +27,7 @@ const MyAccountScreen = () => {
     <SafeAreaView className="flex-1 bg-theme-base">
       <View className="flex-1">
         {/* Header */}
-        <Header name="My account" type="add-money" />
+        <Header title="My account" />
 
         {/* Main Content */}
         <View className="flex-1 p-4">

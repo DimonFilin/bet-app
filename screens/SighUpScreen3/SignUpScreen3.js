@@ -7,6 +7,7 @@ import { API_URL } from '@env';
 import { useAuth } from '../../dataConnection/AuthContext.js';
 import ImagePickerNew from './ImagePickerNew.js';
 import { api } from '../../dataConnection/apiRequests.js';
+import BlueButton from '../components/BlueButton.js';
 
 
 export default function SignUpScreen3() {
@@ -213,7 +214,7 @@ export default function SignUpScreen3() {
 
 
                 <View className="items-center w-full h-full ">
-
+                    <Text className='text-theme-primary text-center text-[30px] mt-[20%] mb-[0%] font-semibold'>Let's get started</Text>
                     <ImagePickerNew />
 
 
@@ -265,12 +266,11 @@ export default function SignUpScreen3() {
                             {error ? (
                                 <Text className="mb-2 text-xs text-red-500">{error}</Text>
                             ) : null}
-                            <Pressable
-                                onPress={handleSignup}
-                                className="py-[15px] mb-auto bg-white/20 rounded-[50px] w-[80vw] bg-theme-secondary"
-                            >
-                                <Text className="text-lg text-center text-white">Enter</Text>
-                            </Pressable>
+                            <BlueButton
+                            text="Create account"
+                            onPress={handleSignup}
+                            classname='w-[80%] '
+                            ></BlueButton>
                         </View>
                         <View className='items-center'>
                             <Text className="text-sm text-center mb-8 text-theme-primary w-[80%]">{message} </Text>

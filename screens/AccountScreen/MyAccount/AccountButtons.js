@@ -14,7 +14,7 @@ const AccountButtons = () => {
     {
       icon: require('../../../assets/games/edit.png'),
       text: 'Edit profile',
-      onPress: () => { navigation.replace('EditAccount'); }
+      onPress: () => { navigation.push('EditAccount'); }
     },
     {
       icon: require('../../../assets/games/link.png'),

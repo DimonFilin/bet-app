@@ -189,8 +189,8 @@ export default function MatchesScreen() {
 
     return (
         <SafeAreaView className="flex-1 bg-theme-base">
-            <Header name="Play" onSort={() => handleSort(matches, sortOrder, setMatches, setSortOrder)} type="add-money" />
-
+            <Header title="Play"  />
+            {/* onSort={() => handleSort(matches, sortOrder, setMatches, setSortOrder)} */}
             {isInitialLoading ? (
                 <View className="items-center justify-center flex-1">
                     <ActivityIndicator size="large" color="#FFFFFF" />

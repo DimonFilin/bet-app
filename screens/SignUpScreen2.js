@@ -1,6 +1,6 @@
 import { View, Text, Animated, Pressable, Image, StatusBar, KeyboardAvoidingView, Platform, TextInput } from 'react-native'
 import React, { useState, useEffect, useRef } from 'react'
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import { styled } from 'nativewind';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Keyboard } from 'react-native';
@@ -13,7 +13,8 @@ import BlueButton from './components/BlueButton';
 
 export default function SignUpScreen2() {
     const navigation = useNavigation();
-    const { email, password } = route.params;
+    const route = useRoute();
+    //const { email, password } = route.params || {};
     const { login } = useAuth();
     const [formData, setFormData] = useState({
         email: '',
@@ -259,7 +260,7 @@ export default function SignUpScreen2() {
                     {/* Form */}
                     <View className="justify-between flex-1 w-full mx-4">
                         <View className="flex items-center w-full ">
-                            <View className={`px-0 py-0 mb-4 border ${error ? 'border-red-500' : 'border-white/30'} rounded-[36px] w-[80vw] bg-black/10`}>
+                            <View className={`px-0 py-0 mb-0 border ${error ? 'border-red-500' : 'border-white/30'} rounded-[36px] w-[80vw] bg-black/10`}>
                                 {/* Floating Label */}
                                 <Animated.Text
                                     style={{
@@ -319,7 +320,7 @@ export default function SignUpScreen2() {
                             ) : null}
 
                             {/* Confirm Password Field */}
-                            <View className={`px-0 py-0 mb-4 border ${confirmPasswordError ? 'border-red-500' : 'border-white/30'} rounded-[36px] w-[80vw] bg-black/10 mt-4`}>
+                            <View className={`px-0 py-0 mb-3 border ${confirmPasswordError ? 'border-red-500' : 'border-white/30'} rounded-[36px] w-[80vw] bg-black/10 mt-4`}>
                                 <Animated.Text
                                     style={{
                                         position: 'absolute',
@@ -374,12 +375,17 @@ export default function SignUpScreen2() {
                             {confirmPasswordError ? (
                                 <Text className="mb-2 text-xs text-red-500">{confirmPasswordError}</Text>
                             ) : null}
-                            <Pressable
+                            {/* <Pressable
                                 onPress={handleSignup}
                                 className="py-[15px] mb-auto bg-white/20 rounded-[50px] w-[80vw] bg-theme-secondary"
                             >
                                 <Text className="text-lg text-center text-white">Enter</Text>
-                            </Pressable>
+                            </Pressable> */}
+                            <BlueButton
+                            text="Enter"
+                            onPress={handleSignup}
+                            classname='w-[80%]'
+                            ></BlueButton>
                         </View>
                         <View className='items-center'>
                             <Text className="text-sm text-center mb-8 text-theme-primary w-[80%]">{message} </Text>

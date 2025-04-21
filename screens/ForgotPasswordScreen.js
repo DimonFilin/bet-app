@@ -188,14 +188,15 @@ export default function ForgotPasswordScreen() {
                                     }}
                                     className="text-white"
                                 />
-                                {error ? (
+                                {/* {error ? (
                                     <Text className="text-center text-red-500">{error}</Text>
-                                ) : null}
+                                ) : null} */}
 
-                                {successMessage ? (
+                                
+                            </View>
+                            {successMessage ? (
                                     <Text className="text-center text-green-500">{successMessage}</Text>
                                 ) : null}
-                            </View>
                             {error ? (
                                 <Text className="mb-2 text-xs text-red-500">{error}</Text>
                             ) : null}
