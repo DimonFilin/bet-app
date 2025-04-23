@@ -19,7 +19,7 @@ export const AnimatedCoin = ({ startPosition, onAnimationEnd }) => {
     React.useEffect(() => {
         // Генерируем случайное направление (не только вверх)
         const angle = getRandomNumber(0, 360);
-        const distance = getRandomNumber(SCREEN_WIDTH * 0.1, SCREEN_WIDTH * 0.3);
+        const distance = getRandomNumber(SCREEN_WIDTH * 0.1, SCREEN_WIDTH * 0.4);
         const randomX = Math.cos(angle * Math.PI / 180) * distance;
         const randomY = Math.sin(angle * Math.PI / 180) * distance;
 

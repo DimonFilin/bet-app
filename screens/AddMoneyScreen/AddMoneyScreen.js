@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import AdPlayer from './AdPlayer';
+import React, { useState, useRef } from 'react';
 import { View, Text, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../components/Header';
@@ -8,22 +9,34 @@ import { AnimatedCoin, createCoins } from './Animations';
 import Rays from './Rays';
 
 const AddMoneyScreen = () => {
+
+  const adRef = useRef();
+
+  const handleStartAd = () => {
+    adRef.current?.playAd();
+  };
+
+  const handleAfterAd = () => {
+    const coinCount = Math.floor(Math.random() * 50) + 10;
+    setTimeout(() => {
+        setCoins(createCoins(coinCount));
+
+    }, 1000);
+
+    setTimeout(() => {
+        setCoins([]);
+    }, 5000);
+  };
     const [coins, setCoins] = useState([]);
 
     const handleGetCoins = () => {
         console.log('Getting coins...');
-        
-        // Создаем больше монет для лучшего эффекта
-        const coinCount = Math.floor(Math.random() * 15) + 10;
-        setCoins(createCoins(coinCount));
-
-        setTimeout(() => {
-            setCoins([]);
-        }, 2000);
+        handleStartAd();        
     };
 
     return (
         <SafeAreaView className="flex-1 bg-theme-base">
+          <AdPlayer ref={adRef} onAdFinished={handleAfterAd} source={require('../../assets/advert_video.mp4')} />
             <Header title="Add Money" showBackButton={true} />
             
             <View className="items-center justify-center flex-1 px-4">
@@ -76,7 +89,7 @@ const AddMoneyScreen = () => {
                 ))}
             </View>
 
-            <BottomNav currentRoute="AddMoney" />
+            <BottomNav currentRoute="Mathes" />
         </SafeAreaView>
     );
 };
