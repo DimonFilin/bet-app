@@ -119,7 +119,7 @@ const AddMoneyScreen = () => {
                 message={errorMessage}
             />
 
-            <BottomNav currentRoute="Mathes" />
+            <BottomNav currentRoute="Matches" />
         </SafeAreaView>
     );
 };

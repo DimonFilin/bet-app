@@ -103,12 +103,18 @@ export const handlePlaceBet = async (
     fetchUserBets,
     checkForUser,
     setIsCalculatorOpen,
-    setSelectedMatchIndex
+    setSelectedMatchIndex,
+    navigation
 ) => {
     try {
         if (betData.amount > user.money) {
-            setErrorMessage('Insufficient funds for placing bet');
+            setErrorMessage('Not enough money');
             setShowErrorModal(true);
+            setTimeout(() => {
+                setErrorMessage('');
+                setShowErrorModal(false);
+                navigation.navigate('AddMoney');
+            }, 3000);
             return;
         }
         

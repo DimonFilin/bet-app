@@ -5,11 +5,7 @@ export const handleBet = async (betAmount, selectedTeam, user, token, matchId, u
         setError('Please enter a valid amount');
         return;
     }
-    
-    if (amount > user.money) {
-        setError('Insufficient funds');
-        return;
-    }
+   
     
     if (!selectedTeam) {
         setError('Please select a team');
@@ -40,6 +36,7 @@ export const handleBet = async (betAmount, selectedTeam, user, token, matchId, u
         });
         setShowModal(true);
     } catch (error) {
+        console.log(error);
         setError('Failed to place bet');
     }
 };

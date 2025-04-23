@@ -172,7 +172,7 @@ export default function MatchesScreen() {
                 onCalculatorClose={() => handleCalculatorClose(setIsCalculatorOpen, setSelectedMatchIndex, selectedMatchIndex, matches)}
                 totalMatches={matches.length}
                 onPlaceBet={(betData) =>
-                    handlePlaceBet(betData, user, token, updateUser, setErrorMessage, setShowErrorModal, setSuccessBet, setShowModal, matches,() => fetchUserBets(user, token, setUserBets), () =>checkForUser(user, updateUser), setIsCalculatorOpen, setSelectedMatchIndex)
+                    handlePlaceBet(betData, user, token, updateUser, setErrorMessage, setShowErrorModal, setSuccessBet, setShowModal, matches,() => fetchUserBets(user, token, setUserBets), () =>checkForUser(user, updateUser), setIsCalculatorOpen, setSelectedMatchIndex, navigation)
                 }
             />
         );

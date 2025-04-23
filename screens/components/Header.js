@@ -18,9 +18,11 @@ export default function Header({ title = "no title", showBackButton = false }) {
         if (navigation.canGoBack()) {
             navigation.goBack();
         } else {
-            navigation.navigate('Match');
+            navigation.navigate('Matches');
         }
     };
+
+    
 
     const checkForUser = async () => {
         try {
@@ -42,13 +44,14 @@ export default function Header({ title = "no title", showBackButton = false }) {
         }
     };
 
-    const addMoney = async () => {
-        try {
-            await api.put(`/user/user/${user.id}/add-money`, { sum: 10 });
-            await checkForUser();
-        } catch (error) {
-            console.error('Error adding money:', error);
-        }
+    const handleAddMoney =  () => {
+        navigation.navigate('AddMoney');
+        // try {
+        //     await api.put(`/user/user/${user.id}/add-money`, { sum: 10 });
+        //     await checkForUser();
+        // } catch (error) {
+        //     console.error('Error adding money:', error);
+        // }
     };
 
     useFocusEffect(
@@ -83,7 +86,7 @@ export default function Header({ title = "no title", showBackButton = false }) {
             
             <View className="flex-row items-end">
                 <Text className="mr-2 text-white">{money}gg</Text>
-                <TouchableOpacity onPress={addMoney}>
+                <TouchableOpacity onPress={handleAddMoney}>
                     <Image
                         source={moneyImage}
                         style={{ width: 34, height: 34, marginRight: 8 }}
