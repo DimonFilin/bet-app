@@ -1,0 +1,88 @@
+import React from 'react';
+import { Animated, Dimensions } from 'react-native';
+
+const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
+
+// Функция для получения случайного числа в диапазоне
+const getRandomNumber = (min, max) => {
+    return Math.random() * (max - min) + min;
+};
+
+// Компонент анимированной монеты
+export const AnimatedCoin = ({ startPosition, onAnimationEnd }) => {
+    const translateX = new Animated.Value(0);
+    const translateY = new Animated.Value(0);
+    const rotate = new Animated.Value(0);
+    const scale = new Animated.Value(1);
+    const size = getRandomNumber(30, 50);
+
+    React.useEffect(() => {
+        // Генерируем случайное направление (не только вверх)
+        const angle = getRandomNumber(0, 360);
+        const distance = getRandomNumber(SCREEN_WIDTH * 0.1, SCREEN_WIDTH * 0.3);
+        const randomX = Math.cos(angle * Math.PI / 180) * distance;
+        const randomY = Math.sin(angle * Math.PI / 180) * distance;
+
+        Animated.parallel([
+            Animated.timing(translateX, {
+                toValue: randomX,
+                duration: 1000,
+                useNativeDriver: true,
+            }),
+            Animated.timing(translateY, {
+                toValue: randomY,
+                duration: 1000,
+                useNativeDriver: true,
+            }),
+            Animated.timing(rotate, {
+                toValue: getRandomNumber(2, 5),
+                duration: 1000,
+                useNativeDriver: true,
+            }),
+            Animated.sequence([
+                Animated.timing(scale, {
+                    toValue: 1.2,
+                    duration: 1000,
+                    useNativeDriver: true,
+                }),
+                Animated.timing(scale, {
+                    toValue: 1,
+                    duration: 1000,
+                    useNativeDriver: true,
+                }),
+            ]),
+        ]).start(onAnimationEnd);
+    }, []);
+
+    return (
+        <Animated.Image
+            source={require('../../assets/games/coins-sm.png')}
+            style={[{
+                width: size,
+                height: size * 0.72,
+                position: 'absolute',
+                ...startPosition,
+                transform: [
+                    { translateX },
+                    { translateY },
+                    { rotate: rotate.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: ['0deg', '360deg'],
+                    })},
+                    { scale },
+                ],
+            }]}
+        />
+    );
+};
+
+// Функция для создания множества монет
+export const createCoins = (count) => {
+    return Array(count).fill(0).map((_, index) => ({
+        id: index,
+        startPosition: {
+            left: SCREEN_WIDTH / 2 - 25,
+            top: SCREEN_HEIGHT / 2 - 18,
+        },
+    }));
+};

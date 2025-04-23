@@ -13,6 +13,7 @@ import MatchesScreen from './screens/MathesScreen/MatchesScreen';
 import UserBetsScreen from './screens/UserBetsScreen';
 import MyAccountScreen from './screens/AccountScreen/MyAccountScreen';
 import EditAccountScreen from './screens/AccountScreen/EditAccountScreen';
+import AddMoneyScreen from './screens/AddMoneyScreen/AddMoneyScreen';
 const Stack = createNativeStackNavigator();
 
 export default function App() {
@@ -31,6 +32,7 @@ export default function App() {
               <Stack.Screen name="Bets" component={UserBetsScreen} />
               <Stack.Screen name="MyAccount" component={MyAccountScreen} />
               <Stack.Screen name="EditAccount" component={EditAccountScreen} />
+              <Stack.Screen name="AddMoney" component={AddMoneyScreen} />
             </Stack.Navigator>
           </NavigationContainer>
         </AuthProvider>

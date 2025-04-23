@@ -18,7 +18,7 @@ export const tabs = [
     {
         name: 'Leaderboard',
         icon: leadersImage,
-        route: 'Bets',
+        route: 'AddMoney',
     },
     {
         name: 'My account',
