@@ -1,5 +1,5 @@
 import { api } from '../../../dataConnection/apiRequests';
-import defaultGameImage from '../../../assets/games/game.png';
+import defaultGameImage from '../../../assets/icons/game.png';
 
 
 const gameImages = {

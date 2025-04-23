@@ -31,7 +31,7 @@ const UserProfile = ({ onImagePress, imageTimestamp }) => {
           />
         ) : (
           <Image
-            source={require('../../../assets/games/camera.png')}
+            source={require('../../../assets/icons/camera.png')}
             className='w-8 h-8 rounded-full '
           />
         )}

@@ -128,16 +128,22 @@ export const handlePlaceBet = async (
             matches.find(match => match.id === betData.matchId)
         );
         
-        await fetchUserBets();
-        await checkForUser();
+        await new Promise(resolve => setTimeout(resolve, 500));
+        
+        await Promise.all([
+            fetchUserBets(),
+            checkForUser()
+        ]);
         
         setIsCalculatorOpen(false);
         setSelectedMatchIndex(null);
-        
+
         setTimeout(async () => {
             await fetchUserBets();
             await checkForUser();
         }, 2000); 
+        
+
         
     } catch (error) {
         console.error('Error placing bet:', error);

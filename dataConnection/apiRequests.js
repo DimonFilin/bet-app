@@ -52,7 +52,6 @@ export const api = {
                 },
                 body: JSON.stringify(data)
             });
-
             return await response.json();
         } catch (error) {
             console.log(`${API_URL}${endpoint}`);

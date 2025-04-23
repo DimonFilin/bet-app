@@ -10,7 +10,8 @@ import MatchPlace from './components/MatchPlace/MatchPlace';
 import React from 'react';
 import GameItem from './components/GameItem/GameItem';
 import PeriodSelector from './components/PeriodSelector/PeriodSelector';
-import BetModals from './components/Modals/BetModals';
+import BetModals from '../components/CustomModals';
+import InfoModal from '../components/CustomModals';
 import {
     checkForUser,
     fetchUserBets,
@@ -27,7 +28,7 @@ import {
     handlePlaceBet
 } from './MatchScreenParts';
 
-import defaultGameImage from '../../assets/games/game.png';
+import defaultGameImage from '../../assets/icons/game.png';
 const gameImages = {
     'default': defaultGameImage,
 };
@@ -328,14 +329,23 @@ export default function MatchesScreen() {
             )}
             <BottomNav currentRoute="Matches"  />
             
-            
-            <BetModals
+            <InfoModal
                 showModal={showModal}
                 setShowModal={setShowModal}
-                showErrorModal={showErrorModal}
-                setShowErrorModal={setShowErrorModal}
-                successBet={successBet}
-                errorMessage={errorMessage}
+                type="success"
+                title="Bet successful!"
+                details={successBet ? {
+                    Team: successBet.team,
+                    Sum: successBet.amount
+                } : null}
+            />
+
+            <InfoModal
+                showModal={showErrorModal}
+                setShowModal={setShowErrorModal}
+                type="error"
+                title="Error"
+                message={errorMessage}
             />
         </SafeAreaView>
     );

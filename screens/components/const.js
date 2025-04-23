@@ -1,8 +1,8 @@
 
-import swordsImage from '../../assets/games/swords.png';
-import votesImage from '../../assets/games/votes.png';
-import leadersImage from '../../assets/games/leaders.png';
-import myaccountImage from '../../assets/games/myaccount.png';
+import swordsImage from '../../assets/icons/swords.png';
+import votesImage from '../../assets/icons/votes.png';
+import leadersImage from '../../assets/icons/leaders.png';
+import myaccountImage from '../../assets/icons/myaccount.png';
 
 export const tabs = [
     {   

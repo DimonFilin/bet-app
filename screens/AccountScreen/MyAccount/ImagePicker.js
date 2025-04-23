@@ -91,7 +91,7 @@ const ImagePickerComponent = ({ userId, onImageChange, onImagePress }) => {
           />
         ) : (
           <Image
-            source={require('../../../assets/games/camera.png')}
+            source={require('../../../assets/icons/camera.png')}
             className='w-10 h-10 rounded-full '
           />
         )}
@@ -103,7 +103,7 @@ const ImagePickerComponent = ({ userId, onImageChange, onImagePress }) => {
         className="absolute items-center justify-center w-[40px] h-[40px] rounded-full -bottom-0 -right-0 bg-theme-secondary"
       >
          <Image
-          source={require('../../../assets/games/bold-plus.png')}
+          source={require('../../../assets/icons/bold-plus.png')}
           className='w-[20px] h-[20px]'
         />
       </TouchableOpacity>

@@ -6,7 +6,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { api } from '../../dataConnection/apiRequests';
 import { API_URL } from '@env';
-import moneyImage from '../../assets/games/money.png';
+import moneyImage from '../../assets/icons/money.png';
 
 export default function Header({ title = "no title", showBackButton = false }) {
     const statusBarHeight = Platform.OS === 'android' ? StatusBar.currentHeight : 0;
@@ -69,7 +69,7 @@ export default function Header({ title = "no title", showBackButton = false }) {
                 <>
                     <TouchableOpacity onPress={handleGoBack} className='w-[25%]'>
                         <Image
-                            source={require('../../assets/games/back.png')}
+                            source={require('../../assets/icons/back.png')}
                             className='mt-1 w-fit'
                         />
                     </TouchableOpacity>

@@ -56,7 +56,7 @@ export const AnimatedCoin = ({ startPosition, onAnimationEnd }) => {
 
     return (
         <Animated.Image
-            source={require('../../assets/games/coins-sm.png')}
+            source={require('../../assets/icons/coins-sm.png')}
             style={[{
                 width: size,
                 height: size * 0.72,

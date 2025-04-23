@@ -30,7 +30,6 @@ export const fetchUserBets = async (user, token, setUserBets) => {
         api.init(token);
         
         const response = await api.get(`/bet/betByUserId/${user.id}`);
-        
         if (response && Array.isArray(response)) {
             setUserBets(response);
         } else if (response && response.data && Array.isArray(response.data)) {

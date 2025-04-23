@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { TouchableOpacity, Text, Image } from 'react-native';
-import defaultGameImage from '../../../../assets/games/game.png';
+import defaultGameImage from '../../../../assets/icons/game.png';
 
 const gameDisplayNames = {
     'Counter-Strike': 'CS:GO',

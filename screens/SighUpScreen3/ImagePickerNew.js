@@ -124,14 +124,14 @@ export default function ImagePickerNew() {
                     />
                 ) : (
                     <Image 
-                        source={require('../../assets/games/camera.png')}
+                        source={require('../../assets/icons/camera.png')}
                         className='w-1/2 rounded-full h-1/2'
                     />
                 )}
 
                 <View className='absolute bottom-0 right-0 w-[50px] h-[50px] rounded-full bg-[#0166FE] items-center justify-center border-2 border-[#0166FE]'>
                     <Image
-                        source={require('../../assets/games/bold-plus.png')}
+                        source={require('../../assets/icons/bold-plus.png')}
                         className='w-[25px] h-[25px]'
                         style={{ tintColor: 'white' }}
                     />

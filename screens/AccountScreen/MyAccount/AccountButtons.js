@@ -7,17 +7,17 @@ const AccountButtons = () => {
   const navigation = useNavigation();
   const buttons = [
     {
-      icon: require('../../../assets/games/settings.png'),
+      icon: require('../../../assets/icons/settings.png'),
       text: 'Settings',
       onPress: () => { }
     },
     {
-      icon: require('../../../assets/games/edit.png'),
+      icon: require('../../../assets/icons/edit.png'),
       text: 'Edit profile',
       onPress: () => { navigation.push('EditAccount'); }
     },
     {
-      icon: require('../../../assets/games/link.png'),
+      icon: require('../../../assets/icons/link.png'),
       text: 'Link other accounts',
       onPress: () => { }
     },
