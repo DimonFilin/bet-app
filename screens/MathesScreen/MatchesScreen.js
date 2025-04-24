@@ -10,7 +10,6 @@ import MatchPlace from './components/MatchPlace/MatchPlace';
 import React from 'react';
 import GameItem from './components/GameItem/GameItem';
 import PeriodSelector from './components/PeriodSelector/PeriodSelector';
-import BetModals from '../components/CustomModals';
 import InfoModal from '../components/CustomModals';
 import {
     checkForUser,
@@ -21,7 +20,6 @@ import {
     seamlessUpdateMatches,
     handleRefresh,
     handleLoadMore,
-    handleSort,
     handleGameSelect,
     handleMatchPress,
     handleCalculatorClose,
@@ -33,15 +31,12 @@ const gameImages = {
     'default': defaultGameImage,
 };
 
-
 export default function MatchesScreen() {
     const { user, token, logout, isAuthenticated, updateUser } = useAuth();
-    const { get } = api;
     const [matches, setMatches] = useState([]);
     const [games, setGames] = useState([]);
     const [selectedGame, setSelectedGame] = useState(null);
     const navigation = useNavigation();
-    const [sortOrder, setSortOrder] = useState('desc');
     const [isLoading, setIsLoading] = useState(true);
     const [isRefreshing, setIsRefreshing] = useState(false);
     const [error, setError] = useState(null);
@@ -89,19 +84,9 @@ export default function MatchesScreen() {
             return;
         }
 
-        initialLoad(
-            token,
-            user,
-            setGames,
-            setUserBets,
-            selectedPeriod,
-            setMatches,
-            setSelectedGame,
-            preloadGameImages,
-            setIsInitialLoading,
-            setIsLoading,
-            setError,
-            setGameImagesCache
+        initialLoad(token, user, setGames, setUserBets, selectedPeriod, setMatches,
+            setSelectedGame, preloadGameImages, setIsInitialLoading, setIsLoading,
+            setError, setGameImagesCache
         );
     }, [isAuthenticated, token]);
 
@@ -109,20 +94,9 @@ export default function MatchesScreen() {
         if (selectedGame) {
             setPage(1);
             fetchMatches(
-                1,
-                true,
-                selectedGame,
-                selectedPeriod,
-                token,
-                setMatches,
-                setHasMore,
-                setPage,
-                setIsLoading,
-                setIsLoadingMore,
-                setIsRefreshing,
-                setError,
-                logout,
-                navigation
+                1, true, selectedGame, selectedPeriod, token, setMatches, setHasMore,
+                setPage, setIsLoading, setIsLoadingMore, setIsRefreshing, setError,
+                logout, navigation
             );
         }
     }, [selectedGame]);
@@ -130,20 +104,9 @@ export default function MatchesScreen() {
     useEffect(() => {
         setPage(1);
         fetchMatches(
-            1,
-            true,
-            selectedGame,
-            selectedPeriod,
-            token,
-            setMatches,
-            setHasMore,
-            setPage,
-            setIsLoading,
-            setIsLoadingMore,
-            setIsRefreshing,
-            setError,
-            logout,
-            navigation
+            1, true, selectedGame, selectedPeriod, token, setMatches,
+            setHasMore, setPage, setIsLoading, setIsLoadingMore, setIsRefreshing,
+            setError, logout, navigation
         );
     }, [selectedPeriod]);
 
@@ -162,7 +125,7 @@ export default function MatchesScreen() {
 
     const renderMatchItem = ({ item, index }) => {
         return (
-            <MatchPlace 
+            <MatchPlace
                 match={item}
                 userBets={userBets}
                 onMatchPress={() => handleMatchPress(item.id, index, isCalculatorOpen, selectedMatchIndex, setIsCalculatorOpen, setSelectedMatchIndex, flatListRef)}
@@ -172,7 +135,7 @@ export default function MatchesScreen() {
                 onCalculatorClose={() => handleCalculatorClose(setIsCalculatorOpen, setSelectedMatchIndex, selectedMatchIndex, matches)}
                 totalMatches={matches.length}
                 onPlaceBet={(betData) =>
-                    handlePlaceBet(betData, user, token, updateUser, setErrorMessage, setShowErrorModal, setSuccessBet, setShowModal, matches,() => fetchUserBets(user, token, setUserBets), () =>checkForUser(user, updateUser), setIsCalculatorOpen, setSelectedMatchIndex, navigation)
+                    handlePlaceBet(betData, user, token, updateUser, setErrorMessage, setShowErrorModal, setSuccessBet, setShowModal, matches, () => fetchUserBets(user, token, setUserBets), () => checkForUser(user, updateUser), setIsCalculatorOpen, setSelectedMatchIndex, navigation)
                 }
             />
         );
@@ -190,7 +153,7 @@ export default function MatchesScreen() {
 
     return (
         <SafeAreaView className="flex-1 bg-theme-base">
-            <Header title="Play"  />
+            <Header title="Play" />
             {/* onSort={() => handleSort(matches, sortOrder, setMatches, setSortOrder)} */}
             {isInitialLoading ? (
                 <View className="items-center justify-center flex-1">
@@ -213,7 +176,7 @@ export default function MatchesScreen() {
                         </ScrollView>
                     </View>
 
-                    <PeriodSelector 
+                    <PeriodSelector
                         selectedPeriod={selectedPeriod}
                         onSelectPeriod={setSelectedPeriod}
                     />
@@ -232,20 +195,9 @@ export default function MatchesScreen() {
                                     setIsLoading(true);
                                     setError(null);
                                     fetchMatches(
-                                        1,
-                                        true,
-                                        selectedGame,
-                                        selectedPeriod,
-                                        token,
-                                        setMatches,
-                                        setHasMore,
-                                        setPage,
-                                        setIsLoading,
-                                        setIsLoadingMore,
-                                        setIsRefreshing,
-                                        setError,
-                                        logout,
-                                        navigation
+                                        1, true, selectedGame, selectedPeriod, token, setMatches,
+                                        setHasMore, setPage, setIsLoading, setIsLoadingMore,
+                                        setIsRefreshing, setError, logout, navigation
                                     );
                                 }}
                             >
@@ -258,9 +210,9 @@ export default function MatchesScreen() {
                             data={matches}
                             renderItem={renderMatchItem}
                             keyExtractor={(item) => item.id.toString()}
-                            contentContainerStyle={{ 
+                            contentContainerStyle={{
                                 padding: 16,
-                                paddingBottom: 500 
+                                paddingBottom: 500
                             }}
                             onEndReached={() => handleLoadMore(
                                 isLoadingMore,
@@ -322,13 +274,13 @@ export default function MatchesScreen() {
                                     }
                                 });
                             }}
-                            scrollEnabled={!isCalculatorOpen} 
+                            scrollEnabled={!isCalculatorOpen}
                         />
                     )}
                 </>
             )}
-            <BottomNav currentRoute="Matches"  />
-            
+            <BottomNav currentRoute="Matches" />
+
             <InfoModal
                 showModal={showModal}
                 setShowModal={setShowModal}

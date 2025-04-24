@@ -1,11 +1,11 @@
-import { useAuth } from '../dataConnection/AuthContext';
+import { useAuth } from '../../dataConnection/AuthContext';
 import { View, Text, FlatList, TouchableOpacity } from 'react-native';
 import { useState, useEffect } from 'react';
-import { api } from '../dataConnection/apiRequests';
+import { api } from '../../dataConnection/apiRequests';
 import { format } from 'date-fns';
-import Header from './components/Header';
+import Header from '../components/Header';
 import { useNavigation } from '@react-navigation/native';
-import BottomNav from './components/BottomNav';
+import BottomNav from '../components/BottomNav';
 
 export default function UserBetsScreen() {
     const { user, token } = useAuth();
