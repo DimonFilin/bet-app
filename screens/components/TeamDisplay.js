@@ -1,9 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, Image } from 'react-native';
 import { PANDASCORE_TOKEN } from '@env';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import defaultTeamImage from '../../assets/icons/game.png';
 
-const teamImageCache = new Map();
+const CACHE_KEY = '@team_images_cache';
+const CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
+const MAX_CACHE_SIZE = 100;
+
+const memoryCache = new Map();
 
 const TeamDisplay = ({ 
     teamId, 
@@ -24,13 +29,58 @@ const TeamDisplay = ({
     const [isCustomImage, setIsCustomImage] = useState(false);
 
     useEffect(() => {
+        const loadCache = async () => {
+            try {
+                const cachedData = await AsyncStorage.getItem(CACHE_KEY);
+                if (cachedData) {
+                    const { data, timestamp } = JSON.parse(cachedData);
+                    // Проверяем TTL
+                    if (Date.now() - timestamp < CACHE_TTL) {
+                        Object.entries(data).forEach(([id, url]) => {
+                            memoryCache.set(id, url);
+                        });
+                    } else {
+                        await AsyncStorage.removeItem(CACHE_KEY);
+                        memoryCache.clear();
+                    }
+                }
+            } catch (error) {
+                console.warn('Error loading image cache:', error);
+            }
+        };
+
+        loadCache();
+    }, []);
+
+    const saveCache = async () => {
+        try {
+            const cacheData = {
+                data: Object.fromEntries(memoryCache),
+                timestamp: Date.now()
+            };
+            await AsyncStorage.setItem(CACHE_KEY, JSON.stringify(cacheData));
+        } catch (error) {
+            console.warn('Error saving image cache:', error);
+        }
+    };
+
+    const cleanupCache = () => {
+        if (memoryCache.size > MAX_CACHE_SIZE) {
+            const entries = Array.from(memoryCache.entries());
+            const toRemove = entries.slice(0, entries.length - MAX_CACHE_SIZE);
+            toRemove.forEach(([key]) => memoryCache.delete(key));
+            saveCache();
+        }
+    };
+
+    useEffect(() => {
         const fetchTeamImage = async () => {
             if (!teamId) {
                 return;
             }
 
-            if (teamImageCache.has(teamId)) {
-                const cachedImage = teamImageCache.get(teamId);
+            if (memoryCache.has(teamId)) {
+                const cachedImage = memoryCache.get(teamId);
                 setTeamImage(cachedImage);
                 setIsCustomImage(true);
                 setIsDefaultImage(false);
@@ -47,10 +97,13 @@ const TeamDisplay = ({
                 if (response.ok) {
                     const data = await response.json();
                     if (data.image_url) {
-                        teamImageCache.set(teamId, data.image_url);
+                        memoryCache.set(teamId, data.image_url);
                         setTeamImage(data.image_url);
                         setIsCustomImage(true);
                         setIsDefaultImage(false);
+                        
+                        cleanupCache();
+                        saveCache();
                     } else {
                         console.warn(`Image of team ${teamName} (ID: ${teamId}) not found in API`);
                         setIsCustomImage(false);

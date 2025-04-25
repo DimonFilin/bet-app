@@ -1,12 +1,11 @@
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
-import BetPlaceTeamDisplay from './TeamDisplay';
+import BetPlaceTeamDisplay from '../../../components/TeamDisplay';
 
 const TeamsSection = ({
     match, hasBetOnTeamA,
     hasBetOnTeamB,
 }) => {
-    console.log(match);
     return (
         <View className="flex-row items-center justify-between mb-3">
             <BetPlaceTeamDisplay

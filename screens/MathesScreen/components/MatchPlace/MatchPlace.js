@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { View, TouchableOpacity, Animated } from 'react-native';
 import BetCalculatorSection from './BetCalculatorSection';
-import TeamDisplay from './TeamDisplay';
 import MatchTimeStatus from './MatchTimeStatus';
 import MatchHeader from './MatchHeader';
 import TeamsSection from './TeamsSection';
