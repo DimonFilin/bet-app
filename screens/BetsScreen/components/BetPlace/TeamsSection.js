@@ -1,14 +1,15 @@
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
-import TeamDisplay from './TeamDisplay';
+import BetPlaceTeamDisplay from './TeamDisplay';
 
 const TeamsSection = ({
     match, hasBetOnTeamA,
     hasBetOnTeamB,
 }) => {
+    console.log(match);
     return (
         <View className="flex-row items-center justify-between mb-3">
-            <TeamDisplay
+            <BetPlaceTeamDisplay
                 teamId={match.teamAId}
                 teamName={match.teamA}
                 hasBet={hasBetOnTeamA}
@@ -17,7 +18,7 @@ const TeamsSection = ({
             <View className="mx-2">
                 <Text className="text-xl text-gray-100">VS</Text>
             </View>
-            <TeamDisplay
+            <BetPlaceTeamDisplay
                 teamId={match.teamBId}
                 teamName={match.teamB}
                 hasBet={hasBetOnTeamB}

@@ -8,9 +8,8 @@ import BottomNav from '../components/BottomNav';
 import BetPlace from './components/BetPlace/BetPlace';
 import { checkForUser } from './BetsScreenParts';
 
-const PER_PAGE = 10;
+const PER_PAGE = 100;
 
-// Мемоизированный компонент для рендеринга элемента списка
 const MemoizedBetItem = memo(({ bet }) => {
     return <BetPlace bet={bet} />;
 });
@@ -97,7 +96,7 @@ export default function BetsScreen() {
                     />
                 </TouchableOpacity>
                 <Text className="mx-4 text-white">
-                    Страница {currentPage} из {totalPages}
+                    Page {currentPage} of {totalPages}
                 </Text>
                 <TouchableOpacity 
                     onPress={handleNextPage}
@@ -113,12 +112,9 @@ export default function BetsScreen() {
         );
     };
 
-    // Мемоизированная функция рендеринга элемента
     const renderItem = useCallback(({ item }) => {
         return <MemoizedBetItem bet={item} />;
     }, []);
-
-    // Мемоизированная функция для keyExtractor
     const keyExtractor = useCallback((item) => {
         return `bet-${item.id}-${item.matchId}-${item.team}`;
     }, []);

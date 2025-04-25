@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, Image } from 'react-native';
 import { PANDASCORE_TOKEN } from '@env';
 import defaultTeamImage from '../../../../assets/icons/game.png';
-const teamImageCache = {};
+
+const teamImageCache = new Map();
 
 const TeamDisplay = ({ teamId, teamName, hasBet, isLeft }) => {
     const [teamImage, setTeamImage] = useState(defaultTeamImage);
@@ -16,8 +17,9 @@ const TeamDisplay = ({ teamId, teamName, hasBet, isLeft }) => {
                 return;
             }
 
-            if (teamImageCache[teamId]) {
-                setTeamImage(teamImageCache[teamId]);
+            if (teamImageCache.has(teamId)) {
+                const cachedImage = teamImageCache.get(teamId);
+                setTeamImage(cachedImage);
                 setIsCustomImage(true);
                 setIsDefaultImage(false);
                 return;
@@ -33,26 +35,29 @@ const TeamDisplay = ({ teamId, teamName, hasBet, isLeft }) => {
                 if (response.ok) {
                     const data = await response.json();
                     if (data.image_url) {
-                        teamImageCache[teamId] = data.image_url;
+                        teamImageCache.set(teamId, data.image_url);
                         setTeamImage(data.image_url);
                         setIsCustomImage(true);
                         setIsDefaultImage(false);
                     } else {
+                        console.warn(`Image of team ${teamName} (ID: ${teamId}) not found in API`);
                         setIsCustomImage(false);
                         setIsDefaultImage(true);
                     }
                 } else {
+                    console.warn(`Error loading image of team ${teamName} (ID: ${teamId}): ${response.status}`);
                     setIsCustomImage(false);
                     setIsDefaultImage(true);
                 }
             } catch (error) {
+                console.warn(`Error loading image of team ${teamName} (ID: ${teamId}):`, error);
                 setIsCustomImage(false);
                 setIsDefaultImage(true);
             }
         };
 
         fetchTeamImage();
-    }, [teamId]);
+    }, [teamId, teamName]);
 
     const getBorderStyle = () => {
         if (hasBet) {
@@ -103,3 +108,14 @@ const TeamDisplay = ({ teamId, teamName, hasBet, isLeft }) => {
 };
 
 export default TeamDisplay; 
+//const BetPlaceTeamDisplay = ({ teamId, teamName, hasBet, isLeft }) => {
+//     return (
+//         <TeamDisplay
+//             teamId={teamId}
+//             teamName={teamName}
+//             hasBet={hasBet}
+//             isLeft={isLeft}
+//             showBorder={true}
+//         />
+//     );
+// };

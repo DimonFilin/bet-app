@@ -1,5 +1,5 @@
 import { useAuth } from '../../dataConnection/AuthContext';
-import { View, Text, FlatList, TouchableOpacity, ActivityIndicator, ScrollView, RefreshControl } from 'react-native';
+import { View, Text, FlatList, TouchableOpacity, ActivityIndicator, ScrollView, RefreshControl, Image } from 'react-native';
 import { useState, useEffect, useRef, useCallback, memo } from 'react';
 import { api } from '../../dataConnection/apiRequests';
 import Header from '../components/Header';
@@ -12,26 +12,16 @@ import GameItem from './components/GameItem/GameItem';
 import PeriodSelector from './components/PeriodSelector/PeriodSelector';
 import InfoModal from '../components/CustomModals';
 import {
-    checkForUser,
-    fetchUserBets,
-    preloadGameImages,
-    initialLoad,
-    fetchMatches,
-    seamlessUpdateMatches,
-    handleRefresh,
-    handleLoadMore,
-    handleGameSelect,
-    handleMatchPress,
-    handleCalculatorClose,
-    handlePlaceBet
+    checkForUser, fetchUserBets, preloadGameImages, initialLoad,
+    fetchMatches, seamlessUpdateMatches, handleRefresh, handleLoadMore,
+    handleGameSelect, handleMatchPress, handleCalculatorClose, handlePlaceBet
 } from './MatchScreenParts';
-
+import NoMatches from './components/NoMatches';
 import defaultGameImage from '../../assets/icons/game.png';
 const gameImages = {
     'default': defaultGameImage,
 };
 
-// Мемоизированные компоненты
 const MemoizedGameItem = memo(({ item, isSelected, onSelect, gameImagesCache, setGameImagesCache }) => {
     return (
         <GameItem
@@ -44,17 +34,8 @@ const MemoizedGameItem = memo(({ item, isSelected, onSelect, gameImagesCache, se
     );
 });
 
-const MemoizedMatchPlace = memo(({ 
-    match, 
-    userBets, 
-    onMatchPress, 
-    index, 
-    isCalculatorOpen, 
-    isSelected, 
-    onCalculatorClose, 
-    totalMatches,
-    onPlaceBet 
-}) => {
+const MemoizedMatchPlace = memo(({ match, userBets, onMatchPress, index,
+    isCalculatorOpen, isSelected, onCalculatorClose, totalMatches, onPlaceBet }) => {
     return (
         <MatchPlace
             match={match}
@@ -97,14 +78,13 @@ export default function MatchesScreen() {
 
     useEffect(() => {
         checkForUser(user, updateUser);
+        fetchUserBets(user, token, setUserBets);
         refreshIntervalRef.current = setInterval(() => {
             seamlessUpdateMatches(
-                selectedGame,
-                selectedPeriod,
-                token,
-                setMatches,
-                setHasMore
+                selectedGame, selectedPeriod,
+                token, setMatches, setHasMore
             );
+
             fetchUserBets(user, token, setUserBets);
             checkForUser(user, updateUser);
         }, 60000);
@@ -148,8 +128,6 @@ export default function MatchesScreen() {
             setError, logout, navigation
         );
     }, [selectedPeriod]);
-
-    // Мемоизированные функции рендеринга
     const renderGameItem = useCallback(({ item }) => {
         const isSelected = selectedGame === item;
         return (
@@ -254,7 +232,7 @@ export default function MatchesScreen() {
                             keyExtractor={keyExtractor}
                             contentContainerStyle={{
                                 padding: 16,
-                                paddingBottom:150
+                                paddingBottom: 150
                             }}
                             initialNumToRender={10}
                             maxToRenderPerBatch={10}
@@ -305,9 +283,7 @@ export default function MatchesScreen() {
                                 />
                             }
                             ListEmptyComponent={
-                                <View className="items-center justify-center flex-1 p-4">
-                                    <Text className="text-gray-500">No matches found for {selectedGame?.name || 'selected game'}</Text>
-                                </View>
+                                <NoMatches />
                             }
                             onScrollToIndexFailed={(info) => {
                                 const wait = new Promise(resolve => setTimeout(resolve, 500));
