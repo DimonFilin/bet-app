@@ -40,7 +40,7 @@ export const initialLoad = async (
 
         const dateRange = getDateRange(selectedPeriod);
         const matchesResponse = await api.get(
-            `/match/matches/${gamesResponse[0] ? `${gamesResponse[0]}` : ''}?page=1&perPage=10&filter=%7B%7D&order=asc&sort=time&from=${dateRange.from}&to=${dateRange.to}&upcoming=true`
+            `/match/matches/${gamesResponse[0] ? `${gamesResponse[0]}` : ''}?page=1&perPage=20&filter=%7B%7D&order=asc&sort=time&from=${dateRange.from}&to=${dateRange.to}&upcoming=true`
         );
         setMatches(matchesResponse.data);
         setSelectedGame(gamesResponse[0]);

@@ -68,7 +68,7 @@ const EditAccountScreen = () => {
     <SafeAreaView className="flex-1 bg-theme-base">
       <View className="flex-1">
         <Header 
-          title="Edit profile" 
+          title="Edit account" 
           showBackButton={true}
         />
 

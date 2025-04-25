@@ -1,6 +1,6 @@
 import { useAuth } from '../../dataConnection/AuthContext';
 import { View, Text, FlatList, TouchableOpacity, ActivityIndicator, ScrollView, RefreshControl } from 'react-native';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback, memo } from 'react';
 import { api } from '../../dataConnection/apiRequests';
 import Header from '../components/Header';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -30,6 +30,45 @@ import defaultGameImage from '../../assets/icons/game.png';
 const gameImages = {
     'default': defaultGameImage,
 };
+
+// Мемоизированные компоненты
+const MemoizedGameItem = memo(({ item, isSelected, onSelect, gameImagesCache, setGameImagesCache }) => {
+    return (
+        <GameItem
+            item={item}
+            isSelected={isSelected}
+            onSelect={onSelect}
+            gameImagesCache={gameImagesCache}
+            setGameImagesCache={setGameImagesCache}
+        />
+    );
+});
+
+const MemoizedMatchPlace = memo(({ 
+    match, 
+    userBets, 
+    onMatchPress, 
+    index, 
+    isCalculatorOpen, 
+    isSelected, 
+    onCalculatorClose, 
+    totalMatches,
+    onPlaceBet 
+}) => {
+    return (
+        <MatchPlace
+            match={match}
+            userBets={userBets}
+            onMatchPress={onMatchPress}
+            index={index}
+            isCalculatorOpen={isCalculatorOpen}
+            isSelected={isSelected}
+            onCalculatorClose={onCalculatorClose}
+            totalMatches={totalMatches}
+            onPlaceBet={onPlaceBet}
+        />
+    );
+});
 
 export default function MatchesScreen() {
     const { user, token, logout, isAuthenticated, updateUser } = useAuth();
@@ -110,10 +149,11 @@ export default function MatchesScreen() {
         );
     }, [selectedPeriod]);
 
-    const renderGameItem = ({ item }) => {
+    // Мемоизированные функции рендеринга
+    const renderGameItem = useCallback(({ item }) => {
         const isSelected = selectedGame === item;
         return (
-            <GameItem
+            <MemoizedGameItem
                 item={item}
                 isSelected={isSelected}
                 onSelect={() => handleGameSelect(item, setSelectedGame)}
@@ -121,11 +161,11 @@ export default function MatchesScreen() {
                 setGameImagesCache={setGameImagesCache}
             />
         );
-    };
+    }, [selectedGame, gameImagesCache]);
 
-    const renderMatchItem = ({ item, index }) => {
+    const renderMatchItem = useCallback(({ item, index }) => {
         return (
-            <MatchPlace
+            <MemoizedMatchPlace
                 match={item}
                 userBets={userBets}
                 onMatchPress={() => handleMatchPress(item.id, index, isCalculatorOpen, selectedMatchIndex, setIsCalculatorOpen, setSelectedMatchIndex, flatListRef)}
@@ -139,7 +179,9 @@ export default function MatchesScreen() {
                 }
             />
         );
-    };
+    }, [userBets, isCalculatorOpen, selectedMatchIndex, matches, user, token, navigation]);
+
+    const keyExtractor = useCallback((item) => item.id.toString(), []);
 
     const renderFooter = () => {
         if (!isLoadingMore) return null;
@@ -209,11 +251,15 @@ export default function MatchesScreen() {
                             ref={flatListRef}
                             data={matches}
                             renderItem={renderMatchItem}
-                            keyExtractor={(item) => item.id.toString()}
+                            keyExtractor={keyExtractor}
                             contentContainerStyle={{
                                 padding: 16,
-                                paddingBottom: 500
+                                paddingBottom:150
                             }}
+                            initialNumToRender={10}
+                            maxToRenderPerBatch={10}
+                            windowSize={10}
+                            removeClippedSubviews={true}
                             onEndReached={() => handleLoadMore(
                                 isLoadingMore,
                                 hasMore,

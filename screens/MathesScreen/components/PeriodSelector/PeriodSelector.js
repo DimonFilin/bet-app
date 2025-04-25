@@ -10,12 +10,12 @@ const PeriodSelector = ({ selectedPeriod, onSelectPeriod }) => {
 
     return (
         <View className="flex-row justify-center mb-4">
-            <View className="flex-row overflow-hidden bg-black border border-blue-500 rounded-lg">
+            <View className="flex-row m-auto overflow-hidden bg-black border border-blue-500 rounded-full">
                 {periods.map((period) => (
                     <TouchableOpacity
                         key={period.id}
                         onPress={() => onSelectPeriod(period.id)}
-                        className={`px-4 py-2 ${
+                        className={`px-5 py-2 border-blue-500 ${
                             selectedPeriod === period.id
                                 ? 'bg-blue-500'
                                 : 'bg-black'

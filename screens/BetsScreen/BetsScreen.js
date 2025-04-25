@@ -1,6 +1,6 @@
 import { useAuth } from '../../dataConnection/AuthContext';
-import { View, FlatList, ActivityIndicator, RefreshControl, Text, Image, TouchableOpacity } from 'react-native';
-import { useState, useEffect, useRef } from 'react';
+import { View, FlatList, ActivityIndicator, Text, Image, TouchableOpacity, RefreshControl } from 'react-native';
+import { useState, useEffect, useRef, useCallback, memo } from 'react';
 import { api } from '../../dataConnection/apiRequests';
 import Header from '../components/Header';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -8,12 +8,18 @@ import BottomNav from '../components/BottomNav';
 import BetPlace from './components/BetPlace/BetPlace';
 import { checkForUser } from './BetsScreenParts';
 
-const PER_PAGE = 100;
+const PER_PAGE = 10;
+
+// Мемоизированный компонент для рендеринга элемента списка
+const MemoizedBetItem = memo(({ bet }) => {
+    return <BetPlace bet={bet} />;
+});
 
 export default function BetsScreen() {
     const { user, token, updateUser } = useAuth();
     const [bets, setBets] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
+    const [isRefreshing, setIsRefreshing] = useState(false);
     const [currentPage, setCurrentPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
     const refreshIntervalRef = useRef(null);
@@ -21,14 +27,15 @@ export default function BetsScreen() {
     const loadPage = async (pageNumber) => {
         try {
             const response = await api.get(`/bet/betByUserId/${user.id}?page=${pageNumber}&perPage=${PER_PAGE}&filter={}`);
-            console.log(response.data);
             setBets(response.data);
             setTotalPages(response.totalPages);
             setCurrentPage(pageNumber);
             setIsLoading(false);
+            setIsRefreshing(false);
         } catch (error) {
             console.error('Error loading page:', error);
             setIsLoading(false);
+            setIsRefreshing(false);
         }
     };
 
@@ -54,6 +61,11 @@ export default function BetsScreen() {
         }
     };
 
+    const handleRefresh = async () => {
+        setIsRefreshing(true);
+        await loadPage(currentPage);
+    };
+
     const handlePrevPage = () => {
         if (currentPage > 1) {
             setIsLoading(true);
@@ -73,7 +85,7 @@ export default function BetsScreen() {
         if (position === 'top' && currentPage === 1) return null;
 
         return (
-            <View className={`flex-row items-center justify-center py-4 ${position === 'top' ? 'border-b border-gray-700' : 'border-t border-gray-700'}`}>
+            <View className={`flex-row items-center justify-center py-2 ${position === 'top' ? 'border-b border-gray-700' : 'border-t border-gray-700'}`}>
                 <TouchableOpacity 
                     onPress={handlePrevPage}
                     disabled={currentPage === 1}
@@ -81,7 +93,7 @@ export default function BetsScreen() {
                 >
                     <Image 
                         source={require('../../assets/icons/back.png')} 
-                        className={`w-6 h-6 ${position === 'top' ? 'rotate-180' : ''}`}
+                        className={`w-6 h-6 '}`}
                     />
                 </TouchableOpacity>
                 <Text className="mx-4 text-white">
@@ -94,12 +106,22 @@ export default function BetsScreen() {
                 >
                     <Image 
                         source={require('../../assets/icons/back.png')} 
-                        className={`w-6 h-6 ${position === 'bottom' ? 'rotate-180' : ''}`}
+                        className={`w-6 h-6 rotate-[180deg] bg-orange-200'}`}
                     />
                 </TouchableOpacity>
             </View>
         );
     };
+
+    // Мемоизированная функция рендеринга элемента
+    const renderItem = useCallback(({ item }) => {
+        return <MemoizedBetItem bet={item} />;
+    }, []);
+
+    // Мемоизированная функция для keyExtractor
+    const keyExtractor = useCallback((item) => {
+        return `bet-${item.id}-${item.matchId}-${item.team}`;
+    }, []);
 
     useEffect(() => {
         checkForUser(user, updateUser);
@@ -108,7 +130,6 @@ export default function BetsScreen() {
 
         refreshIntervalRef.current = setInterval(() => {
             updateCurrentPage();
-            console.log('updateCurrentPage');
             checkForUser(user, updateUser);
         }, 30000);
 
@@ -119,39 +140,45 @@ export default function BetsScreen() {
         };
     }, [token, user.id]);
 
-    const renderBetItem = ({ item }) => {
-        return <BetPlace bet={item} />;
-    };
-
     return (
         <SafeAreaView className="flex-1 bg-theme-base">
-            <Header title="My Bets" />
+            <Header title="My votes" />
             
             {isLoading ? (
                 <View className="items-center justify-center flex-1">
                     <ActivityIndicator size="large" color="#FFFFFF" />
                 </View>
             ) : (
-                <View className="flex-1">
-                    {currentPage > 1 && renderPageControls('top')}
-                    
-                    <FlatList
-                        data={bets}
-                        renderItem={renderBetItem}
-                        keyExtractor={item => `bet-${item.id}-${item.matchId}-${item.team}`}
-                        contentContainerStyle={{
-                            padding: 16,
-                            paddingBottom: 500
-                        }}
-                        ListEmptyComponent={
-                            <View className="items-center justify-center flex-1 p-4">
-                                <Text className="text-gray-500">No bets found</Text>
-                            </View>
-                        }
-                    />
-
-                    {renderPageControls('bottom')}
-                </View>
+                <FlatList
+                    data={bets}
+                    renderItem={renderItem}
+                    keyExtractor={keyExtractor}
+                    contentContainerStyle={{
+                        paddingHorizontal: 16
+                    }}
+                    initialNumToRender={10}
+                    maxToRenderPerBatch={10}
+                    windowSize={10}
+                    removeClippedSubviews={true}
+                    refreshControl={
+                        <RefreshControl
+                            refreshing={isRefreshing}
+                            onRefresh={handleRefresh}
+                            colors={['#0000ff']}
+                        />
+                    }
+                    ListHeaderComponent={
+                        currentPage > 1 ? renderPageControls('top') : null
+                    }
+                    ListFooterComponent={
+                        currentPage < totalPages ? renderPageControls('bottom') : null
+                    }
+                    ListEmptyComponent={
+                        <View className="items-center justify-center flex-1 p-4">
+                            <Text className="text-gray-500">No bets found</Text>
+                        </View>
+                    }
+                />
             )}
             
             <BottomNav currentRoute="Bets" />

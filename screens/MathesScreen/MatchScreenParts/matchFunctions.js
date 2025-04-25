@@ -58,7 +58,7 @@ export const fetchMatches = async (
 
         const dateRange = getDateRange(selectedPeriod);
         const response = await api.get(
-            `/match/matches/${selectedGame ? `${selectedGame}` : ''}?page=${pageNum}&perPage=10&filter=%7B%7D&order=asc&sort=time&from=${dateRange.from}&to=${dateRange.to}&upcoming=true`
+            `/match/matches/${selectedGame ? `${selectedGame}` : ''}?page=${pageNum}&perPage=20&filter=%7B%7D&order=asc&sort=time&from=${dateRange.from}&to=${dateRange.to}&upcoming=true`
         );
         let filteredMatches = response.data;
 
@@ -99,7 +99,7 @@ export const seamlessUpdateMatches = async (
 
         const dateRange = getDateRange(selectedPeriod);
         const response = await api.get(
-            `/match/matches/${selectedGame ? `${selectedGame}` : ''}?page=1&perPage=10&filter=%7B%7D&order=asc&sort=time&from=${dateRange.from}&to=${dateRange.to}&upcoming=true`
+            `/match/matches/${selectedGame ? `${selectedGame}` : ''}?page=1&perPage=20&filter=%7B%7D&order=asc&sort=time&from=${dateRange.from}&to=${dateRange.to}&upcoming=true`
         );
         const newMatches = response.data;
 
