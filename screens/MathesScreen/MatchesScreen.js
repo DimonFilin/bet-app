@@ -18,6 +18,7 @@ import {
 } from './MatchScreenParts';
 import NoMatches from './components/NoMatches';
 import defaultGameImage from '../../assets/icons/game.png';
+import { useNotification } from '../../contexts/NotificationContext';
 const gameImages = {
     'default': defaultGameImage,
 };
@@ -71,10 +72,7 @@ export default function MatchesScreen() {
     const [isCalculatorOpen, setIsCalculatorOpen] = useState(false);
     const [selectedMatchIndex, setSelectedMatchIndex] = useState(null);
     const [isInitialLoading, setIsInitialLoading] = useState(true);
-    const [successBet, setSuccessBet] = useState(null);
-    const [showModal, setShowModal] = useState(false);
-    const [errorMessage, setErrorMessage] = useState('');
-    const [showErrorModal, setShowErrorModal] = useState(false);
+    const { showNotification } = useNotification();
 
     useEffect(() => {
         checkForUser(user, updateUser);
@@ -153,7 +151,7 @@ export default function MatchesScreen() {
                 onCalculatorClose={() => handleCalculatorClose(setIsCalculatorOpen, setSelectedMatchIndex, selectedMatchIndex, matches)}
                 totalMatches={matches.length}
                 onPlaceBet={(betData) =>
-                    handlePlaceBet(betData, user, token, updateUser, setErrorMessage, setShowErrorModal, setSuccessBet, setShowModal, matches, () => fetchUserBets(user, token, setUserBets), () => checkForUser(user, updateUser), setIsCalculatorOpen, setSelectedMatchIndex, navigation)
+                    handlePlaceBet(betData, user, token, updateUser, matches, () => fetchUserBets(user, token, setUserBets), () => checkForUser(user, updateUser), setIsCalculatorOpen, setSelectedMatchIndex, navigation)
                 }
             />
         );
@@ -302,25 +300,6 @@ export default function MatchesScreen() {
                 </>
             )}
             <BottomNav currentRoute="Matches" />
-
-            <InfoModal
-                showModal={showModal}
-                setShowModal={setShowModal}
-                type="success"
-                title="Bet successful!"
-                details={successBet ? {
-                    Team: successBet.team,
-                    Sum: successBet.amount
-                } : null}
-            />
-
-            <InfoModal
-                showModal={showErrorModal}
-                setShowModal={setShowErrorModal}
-                type="error"
-                title="Error"
-                message={errorMessage}
-            />
         </SafeAreaView>
     );
 }

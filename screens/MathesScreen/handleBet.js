@@ -1,14 +1,14 @@
 import { api } from '../../dataConnection/apiRequests';
-export const handleBet = async (betAmount, selectedTeam, user, token, matchId, updateUser, setError, setSuccessBet, setShowModal, match) => {
+export const handleBet = async (betAmount, selectedTeam, user, token, matchId, updateUser, setShowModalError, showModalSuccess, match) => {
     const amount = parseFloat(betAmount);
     if (isNaN(amount) || amount <= 0) {
-        setError('Please enter a valid amount');
+        setShowModalError('Please enter a valid amount');
         return;
     }
    
     
     if (!selectedTeam) {
-        setError('Please select a team');
+        setShowModalError('Please select a team');
         return;
     }
 
@@ -22,7 +22,7 @@ export const handleBet = async (betAmount, selectedTeam, user, token, matchId, u
         });
         
         if (!response || response.error) {
-            setError('Failed to create bet');
+            setShowModalError('Failed to create bet');
             return;
         }
         
@@ -30,13 +30,13 @@ export const handleBet = async (betAmount, selectedTeam, user, token, matchId, u
         updateUser({ money: newBalance });
         
         const teamName = selectedTeam === 1 ? match.teamA : match.teamB;
-        setSuccessBet({
-            amount: amount,
-            team: teamName
+        showModalSuccess({
+            title: 'Bet successful!',
+            message: `You bet ${amount} on ${teamName}`,
+            type: 'success'
         });
-        setShowModal(true);
     } catch (error) {
         console.log(error);
-        setError('Failed to place bet');
+        setShowModalError('Failed to place bet');
     }
 };

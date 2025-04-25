@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { handleBet } from '../handleBet';
+import { showNotification } from '../../../contexts/NotificationContext';
 
 export const handleRefresh = async (
     setIsRefreshing,
@@ -95,10 +96,6 @@ export const handlePlaceBet = async (
     user,
     token,
     updateUser,
-    setErrorMessage,
-    setShowErrorModal,
-    setSuccessBet,
-    setShowModal,
     matches,
     fetchUserBets,
     checkForUser,
@@ -106,19 +103,24 @@ export const handlePlaceBet = async (
     setSelectedMatchIndex,
     navigation
 ) => {
+    console.log('Starting handlePlaceBet with data:', { betData, user });
+
     try {
         if (betData.amount > user.money) {
-            setErrorMessage('Not enough money');
-            setShowErrorModal(true);
+            console.log('Insufficient funds:', { amount: betData.amount, balance: user.money });
+            showNotification({
+                title: 'Ошибка',
+                message: 'Недостаточно средств',
+                type: 'error'
+            });
             setTimeout(() => {
-                setErrorMessage('');
-                setShowErrorModal(false);
                 navigation.navigate('AddMoney');
             }, 3000);
             return;
         }
         
-        await handleBet(
+        console.log('Placing bet with data:', betData);
+        const result = await handleBet(
             betData.amount.toString(),
             betData.teamId,
             user,
@@ -126,16 +128,28 @@ export const handlePlaceBet = async (
             betData.matchId,
             updateUser,
             (errorMsg) => {
-                setErrorMessage(errorMsg);
-                setShowErrorModal(true);
+                console.error('Bet error:', errorMsg);
+                showNotification({
+                    title: 'Ошибка',
+                    message: errorMsg,
+                    type: 'error'
+                });
             },
-            setSuccessBet,
-            setShowModal,
+            (successData) => {
+                console.log('Bet success:', successData);
+                showNotification({
+                    title: 'Успешно!',
+                    message: `Ставка на команду ${successData.team} на сумму ${successData.amount}`,
+                    type: 'success'
+                });
+            },
             matches.find(match => match.id === betData.matchId)
         );
         
+        console.log('Bet result:', result);
         await new Promise(resolve => setTimeout(resolve, 500));
         
+        console.log('Updating user data...');
         await Promise.all([
             fetchUserBets(),
             checkForUser()
@@ -144,16 +158,19 @@ export const handlePlaceBet = async (
         setIsCalculatorOpen(false);
         setSelectedMatchIndex(null);
 
+        console.log('Scheduling final update...');
         setTimeout(async () => {
+            console.log('Performing final update...');
             await fetchUserBets();
             await checkForUser();
-        }, 2000); 
-        
-
+        }, 2000);
         
     } catch (error) {
-        console.error('Error placing bet:', error);
-        setErrorMessage('An error occurred while placing bet');
-        setShowErrorModal(true);
+        console.error('Error in handlePlaceBet:', error);
+        showNotification({
+            title: 'Ошибка',
+            message: 'Произошла ошибка при размещении ставки',
+            type: 'error'
+        });
     }
 }; 
