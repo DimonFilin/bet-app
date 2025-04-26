@@ -32,7 +32,6 @@ export const handleBet = async (betAmount, selectedTeam, user, token, matchId, u
         const teamName = selectedTeam === 1 ? match.teamA : match.teamB;
         showModalSuccess({
             title: 'Bet successful!',
-            message: `You bet ${amount} on ${teamName}`,
             type: 'success'
         });
     } catch (error) {

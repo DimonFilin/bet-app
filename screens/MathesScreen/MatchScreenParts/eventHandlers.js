@@ -109,8 +109,8 @@ export const handlePlaceBet = async (
         if (betData.amount > user.money) {
             console.log('Insufficient funds:', { amount: betData.amount, balance: user.money });
             showNotification({
-                title: 'Ошибка',
-                message: 'Недостаточно средств',
+                title: 'Error',
+                message: 'Not enough gg',
                 type: 'error'
             });
             setTimeout(() => {
@@ -130,7 +130,7 @@ export const handlePlaceBet = async (
             (errorMsg) => {
                 console.error('Bet error:', errorMsg);
                 showNotification({
-                    title: 'Ошибка',
+                    title: 'Error',
                     message: errorMsg,
                     type: 'error'
                 });
@@ -138,8 +138,7 @@ export const handlePlaceBet = async (
             (successData) => {
                 console.log('Bet success:', successData);
                 showNotification({
-                    title: 'Успешно!',
-                    message: `Ставка на команду ${successData.team} на сумму ${successData.amount}`,
+                    ...successData,
                     type: 'success'
                 });
             },
@@ -168,8 +167,8 @@ export const handlePlaceBet = async (
     } catch (error) {
         console.error('Error in handlePlaceBet:', error);
         showNotification({
-            title: 'Ошибка',
-            message: 'Произошла ошибка при размещении ставки',
+            title: 'Error',
+            message: 'An error occurred while placing a bet',
             type: 'error'
         });
     }

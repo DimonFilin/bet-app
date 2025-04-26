@@ -24,19 +24,19 @@ const Notification = ({
             case 'success':
                 return {
                     bg: 'bg-green-500',
-                    text: 'text-white',
+                    text: 'text-black',
                     border: 'border-green-600'
                 };
             case 'error':
                 return {
-                    bg: 'bg-red-500',
-                    text: 'text-white',
-                    border: 'border-red-600'
+                    bg: 'bg-theme-danger',
+                    text: 'text-black',
+                    border: 'border-theme-danger'
                 };
             case 'info':
                 return {
                     bg: 'bg-blue-500',
-                    text: 'text-white',
+                    text: 'text-black',
                     border: 'border-blue-600'
                 };
             default:
@@ -89,12 +89,12 @@ const Notification = ({
         >
             <View className={`flex-row items-center p-4 ${styles.bg}`}>
 
-            {type == 'success' ? (
-  <ModalSuccess width={24} height={24} />
-) : (
-  <ModalError width={24} height={24} />
-)}
-                <View className="flex-1">
+                {type == 'success' ? (
+                    <ModalSuccess width={24} height={24} />
+                ) : (
+                    <ModalError width={24} height={24} />
+                )}
+                <View className="flex-1 ml-4">
                     <Text className={`text-lg font-bold ${styles.text}`}>
                         {title}
                     </Text>

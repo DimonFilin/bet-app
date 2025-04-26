@@ -67,16 +67,16 @@ export default function Header({ title = "no title", showBackButton = false }) {
     }, [user?.money]);
 
     return (
-        <View style={{ marginTop: statusBarHeight * -0.6 }} className="flex-row items-center justify-between px-4 py-3 bg-theme-base min-h-[60px]">
+        <View style={{ marginTop: statusBarHeight * -0.6 }} className="flex-row items-center justify-between px-4 py-3 bg-theme-base min-h-[70px]">
             {showBackButton ? (
                 <>
                     <TouchableOpacity onPress={handleGoBack} className='w-[25%]'>
                         <Image
                             source={require('../../assets/icons/back.png')}
-                            className='mt-1 w-fit'
+                            className='mt-1 w-[12px] h-[20.5px]'
                         />
                     </TouchableOpacity>
-                    <Text className="flex-1 mx-2 text-xl font-bold text-center text-white">
+                    <Text className="flex-1 mx-2 ml-2 text-sm font-bold text-center text-white">
                         {title}
                     </Text>
                 </>
