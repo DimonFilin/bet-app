@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
-import TeamDisplay from '../../../components/TeamDisplay';
+import TeamDisplay from '../../../components/TeamDisplay/TeamDisplay';
 
 const TeamsSection = ({ 
     match, 

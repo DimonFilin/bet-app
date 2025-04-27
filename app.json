@@ -1,7 +1,10 @@
 {
   "expo": {
-    "name": "mobile-bet-api",
-    "slug": "mobile-bet-api",
+    "name": "Filin-mobile-bet",
+    "slug": "Filin-mobile-bet",
+    "icon": "./assets/logoApp.png",
+    "version": "1.0.0",
+    "orientation": "portrait",
     "android": {
       "package": "com.anonymous.mobilebetapi"
     },

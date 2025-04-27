@@ -1,10 +1,9 @@
 import { View, Image, TouchableOpacity } from 'react-native'
 import React, { useState, useEffect } from 'react'
-import { useAuth } from '../../dataConnection/AuthContext.js';
+import { useAuth } from '../../../dataConnection/AuthContext.js';
 import * as ImagePicker from 'expo-image-picker';
 import Spinner from 'react-native-loading-spinner-overlay';
-import { Icon } from 'react-native-elements';
-import { api } from '../../dataConnection/apiRequests.js';
+import { api } from '../../../dataConnection/apiRequests.js';
 
 export default function ImagePickerNew() {
     const [userId, setUserId] = useState(0);
@@ -124,14 +123,14 @@ export default function ImagePickerNew() {
                     />
                 ) : (
                     <Image 
-                        source={require('../../assets/icons/camera.png')}
+                        source={require('../../../assets/icons/camera.png')}
                         className='w-1/2 rounded-full h-1/2'
                     />
                 )}
 
                 <View className='absolute bottom-0 right-0 w-[50px] h-[50px] rounded-full bg-[#0166FE] items-center justify-center border-2 border-[#0166FE]'>
                     <Image
-                        source={require('../../assets/icons/bold-plus.png')}
+                        source={require('../../../assets/icons/bold-plus.png')}
                         className='w-[25px] h-[25px]'
                         style={{ tintColor: 'white' }}
                     />

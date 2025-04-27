@@ -1,56 +1,16 @@
 import { useAuth } from '../../dataConnection/AuthContext';
-import { View, Text, FlatList, TouchableOpacity, ActivityIndicator, ScrollView, RefreshControl, Image } from 'react-native';
-import { useState, useEffect, useRef, useCallback, memo } from 'react';
-import { api } from '../../dataConnection/apiRequests';
+import { View, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { useState, useEffect, useRef } from 'react';
 import Header from '../components/Header';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import BottomNav from '../components/BottomNav';
-import MatchPlace from './components/MatchPlace/MatchPlace';
-import React from 'react';
-import GameItem from './components/GameItem/GameItem';
 import PeriodSelector from './components/PeriodSelector/PeriodSelector';
-import InfoModal from '../components/CustomModals';
 import {
     checkForUser, fetchUserBets, preloadGameImages, initialLoad,
-    fetchMatches, seamlessUpdateMatches, handleRefresh, handleLoadMore,
-    handleGameSelect, handleMatchPress, handleCalculatorClose, handlePlaceBet
+    fetchMatches, seamlessUpdateMatches, GameList, MatchList
 } from './MatchScreenParts';
-import NoMatches from './components/NoMatches';
-import defaultGameImage from '../../assets/icons/game.png';
 import { useNotification } from '../../contexts/NotificationContext';
-const gameImages = {
-    'default': defaultGameImage,
-};
-
-const MemoizedGameItem = memo(({ item, isSelected, onSelect, gameImagesCache, setGameImagesCache }) => {
-    return (
-        <GameItem
-            item={item}
-            isSelected={isSelected}
-            onSelect={onSelect}
-            gameImagesCache={gameImagesCache}
-            setGameImagesCache={setGameImagesCache}
-        />
-    );
-});
-
-const MemoizedMatchPlace = memo(({ match, userBets, onMatchPress, index,
-    isCalculatorOpen, isSelected, onCalculatorClose, totalMatches, onPlaceBet }) => {
-    return (
-        <MatchPlace
-            match={match}
-            userBets={userBets}
-            onMatchPress={onMatchPress}
-            index={index}
-            isCalculatorOpen={isCalculatorOpen}
-            isSelected={isSelected}
-            onCalculatorClose={onCalculatorClose}
-            totalMatches={totalMatches}
-            onPlaceBet={onPlaceBet}
-        />
-    );
-});
 
 export default function MatchesScreen() {
     const { user, token, logout, isAuthenticated, updateUser } = useAuth();
@@ -126,53 +86,10 @@ export default function MatchesScreen() {
             setError, logout, navigation
         );
     }, [selectedPeriod]);
-    const renderGameItem = useCallback(({ item }) => {
-        const isSelected = selectedGame === item;
-        return (
-            <MemoizedGameItem
-                item={item}
-                isSelected={isSelected}
-                onSelect={() => handleGameSelect(item, setSelectedGame)}
-                gameImagesCache={gameImagesCache}
-                setGameImagesCache={setGameImagesCache}
-            />
-        );
-    }, [selectedGame, gameImagesCache]);
-
-    const renderMatchItem = useCallback(({ item, index }) => {
-        return (
-            <MemoizedMatchPlace
-                match={item}
-                userBets={userBets}
-                onMatchPress={() => handleMatchPress(item.id, index, isCalculatorOpen, selectedMatchIndex, setIsCalculatorOpen, setSelectedMatchIndex, flatListRef)}
-                index={index}
-                isCalculatorOpen={isCalculatorOpen}
-                isSelected={selectedMatchIndex === index}
-                onCalculatorClose={() => handleCalculatorClose(setIsCalculatorOpen, setSelectedMatchIndex, selectedMatchIndex, matches)}
-                totalMatches={matches.length}
-                onPlaceBet={(betData) =>
-                    handlePlaceBet(betData, user, token, updateUser, matches, () => fetchUserBets(user, token, setUserBets), () => checkForUser(user, updateUser), setIsCalculatorOpen, setSelectedMatchIndex, navigation)
-                }
-            />
-        );
-    }, [userBets, isCalculatorOpen, selectedMatchIndex, matches, user, token, navigation]);
-
-    const keyExtractor = useCallback((item) => item.id.toString(), []);
-
-    const renderFooter = () => {
-        if (!isLoadingMore) return null;
-
-        return (
-            <View className="py-4">
-                <ActivityIndicator size="small" color="#FFFFFF" />
-            </View>
-        );
-    };
 
     return (
         <SafeAreaView className="flex-1 bg-theme-base">
             <Header title="Play" />
-            {/* onSort={() => handleSort(matches, sortOrder, setMatches, setSortOrder)} */}
             {isInitialLoading ? (
                 <View className="items-center justify-center flex-1">
                     <ActivityIndicator size="large" color="#FFFFFF" />
@@ -180,19 +97,13 @@ export default function MatchesScreen() {
                 </View>
             ) : (
                 <>
-                    <View className="py-2">
-                        <ScrollView
-                            horizontal
-                            showsHorizontalScrollIndicator={false}
-                            contentContainerStyle={{ paddingHorizontal: 8 }}
-                        >
-                            {games.map(game => (
-                                <View key={game}>
-                                    {renderGameItem({ item: game })}
-                                </View>
-                            ))}
-                        </ScrollView>
-                    </View>
+                    <GameList
+                        games={games}
+                        selectedGame={selectedGame}
+                        setSelectedGame={setSelectedGame}
+                        gameImagesCache={gameImagesCache}
+                        setGameImagesCache={setGameImagesCache}
+                    />
 
                     <PeriodSelector
                         selectedPeriod={selectedPeriod}
@@ -223,78 +134,31 @@ export default function MatchesScreen() {
                             </TouchableOpacity>
                         </View>
                     ) : (
-                        <FlatList
-                            ref={flatListRef}
-                            data={matches}
-                            renderItem={renderMatchItem}
-                            keyExtractor={keyExtractor}
-                            contentContainerStyle={{
-                                padding: 16,
-                                paddingBottom: 150
-                            }}
-                            initialNumToRender={10}
-                            maxToRenderPerBatch={10}
-                            windowSize={10}
-                            removeClippedSubviews={true}
-                            onEndReached={() => handleLoadMore(
-                                isLoadingMore,
-                                hasMore,
-                                page,
-                                (nextPage) => fetchMatches(
-                                    nextPage,
-                                    false,
-                                    selectedGame,
-                                    selectedPeriod,
-                                    token,
-                                    setMatches,
-                                    setHasMore,
-                                    setPage,
-                                    setIsLoading,
-                                    setIsLoadingMore,
-                                    setIsRefreshing,
-                                    setError,
-                                    logout,
-                                    navigation
-                                ),
-                                setPage
-                            )}
-                            onEndReachedThreshold={0.5}
-                            ListFooterComponent={renderFooter}
-                            refreshControl={
-                                <RefreshControl
-                                    refreshing={isRefreshing}
-                                    onRefresh={() => handleRefresh(
-                                        setIsRefreshing,
-                                        setPage,
-                                        () => seamlessUpdateMatches(
-                                            selectedGame,
-                                            selectedPeriod,
-                                            token,
-                                            setMatches,
-                                            setHasMore
-                                        ),
-                                        fetchUserBets,
-                                        selectedGame,
-                                        selectedPeriod
-                                    )}
-                                    colors={['#0000ff']}
-                                />
-                            }
-                            ListEmptyComponent={
-                                <NoMatches />
-                            }
-                            onScrollToIndexFailed={(info) => {
-                                const wait = new Promise(resolve => setTimeout(resolve, 500));
-                                wait.then(() => {
-                                    if (flatListRef.current) {
-                                        flatListRef.current.scrollToIndex({
-                                            index: info.index,
-                                            animated: true
-                                        });
-                                    }
-                                });
-                            }}
-                            scrollEnabled={!isCalculatorOpen}
+                        <MatchList
+                            matches={matches}
+                            userBets={userBets}
+                            isCalculatorOpen={isCalculatorOpen}
+                            selectedMatchIndex={selectedMatchIndex}
+                            setIsCalculatorOpen={setIsCalculatorOpen}
+                            setSelectedMatchIndex={setSelectedMatchIndex}
+                            flatListRef={flatListRef}
+                            isLoadingMore={isLoadingMore}
+                            hasMore={hasMore}
+                            page={page}
+                            fetchMatches={fetchMatches}
+                            setPage={setPage}
+                            isRefreshing={isRefreshing}
+                            seamlessUpdateMatches={seamlessUpdateMatches}
+                            selectedGame={selectedGame}
+                            selectedPeriod={selectedPeriod}
+                            token={token}
+                            setMatches={setMatches}
+                            setHasMore={setHasMore}
+                            user={user}
+                            updateUser={updateUser}
+                            navigation={navigation}
+                            fetchUserBets={fetchUserBets}
+                            checkForUser={checkForUser}
                         />
                     )}
                 </>

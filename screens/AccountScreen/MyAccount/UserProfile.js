@@ -1,25 +1,30 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, Image, TouchableOpacity } from 'react-native';
 import { useAuth } from '../../../dataConnection/AuthContext';
-import { api } from '../../../dataConnection/apiRequests';
-
+import { apiImage } from '../../../dataConnection/apiImageRequests';
 
 const UserProfile = ({ onImagePress, imageTimestamp }) => {
   const { user } = useAuth();
   const [imageUrl, setImageUrl] = useState(false);
+  
   useEffect(() => {
     async function fetchImage() {
-      const imageExists = await api.checkImageExists(user?.id);
-      setImageUrl(imageExists);
+      
+      try {
+        const imageExists = await apiImage.checkImageExists(user?.id);
+        setImageUrl(imageExists);
+      } catch (error) {
+        console.error('UserProfile: Error checking image:', error);
+        setImageUrl(false);
+      }
     }
     fetchImage();
-  }, []);
+  }, [user?.id, imageTimestamp]);
 
   return (
     <View className="items-center p-4">
       <TouchableOpacity
         className='rounded-full items-center justify-center relative border-2 border-[#0166FE] w-24 h-24'
-
         onPress={onImagePress}>
         {imageUrl ? (
           <Image
@@ -28,6 +33,7 @@ const UserProfile = ({ onImagePress, imageTimestamp }) => {
               cache: 'reload'
             }}
             className="w-24 h-24 rounded-full"
+            onError={(e) => console.error('UserProfile: Image loading error:', e.nativeEvent.error)}
           />
         ) : (
           <Image

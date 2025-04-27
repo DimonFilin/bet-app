@@ -1,0 +1,62 @@
+import React from 'react';
+import { View, Text, Animated, TextInput } from 'react-native';
+
+export const AnimatedTextInput = ({
+    value,
+    onChangeText,
+    placeholder,
+    error,
+    labelAnim,
+    onFocus,
+    onBlur,
+    keyboardType = 'default',
+    secureTextEntry = false,
+    autoCapitalize = 'none',
+}) => {
+    const labelTop = labelAnim.interpolate({
+        inputRange: [0, 1],
+        outputRange: [18, -8],
+    });
+
+    const labelFontSize = labelAnim.interpolate({
+        inputRange: [0, 1],
+        outputRange: [16, 12],
+    });
+
+    return (
+        <View className="w-[80%]">
+            <View className={`px-0 py-0 mb-4 border ${error ? 'border-red-500' : 'border-white/30'} rounded-[36px] w-full bg-black/10`}>
+                <Animated.Text
+                    style={{
+                        position: 'absolute',
+                        left: 20,
+                        top: labelTop,
+                        fontSize: labelFontSize,
+                        color: error ? 'red' : 'white',
+                        backgroundColor: 'black',
+                        paddingHorizontal: 4,
+                        zIndex: 1,
+                    }}
+                >
+                    {placeholder}
+                </Animated.Text>
+
+                <TextInput
+                    value={value}
+                    onChangeText={onChangeText}
+                    onFocus={onFocus}
+                    onBlur={onBlur}
+                    placeholder=""
+                    placeholderTextColor="gray"
+                    keyboardType={keyboardType}
+                    secureTextEntry={secureTextEntry}
+                    autoCapitalize={autoCapitalize}
+                    className="h-[60px] bg-black/10 rounded-[50px] px-4 text-[16px] text-white"
+                />
+            </View>
+            {error && (
+                <Text className="mb-2 text-xs text-red-500">{error}</Text>
+            )}
+        </View>
+    );
+};

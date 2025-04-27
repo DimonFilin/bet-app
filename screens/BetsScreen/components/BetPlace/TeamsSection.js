@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
-import BetPlaceTeamDisplay from '../../../components/TeamDisplay';
+import BetPlaceTeamDisplay from '../../../components/TeamDisplay/TeamDisplay';
 
 const TeamsSection = ({
     match, hasBetOnTeamA,

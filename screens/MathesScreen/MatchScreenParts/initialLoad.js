@@ -1,5 +1,5 @@
 import { api } from '../../../dataConnection/apiRequests';
-import { getDateRange } from './matchFunctions';
+import { getDateRange } from './getDateRange';
 export const initialLoad = async (
     token,
     user,

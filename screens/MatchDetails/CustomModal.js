@@ -9,8 +9,7 @@ export default function CustomModal({ showModal, setShowModal, successBet }) {
             animationType="fade"
             transparent={true}
             visible={showModal}
-            onRequestClose={() => setShowModal(false)}
-        >
+            onRequestClose={() => setShowModal(false)}>
             <View className="items-center justify-center flex-1 bg-black/50">
                 <View className="bg-white rounded-xl p-6 m-4 w-[80%] items-center">
                     <View className="p-4 mb-4 bg-green-100 rounded-full">

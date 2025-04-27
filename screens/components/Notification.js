@@ -1,51 +1,45 @@
 import React, { useEffect } from 'react';
 import { View, Text, Image } from 'react-native';
-import Animated, { 
-    useAnimatedStyle, 
-    useSharedValue, 
-    withTiming,
-    Easing,
-    runOnJS
+import Animated, {
+    useAnimatedStyle,
+    useSharedValue, withTiming,
+    Easing, runOnJS
 } from 'react-native-reanimated';
+import { ModalSuccess, ModalError } from '../../assets/icons/icons';
 
-const Notification = ({ 
-    type = 'success', // success, error, info
-    title,
-    message,
-    icon,
-    duration = 3000,
-    onHide
+const Notification = ({
+    title, message,
+    type = 'success',
+    onClose,
+    duration = 3000
 }) => {
     const translateY = useSharedValue(-100);
     const opacity = useSharedValue(0);
-
-    const getStyles = () => {
+    const getTypeStyles = () => {
         switch (type) {
             case 'success':
                 return {
-                    container: 'bg-green-500',
-                    icon: require('../../assets/icons/success.png')
+                    bg: 'bg-green-500',
+                    border: 'border-green-600'
                 };
             case 'error':
                 return {
-                    container: 'bg-red-500',
-                    icon: require('../../assets/icons/error.png')
+                    bg: 'bg-theme-danger',
+                    border: 'border-theme-danger'
                 };
             case 'info':
                 return {
-                    container: 'bg-blue-500',
-                    icon: require('../../assets/icons/info.png')
+                    bg: 'bg-blue-500',
+                    border: 'border-blue-600'
                 };
             default:
                 return {
-                    container: 'bg-blue-500',
-                    icon: require('../../assets/icons/info.png')
+                    bg: 'bg-gray-500',
+                    border: 'border-gray-600'
                 };
         }
     };
-
-    const styles = getStyles();
-
+    const styles = getTypeStyles();
     const animatedStyle = useAnimatedStyle(() => {
         return {
             transform: [{ translateY: translateY.value }],
@@ -54,7 +48,6 @@ const Notification = ({
     });
 
     useEffect(() => {
-        // Показываем уведомление
         translateY.value = withTiming(0, {
             duration: 300,
             easing: Easing.out(Easing.ease)
@@ -63,7 +56,6 @@ const Notification = ({
             duration: 300
         });
 
-        // Скрываем через duration
         const timer = setTimeout(() => {
             translateY.value = withTiming(-100, {
                 duration: 300,
@@ -72,33 +64,37 @@ const Notification = ({
             opacity.value = withTiming(0, {
                 duration: 300
             }, () => {
-                runOnJS(onHide)();
+                runOnJS(onClose)();
             });
         }, duration);
-
-        return () => clearTimeout(timer);
+        return () => {
+            clearTimeout(timer);
+        };
     }, []);
-
     return (
         <Animated.View
-            style={animatedStyle}
-            className={`absolute top-0 left-0 right-0 z-50 ${styles.container}`}
+            style={[animatedStyle, { position: 'absolute', top: 0, left: 0, right: 0 }]}
+            className={`z-50 ${styles.bg} ${styles.border} border-b-2`}
         >
-            <View className="flex-row items-center p-4">
-                <Image
-                    source={icon || styles.icon}
-                    className="w-8 h-8 mr-3"
-                    resizeMode="contain"
-                />
-                <View className="flex-1">
-                    <Text className="text-lg font-bold text-white">{title}</Text>
+            <View className={`flex-row items-center p-4 ${styles.bg}`}>
+
+                {type == 'success' ? (
+                    <ModalSuccess width={24} height={24} />
+                ) : (
+                    <ModalError width={24} height={24} />
+                )}
+                <View className="flex-1 ml-4">
+                    <Text className={`text-lg font-bold text-black`}>
+                        {title}
+                    </Text>
                     {message && (
-                        <Text className="text-sm text-white opacity-90">{message}</Text>
+                        <Text className={`text-sm text-black`}>
+                            {message}
+                        </Text>
                     )}
                 </View>
             </View>
         </Animated.View>
     );
 };
-
-export default Notification; 
+export default Notification;

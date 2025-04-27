@@ -1,6 +1,6 @@
 import React from 'react';
 import { Animated } from 'react-native';
-import BetCalculator from './BetCalculator';
+import BetCalculator from './BetCalculator/BetCalculator';
 
 const BetCalculatorSection = ({ 
     isExpanded, 

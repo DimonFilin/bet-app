@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useCallback } from 'react';
 import { View } from 'react-native';
-import Notification from '../components/Notification/Notification';
+import Notification from '../screens/components/Notification';
 
 const NotificationContext = createContext();
 let showNotificationGlobal = null;
@@ -15,7 +15,6 @@ export const NotificationProvider = ({ children }) => {
         });
     }, []);
 
-    // Сохраняем функцию в глобальную переменную
     showNotificationGlobal = showNotification;
 
     const removeNotification = useCallback((id) => {
@@ -42,12 +41,11 @@ export const NotificationProvider = ({ children }) => {
     );
 };
 
-// Глобальная функция для показа уведомлений
 export const showNotification = (params) => {
     if (showNotificationGlobal) {
         showNotificationGlobal(params);
     } else {
-        console.error('NotificationProvider не инициализирован');
+        console.error('NotificationProvider not initialized');
     }
 };
 

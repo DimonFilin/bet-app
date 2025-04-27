@@ -4,7 +4,6 @@ import { useNavigation } from '@react-navigation/native';
 import { useAuth } from '../../dataConnection/AuthContext';
 import { useEffect, useState, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
-import { api } from '../../dataConnection/apiRequests';
 import { API_URL } from '@env';
 import moneyImage from '../../assets/icons/money.png';
 
@@ -46,12 +45,6 @@ export default function Header({ title = "no title", showBackButton = false }) {
 
     const handleAddMoney =  () => {
         navigation.navigate('AddMoney');
-        // try {
-        //     await api.put(`/user/user/${user.id}/add-money`, { sum: 10 });
-        //     await checkForUser();
-        // } catch (error) {
-        //     console.error('Error adding money:', error);
-        // }
     };
 
     useFocusEffect(

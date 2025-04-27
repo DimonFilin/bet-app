@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, Image, TouchableOpacity, Modal } from 'react-native';
 import { Icon } from 'react-native-elements';
 import * as ImagePicker from 'expo-image-picker';
-import { api } from '../../../dataConnection/apiRequests';
+import { apiImage } from '../../../dataConnection/apiImageRequests';
 
 const ImagePickerComponent = ({ userId, onImageChange, onImagePress }) => {
   const [loading, setLoading] = useState(false);
@@ -50,10 +50,10 @@ const ImagePickerComponent = ({ userId, onImageChange, onImagePress }) => {
 
   const refreshImage = async (id) => {
     try {
-      const exists = await api.checkImageExists(id);
+      const exists = await apiImage.checkImageExists(id);
       setImageExists(exists);
       if (exists) {
-        const imageUrl = await api.getImage(id);
+        const imageUrl = await apiImage.getImage(id);
         setCurrentImageUri(imageUrl);
         setTempImageUri(imageUrl);
         setImageTimestamp(Date.now());

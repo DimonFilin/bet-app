@@ -3,12 +3,10 @@ import { Animated, Dimensions } from 'react-native';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
-// Функция для получения случайного числа в диапазоне
 const getRandomNumber = (min, max) => {
     return Math.random() * (max - min) + min;
 };
 
-// Компонент анимированной монеты
 export const AnimatedCoin = ({ startPosition, onAnimationEnd }) => {
     const translateX = new Animated.Value(0);
     const translateY = new Animated.Value(0);
@@ -17,7 +15,6 @@ export const AnimatedCoin = ({ startPosition, onAnimationEnd }) => {
     const size = getRandomNumber(30, 50);
 
     React.useEffect(() => {
-        // Генерируем случайное направление (не только вверх)
         const angle = getRandomNumber(0, 360);
         const distance = getRandomNumber(SCREEN_WIDTH * 0.1, SCREEN_WIDTH * 0.4);
         const randomX = Math.cos(angle * Math.PI / 180) * distance;
@@ -76,7 +73,6 @@ export const AnimatedCoin = ({ startPosition, onAnimationEnd }) => {
     );
 };
 
-// Функция для создания множества монет
 export const createCoins = (count) => {
     return Array(count).fill(0).map((_, index) => ({
         id: index,

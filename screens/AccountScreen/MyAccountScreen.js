@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { View, SafeAreaView, Text, Modal, TouchableOpacity, Image } from 'react-native';
-import { useFocusEffect } from '@react-navigation/native';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useAuth } from '../../dataConnection/AuthContext';
 import UserProfile from './MyAccount/UserProfile';
 import AccountButtons from './MyAccount/AccountButtons';
@@ -26,10 +25,8 @@ const MyAccountScreen = () => {
   return (
     <SafeAreaView className="flex-1 bg-theme-base">
       <View className="flex-1">
-        {/* Header */}
         <Header title="My account" />
-
-        {/* Main Content */}
+        
         <View className="flex-1 p-4">
           <UserProfile
             onImagePress={handleImagePress}
@@ -48,9 +45,9 @@ const MyAccountScreen = () => {
                 <Image
                   source={{
                     uri: `https://dimaf.edu.andarrr.co.uk/api/upload/${user?.id}.webp?timaspamp=${imageTimestamp}`,
-
                   }}
                   className="w-full h-full rounded-lg"
+                  onError={(e) => console.error('MyAccountScreen: Modal image loading error:', e.nativeEvent.error)}
                 />
               </View>
             </TouchableOpacity>
@@ -60,7 +57,6 @@ const MyAccountScreen = () => {
           </View>
         </View>
 
-        {/* Logout Button */}
         <View className="p-4">
           <BlueButton
             text="Log out"

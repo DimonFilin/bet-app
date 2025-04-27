@@ -1,14 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { View, SafeAreaView, Text, Image, TouchableOpacity, Modal } from 'react-native';
 import { useAuth } from '../../dataConnection/AuthContext';
 import { useNavigation } from '@react-navigation/native';
 import Header from '../components/Header';
-import NameInput from '../components/NameInput';
 import BlueButton from '../components/BlueButton';
 import BottomNav from '../components/BottomNav';
-import ImagePickerComponent from './MyAccount/ImagePicker';
 import Spinner from 'react-native-loading-spinner-overlay';
-import { api } from '../../dataConnection/apiRequests';
+import handleSaveChanges from './MyAccount/handleSaveChanges';
+import ImagePickerComponent from './MyAccount/ImagePickerModal';
+import { AnimatedTextInput } from '../components/AnimatedTextInput';
+import { Animated } from 'react';
 
 const EditAccountScreen = () => {
   const { user, updateUser } = useAuth();
@@ -18,6 +19,9 @@ const EditAccountScreen = () => {
   const [loading, setLoading] = useState(false);
   const [tempImageUri, setTempImageUri] = useState(null);
   const [isImageModalVisible, setIsImageModalVisible] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
+  const [placeholderText, setPlaceholderText] = useState('Your name');
+  const labelAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     if (user?.id) {
@@ -33,35 +37,26 @@ const EditAccountScreen = () => {
     setIsImageModalVisible(true);
   };
 
-  const handleSaveChanges = async () => {
-    setLoading(true);
-    try {
-      let hasChanges = false;
+  const handleFocus = () => {
+    setIsFocused(true);
+    setPlaceholderText("Name");
+    Animated.timing(labelAnim, {
+      toValue: 1,
+      duration: 150,
+      useNativeDriver: false,
+    }).start();
+  };
 
-      if (name !== user?.name) {
-        await api.updateName(user.id, name);
-        await api.updateUserData(user, updateUser);
-        hasChanges = true;
-      }
-      
-      if (tempImageUri && tempImageUri !== `https://dimaf.edu.andarrr.co.uk/api/upload/${user.id}.webp`) {
-        await api.uploadImage(user.id, { uri: tempImageUri });
-        hasChanges = true;
-      }
-
-      if (hasChanges) {
-        console.log('Changes saved successfully');
-        navigation.navigate('MyAccount');
-      } else {
-        console.log('No changes to save');
-        navigation.navigate('MyAccount');
-      }
-    } catch (error) {
-      console.error('Error saving changes:', error);
-      setError('Failed to save changes');
-    } finally {
-      setLoading(false);
+  const handleBlur = () => {
+    if (!name) {
+      setPlaceholderText("Your name");
+      Animated.timing(labelAnim, {
+        toValue: 0,
+        duration: 150,
+        useNativeDriver: false,
+      }).start();
     }
+    setIsFocused(false);
   };
 
   return (
@@ -77,6 +72,9 @@ const EditAccountScreen = () => {
             userId={user?.id}
             onImageChange={handleImageChange}
             onImagePress={handleImagePress}
+            imageSize={128}
+            buttonSize={40}
+            className="mb-10"
           />
 
           <Modal
@@ -98,17 +96,20 @@ const EditAccountScreen = () => {
             </TouchableOpacity>
           </Modal>
 
-          <NameInput
+          <AnimatedTextInput
             value={name}
             onChangeText={setName}
+            placeholder={placeholderText}
             error={error}
-            baseValue={''}
+            labelAnim={labelAnim}
+            onFocus={handleFocus}
+            onBlur={handleBlur}
           />
 
           <View className="w-full mt-4">
             <BlueButton
               text="Save changes"
-              onPress={handleSaveChanges}
+              onPress={handleSaveChanges(setLoading, name, user, updateUser, tempImageUri, setError, navigation)}
             />
           </View>
         </View>

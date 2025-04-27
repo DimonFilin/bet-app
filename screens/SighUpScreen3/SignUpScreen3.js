@@ -1,14 +1,12 @@
-import { View, Text, Animated, Pressable, StatusBar, KeyboardAvoidingView, Platform, TextInput } from 'react-native'
-import React, { useState, useEffect, useRef } from 'react'
+import { View, Text, StatusBar, KeyboardAvoidingView, Platform } from 'react-native'
+import React, { useState, useEffect } from 'react'
 import { useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Keyboard } from 'react-native';
-import { API_URL } from '@env';
 import { useAuth } from '../../dataConnection/AuthContext.js';
-import ImagePickerNew from './ImagePickerNew.js';
-import { api } from '../../dataConnection/apiRequests.js';
-import BlueButton from '../components/BlueButton.js';
-
+// import UniversalImagePicker from '../components/ImagePicker/ImagePicker.js';
+import ImagePickerNew from './ImagePicker/ImagePicker.js';
+import SignUpForm from './SignUpForm';
+import { validateForm, checkForUserAndImage } from './authSignUp3Functions.js';
 
 export default function SignUpScreen3() {
     const navigation = useNavigation();
@@ -20,13 +18,9 @@ export default function SignUpScreen3() {
     });
     const [userId, setUserId] = useState(0);
     const { updateUser, user, login, token, completeRegistration } = useAuth();
-    const [keyboardOpen, setKeyboardOpen] = useState(false);
     const [error, setError] = useState('');
     const [message, setMessage] = useState('');
-    const [value, setValue] = useState('');
-    const [isFocused, setIsFocused] = useState(false);
-    const [placeholderText, setPlaceholderText] = useState('Your name');
-    const labelAnim = useRef(new Animated.Value(0)).current;
+
     useEffect(() => {
         const getUserData = async () => {
             try {
@@ -50,149 +44,24 @@ export default function SignUpScreen3() {
 
         getUserData();
     }, [user]);
-    const handleFocus = () => {
-        setIsFocused(true);
-        setPlaceholderText("Name");
-        Animated.timing(labelAnim, {
-            toValue: 1,
-            duration: 150,
-            useNativeDriver: false,
-        }).start();
-    };
-
-    const handleBlur = () => {
-        if (!value) {
-            setPlaceholderText("Your Name");
-
-            Animated.timing(labelAnim, {
-                toValue: 0,
-                duration: 150,
-                useNativeDriver: false,
-            }).start();
-        }
-        setIsFocused(false);
-    };
-
-    const labelTop = labelAnim.interpolate({
-        inputRange: [0, 1],
-        outputRange: [18, -8],
-    });
-
-    const labelFontSize = labelAnim.interpolate({
-        inputRange: [0, 1],
-        outputRange: [16, 12],
-    });
-    useEffect(() => {
-        const keyboardDidShowListener = Keyboard.addListener(
-            'keyboardDidShow',
-            () => {
-                setKeyboardOpen(true);
-            }
-        );
-        const keyboardDidHideListener = Keyboard.addListener(
-            'keyboardDidHide',
-            () => {
-                setKeyboardOpen(false);
-            }
-        );
-
-        return () => {
-            keyboardDidShowListener.remove();
-            keyboardDidHideListener.remove();
-        };
-    }, []);
-
-
-
-    const validateForm = () => {
-        console.log(formData.name + "name");
-        if (!formData.name) {
-            setError('Name is required field');
-            return false;
-        } else if (formData.name.length < 3) {
-            setError('Name must be at least 3 characters');
-            return false;
-        } else if (formData.name.length > 20) {
-            setError('Name must be less than 20 characters');
-            return false;
-        }
-
-
-        setError('');
-        return true;
-    };
-
 
     const handleSignup = async () => {
-        if (validateForm()) {
+        if (validateForm(formData, setError)) {
             try {
-                console.log(formData.email, formData.password, formData.name, formData.id);
-                const data = await CheckForUserAndImage(formData.email, formData.password, formData.name, formData.id);
-
-             } catch (error) {
+                await checkForUserAndImage(
+                    formData.email,
+                    formData.password,
+                    formData.name,
+                    formData.id,
+                    token,
+                    setError,
+                    completeRegistration,
+                    navigation
+                );
+            } catch (error) {
                 console.error(error.message);
-                console.log("Cathed error");
                 setError("Something went wrong. Try to input password again");
             }
-        }
-    };
-
-
-
-
-    const CheckForUserAndImage = async (email, password, name, id) => {
-        try {
-            const response = await fetch(`${API_URL}/auth/login`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    email: email,
-                    password: password
-
-                })
-            });
-
-            const data = await response.json();
-            console.log("Data" + data.message);
-            console.log(email, password, name, id);
-            if (!response.ok) {
-                if (response.status === 401) {
-                    setError(data.message || 'Wrong email or password');
-                    return;
-                } else {
-                    setError('Something went wrong');
-                    return;
-                }
-                return;
-            }
-            console.log(token);
-            api.init(token);
-            
-            const response2 = await api.put(`user/user/${id}/change-name`, { id: id, name: name, token: token });
-            console.log("Response2"+response2);
-            
-            if (response2.status && !response2.ok) {
-                if (response2.status === 401) {
-                    setError(response2.message || 'Wrong email or password');
-                    return;
-                } else {
-                    setError('Something went wrong');
-                    return;
-                }
-            }
-            
-            console.log("Response"+response2);
-            
-            await completeRegistration();
-            
-            navigation.navigate('Matches');
-            
-            return data;
-        } catch (error) {
-            console.error('Error :', error);
-            throw error;
         }
     };
 
@@ -206,76 +75,25 @@ export default function SignUpScreen3() {
         >
             <StatusBar style="light" />
 
-            {/* Title */}
             <KeyboardAvoidingView
                 behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 style={{ flex: 1 }}
             >
-
-
                 <View className="items-center w-full h-full ">
                     <Text className='text-theme-primary text-center text-[30px] mt-[20%] mb-[0%] font-semibold'>Let's get started</Text>
-                    <ImagePickerNew />
+                    <ImagePickerNew 
+                        userId={userId}
+                        isSignUp={true}
+                        className="my-[15%]"
+                    />
 
-
-
-                    {/* Form */}
-                    <View className="justify-between flex-1 w-full mx-4">
-                        <View className="flex items-center w-full ">
-                            <View className={`px-0 py-0 mb-4 border ${error ? 'border-red-500' : 'border-white/30'} rounded-[36px] w-[80vw] bg-black/10`}>
-                                {/* Floating Label */}
-                                <Animated.Text
-                                    style={{
-                                        position: 'absolute',
-                                        left: 20,
-                                        top: labelTop,
-                                        fontSize: labelFontSize,
-                                        color: error ? 'red' : 'white',
-                                        backgroundColor: 'black',
-                                        paddingHorizontal: 4,
-                                        zIndex: 1,
-                                    }}
-                                >
-                                    {placeholderText}
-                                </Animated.Text>
-
-                                {/* Input Field */}
-                                <TextInput
-                                    value={value}
-                                    onChangeText={(text) => {
-                                        setValue(text);
-                                        setFormData({ ...formData, name: text });
-                                        setError('');
-                                    }}
-                                    onFocus={handleFocus}
-                                    onBlur={handleBlur}
-                                    placeholder={isFocused ? '' : ''}
-                                    placeholderTextColor="gray"
-                                    style={{
-                                        height: 60,
-                                        borderRadius: 50,
-                                        paddingHorizontal: 20,
-                                        backgroundColor: 'transparent',
-                                        color: 'white',
-                                        fontSize: 16,
-                                        borderWidth: 0,
-                                    }}
-                                    className="text-white"
-                                />
-                            </View>
-                            {error ? (
-                                <Text className="mb-2 text-xs text-red-500">{error}</Text>
-                            ) : null}
-                            <BlueButton
-                            text="Create account"
-                            onPress={handleSignup}
-                            classname='w-[80%] '
-                            ></BlueButton>
-                        </View>
-                        <View className='items-center'>
-                            <Text className="text-sm text-center mb-8 text-theme-primary w-[80%]">{message} </Text>
-                        </View>
-                    </View>
+                    <SignUpForm
+                        formData={formData}
+                        setFormData={setFormData}
+                        handleSignup={handleSignup}
+                        error={error}
+                        message={message}
+                    />
                 </View>
             </KeyboardAvoidingView>
         </LinearGradient>

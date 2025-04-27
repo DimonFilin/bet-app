@@ -19,16 +19,6 @@ export const checkForUser = async (user, updateUser) => {
     }
 };
 
-// export const fetchUserBets = async (user, token, setBets, page = 1, perPage = 10) => {
-//     try {
-//         api.init(token);
-//         const response = await api.get(`/bet/betByUserId/${user.id}?page=${page}&perPage=${perPage}&filter={}`);
-//         setBets(response.data);
-//     } catch (error) {
-//         console.error('Error fetching user bets:', error);
-//     }
-// };
-
 export const seamlessUpdateBets = async (token, setBets, setHasMore, setTotalPages, page, perPage, user) => {
     try {
         console.log("update");

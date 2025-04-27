@@ -30,7 +30,7 @@ const AddMoneyScreen = () => {
             const response = await api.put(`/user/user/${user.id}/add-money`, { sum: 1000 });
             console.log(response);
 
-            if(response){
+            if (response) {
                 updateUser(response);
             }
 
@@ -60,21 +60,18 @@ const AddMoneyScreen = () => {
                     <Text className="mb-4 text-3xl font-bold text-center text-theme-primary">
                         Not enough coins. Get coins for free
                     </Text>
-
                     <View className="relative items-center my-8">
                         <View className="relative w-32 h-32">
                             <Rays width={160} height={160} />
                             <Image
                                 source={require('../../assets/icons/coins-lg.png')}
                                 className="w-32 h-32"
-                                resizeMode="contain"
-                            />
+                                resizeMode="contain" />
                         </View>
                         <Text className="mt-4 text-4xl font-bold text-theme-primary">
                             1000 gg
                         </Text>
                     </View>
-
                     <BlueButton
                         text="Get coins"
                         onPress={handleStartAd}
@@ -89,15 +86,7 @@ const AddMoneyScreen = () => {
                 </View>
             )}
 
-            <View style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                right: 0,
-                bottom: 0,
-                pointerEvents: 'none',
-                overflow: 'hidden'
-            }}>
+            <View className='absolute top-0 bottom-0 left-0 right-0 overflow-hidden pointer-events-none'>
                 {coins.map((coin) => (
                     <AnimatedCoin
                         key={coin.id}

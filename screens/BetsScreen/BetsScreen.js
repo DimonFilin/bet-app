@@ -1,18 +1,14 @@
 import { useAuth } from '../../dataConnection/AuthContext';
-import { View, FlatList, ActivityIndicator, Text, Image, TouchableOpacity, RefreshControl } from 'react-native';
-import { useState, useEffect, useRef, useCallback, memo } from 'react';
+import { View } from 'react-native';
+import { useState, useEffect, useRef } from 'react';
 import { api } from '../../dataConnection/apiRequests';
 import Header from '../components/Header';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import BottomNav from '../components/BottomNav';
-import BetPlace from './components/BetPlace/BetPlace';
 import { checkForUser } from './BetsScreenParts';
+import BetsList from './components/BetsList';
 
 const PER_PAGE = 100;
-
-const MemoizedBetItem = memo(({ bet }) => {
-    return <BetPlace bet={bet} />;
-});
 
 export default function BetsScreen() {
     const { user, token, updateUser } = useAuth();
@@ -65,59 +61,9 @@ export default function BetsScreen() {
         await loadPage(currentPage);
     };
 
-    const handlePrevPage = () => {
-        if (currentPage > 1) {
-            setIsLoading(true);
-            loadPage(currentPage - 1);
-        }
+    const handlePageChange = (newPage) => {
+        loadPage(newPage);
     };
-
-    const handleNextPage = () => {
-        if (currentPage < totalPages) {
-            setIsLoading(true);
-            loadPage(currentPage + 1);
-        }
-    };
-
-    const renderPageControls = (position = 'bottom') => {
-        if (position === 'bottom' && currentPage === totalPages) return null;
-        if (position === 'top' && currentPage === 1) return null;
-
-        return (
-            <View className={`flex-row items-center justify-center py-2 ${position === 'top' ? 'border-b border-gray-700' : 'border-t border-gray-700'}`}>
-                <TouchableOpacity 
-                    onPress={handlePrevPage}
-                    disabled={currentPage === 1}
-                    className={`p-2 ${currentPage === 1 ? 'opacity-50' : ''}`}
-                >
-                    <Image 
-                        source={require('../../assets/icons/back.png')} 
-                        className={`w-6 h-6 '}`}
-                    />
-                </TouchableOpacity>
-                <Text className="mx-4 text-white">
-                    Page {currentPage} of {totalPages}
-                </Text>
-                <TouchableOpacity 
-                    onPress={handleNextPage}
-                    disabled={currentPage === totalPages}
-                    className={`p-2 ${currentPage === totalPages ? 'opacity-50' : ''}`}
-                >
-                    <Image 
-                        source={require('../../assets/icons/back.png')} 
-                        className={`w-6 h-6 rotate-[180deg] bg-orange-200'}`}
-                    />
-                </TouchableOpacity>
-            </View>
-        );
-    };
-
-    const renderItem = useCallback(({ item }) => {
-        return <MemoizedBetItem bet={item} />;
-    }, []);
-    const keyExtractor = useCallback((item) => {
-        return `bet-${item.id}-${item.matchId}-${item.team}`;
-    }, []);
 
     useEffect(() => {
         checkForUser(user, updateUser);
@@ -135,48 +81,18 @@ export default function BetsScreen() {
             }
         };
     }, [token, user.id]);
-
     return (
         <SafeAreaView className="flex-1 bg-theme-base">
             <Header title="My votes" />
-            
-            {isLoading ? (
-                <View className="items-center justify-center flex-1">
-                    <ActivityIndicator size="large" color="#FFFFFF" />
-                </View>
-            ) : (
-                <FlatList
-                    data={bets}
-                    renderItem={renderItem}
-                    keyExtractor={keyExtractor}
-                    contentContainerStyle={{
-                        paddingHorizontal: 16
-                    }}
-                    initialNumToRender={10}
-                    maxToRenderPerBatch={10}
-                    windowSize={10}
-                    removeClippedSubviews={true}
-                    refreshControl={
-                        <RefreshControl
-                            refreshing={isRefreshing}
-                            onRefresh={handleRefresh}
-                            colors={['#0000ff']}
-                        />
-                    }
-                    ListHeaderComponent={
-                        currentPage > 1 ? renderPageControls('top') : null
-                    }
-                    ListFooterComponent={
-                        currentPage < totalPages ? renderPageControls('bottom') : null
-                    }
-                    ListEmptyComponent={
-                        <View className="items-center justify-center flex-1 p-4">
-                            <Text className="text-gray-500">No bets found</Text>
-                        </View>
-                    }
-                />
-            )}
-            
+            <BetsList
+                bets={bets}
+                isLoading={isLoading}
+                isRefreshing={isRefreshing}
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onRefresh={handleRefresh}
+                onPageChange={handlePageChange}
+            />
             <BottomNav currentRoute="Bets" />
         </SafeAreaView>
     );

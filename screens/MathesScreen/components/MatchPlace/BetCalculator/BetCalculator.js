@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, TouchableOpacity, Animated } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { View, Text, TouchableOpacity } from 'react-native';
+import { NumberButton, ControlButton, VoteButton } from './CalculatorButton';
 
 const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
     const [betAmount, setBetAmount] = useState('');
     const [internalSelectedTeam, setInternalSelectedTeam] = useState(null);
-
     useEffect(() => {
         if (match.id) {
         }
@@ -16,27 +15,22 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
             setInternalSelectedTeam(null);
         }
     }, [match.id, selectedTeam]);
-
     const handleNumberPress = (number) => {
         if (betAmount.length < 7) {
             const newAmount = betAmount + number;
             setBetAmount(newAmount);
         }
     };
-
     const handleDelete = () => {
         const newAmount = betAmount.slice(0, -1);
         setBetAmount(newAmount);
     };
-
     const handlePlaceBet = () => {
         if (internalSelectedTeam && betAmount) {
             const teamId = internalSelectedTeam;
-
             if (!teamId) {
                 return;
             }
-
             onPlaceBet({
                 matchId: match.id,
                 teamId: teamId,
@@ -44,7 +38,6 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
             });
         }
     };
-
     const handleIncrement = () => {
         if (betAmount) {
             const newAmount = parseInt(betAmount) + 10;
@@ -53,7 +46,6 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
             setBetAmount('10');
         }
     };
-
     const handleDecrement = () => {
         if (betAmount) {
             const newAmount = Math.max(0, parseInt(betAmount) - 10);
@@ -71,14 +63,6 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
         }
         return '';
     };
-    const renderButton = (text, onPress, className = '', width = 'w-9') => (
-        <TouchableOpacity
-            onPress={onPress}
-            className={`${width} h-9 m-0.5 rounded-lg border border-gray-300 items-center justify-center ${className}`}
-        >
-            <Text className="text-sm text-white">{text}</Text>
-        </TouchableOpacity>
-    );
 
     return (
         <View className="rounded-lg ">
@@ -111,51 +95,31 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
                     </TouchableOpacity>
                 </View>
 
-                {renderButton('⌫', handleDelete, 'w-20')}
-                {renderButton('Cancel', onCancel, '', 'w-[95px]')}
+                <ControlButton text="⌫" onPress={handleDelete} width="w-20" />
+                <ControlButton text="Cancel" onPress={onCancel} width="w-[95px]" />
             </View>
 
             <View className="relative">
                 <View className="flex-row flex-wrap justify-between mb-2">
                     {[1, 2, 3, 4, 5, 6].map((number) => (
-                        <View key={number}>
-                            {renderButton(number.toString(), () => handleNumberPress(number.toString()))}
-                        </View>
+                        <NumberButton key={number} number={number} onPress={handleNumberPress} />
                     ))}
-                    <View className='w-[100px] h-10'/>
+                    <View className='w-[100px] h-10' />
                 </View>
 
                 <View className="flex-row flex-wrap justify-start">
                     {[7, 8, 9, 0].map((number) => (
-                        <View key={number}>
-                            {renderButton(number.toString(), () => handleNumberPress(number.toString()))}
-                        </View>
+                        <NumberButton key={number} number={number} onPress={handleNumberPress} />
                     ))}
-                    {renderButton('00', () => handleNumberPress('00'), '', 'w-20')}
+                    <ControlButton text="00" onPress={() => handleNumberPress('00')} width="w-20" />
 
                     <View style={{ width: 48 * 2 + 4, height: 10, margin: 1 }} />
                 </View>
 
-                <TouchableOpacity
-                    onPress={handlePlaceBet}
-                    style={{
-                        position: 'absolute',
-                        right: 0,
-                        top: 0,
-                        width: 96,
-                        height: 87,
-                        margin: 2,
-                        borderRadius: 8,
-                        backgroundColor: 'rgba(255, 168, 0, 1)',
-                        justifyContent: 'center',
-                        alignItems: 'center',
-                    }}
-                >
-                    <Text className="text-sm text-center text-white">Vote</Text>
-                    <Text className="text-xs text-center text-white">(win 2x bonus)</Text>
-                </TouchableOpacity>
+                <VoteButton onPress={handlePlaceBet} />
             </View>
         </View>
     );
 }
+
 export default BetCalculator; 
