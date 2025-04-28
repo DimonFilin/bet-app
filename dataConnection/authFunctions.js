@@ -39,6 +39,9 @@ export const checkEmail = async (email) => {
         }
 
         const data = await response.json();
+        console.log("checkEmail2");
+        console.log(data);
+        console.log(response);
         return { response, data };
     } catch (error) {
         console.error('Error checking email:', error);
@@ -97,6 +100,10 @@ export const handleSignup = async (formData, setError, setMessage, setIsLoading,
     if (validateEmail(formData.email, setError)) {
         try {
             setIsLoading(true);
+            console.log("checkEmail");
+            console.log(formData.email);
+            console.log("API_URL");
+            console.log(API_URL);
             const { response, data } = await checkEmail(formData.email);
 
             switch (data.status) {

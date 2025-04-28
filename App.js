@@ -16,6 +16,8 @@ import BetsScreen from './screens/BetsScreen/BetsScreen';
 import MyAccountScreen from './screens/AccountScreen/MyAccountScreen';
 import EditAccountScreen from './screens/AccountScreen/EditAccountScreen';
 import AddMoneyScreen from './screens/AddMoneyScreen/AddMoneyScreen';
+import { NetworkStatus } from './components/NetworkStatus';
+import { Provider as PaperProvider } from 'react-native-paper';
 
 const Stack = createNativeStackNavigator();
 
@@ -25,27 +27,30 @@ export default function App() {
   }, []);
 
   return (
-    <SafeAreaProvider>
-      <SafeAreaView style={{ flex: 1 }} edges={['top', 'left', 'right']}>
-        <AuthProvider>
-          <NotificationProvider>
-            <NavigationContainer>
-              <Stack.Navigator initialRouteName="SignUp1" screenOptions={{ headerShown: false }}>
-                <Stack.Screen name="SignUp1" component={SignUpScreen1} />
-                <Stack.Screen name="SignUp2" component={SignUpScreen2} />
-                <Stack.Screen name="SignUp3" component={SignUpScreen3} />
-                <Stack.Screen name="Login" component={LoginScreen} />
-                <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
-                <Stack.Screen name="Matches" component={MatchesScreen} />
-                <Stack.Screen name="Bets" component={BetsScreen} />
-                <Stack.Screen name="MyAccount" component={MyAccountScreen} />
-                <Stack.Screen name="EditAccount" component={EditAccountScreen} />
-                <Stack.Screen name="AddMoney" component={AddMoneyScreen} />
-              </Stack.Navigator>
-            </NavigationContainer>
-          </NotificationProvider>
-        </AuthProvider>
-      </SafeAreaView>
-    </SafeAreaProvider>
+    <PaperProvider>
+      <SafeAreaProvider>
+        <SafeAreaView style={{ flex: 1 }} edges={['top', 'left', 'right']}>
+          <AuthProvider>
+            <NotificationProvider>
+              <NavigationContainer>
+                <NetworkStatus />
+                <Stack.Navigator initialRouteName="SignUp1" screenOptions={{ headerShown: false }}>
+                  <Stack.Screen name="SignUp1" component={SignUpScreen1} />
+                  <Stack.Screen name="SignUp2" component={SignUpScreen2} />
+                  <Stack.Screen name="SignUp3" component={SignUpScreen3} />
+                  <Stack.Screen name="Login" component={LoginScreen} />
+                  <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
+                  <Stack.Screen name="Matches" component={MatchesScreen} />
+                  <Stack.Screen name="Bets" component={BetsScreen} />
+                  <Stack.Screen name="MyAccount" component={MyAccountScreen} />
+                  <Stack.Screen name="EditAccount" component={EditAccountScreen} />
+                  <Stack.Screen name="AddMoney" component={AddMoneyScreen} />
+                </Stack.Navigator>
+              </NavigationContainer>
+            </NotificationProvider>
+          </AuthProvider>
+        </SafeAreaView>
+      </SafeAreaProvider>
+    </PaperProvider>
   );
 }

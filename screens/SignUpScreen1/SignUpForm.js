@@ -34,8 +34,8 @@ export const SignUpForm = ({
                     classname='w-[80%]'
                 />
             </View>
-            <View className='w-[80%] text-center justify-center items-center'>
-                <Text className="text-sm text-center b-8 text-theme-primary">{message}</Text>
+            <View className='mx-auto w-[80%] text-center justify-center items-center'>
+                <Text className="mb-1 text-sm text-center b-8 text-theme-primary">{message}</Text>
             </View>
         </View>
     );
