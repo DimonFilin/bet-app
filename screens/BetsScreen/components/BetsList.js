@@ -60,7 +60,7 @@ const BetsList = ({
             }
             ListEmptyComponent={
                 <View className="items-center justify-center flex-1 p-4">
-                    <Text className="text-gray-500">No bets found</Text>
+                    <Text className="text-gray-500">No votes found</Text>
                 </View>
             }
         />

@@ -17,7 +17,7 @@ export const validateForm = (formData, setError) => {
     return true;
 };
 
-export const checkForUserAndImage = async (email, password, name, id, token, setError, navigation) => {
+export const checkForUserAndImage = async (email, password, name, id, token, setError, navigation,updateUser) => {
     try {
         const response = await fetch(`${API_URL}/auth/login`, {
             method: 'POST',
@@ -31,6 +31,7 @@ export const checkForUserAndImage = async (email, password, name, id, token, set
         });
 
         const data = await response.json();
+
         if (!response.ok) {
             if (response.status === 401) {
                 setError(data.message || 'Wrong email or password');
@@ -42,14 +43,16 @@ export const checkForUserAndImage = async (email, password, name, id, token, set
         }
 
         api.init(token);
-        setError(id, name, token);
+
         try {
-            const response2 = await api.updateName(id, name);
+            const userData = await api.updateName(id, name);
+            await api.updateUserData({email,password},updateUser);
         } catch (error) {
             console.error('Error:', error);
             setError(error.message || 'Something went wrong');
             return;
         }
+
         navigation.navigate('Matches');
         return data;
     } catch (error) {

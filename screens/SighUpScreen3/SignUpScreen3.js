@@ -60,7 +60,8 @@ export default function SignUpScreen3() {
                     formData.id,
                     token,
                     setError,
-                    navigation
+                    navigation,
+                    updateUser
                 );
             } catch (error) {
                 console.error('Signup error:', error);

@@ -11,9 +11,9 @@ export const LoadingOverlay = ({ visible }) => {
             animationType="fade"
         >
             <View className="items-center justify-center flex-1 bg-black/50">
-                <View className="items-center p-6 bg-white rounded-lg">
-                    <ActivityIndicator size="large" color="#00254F" />
-                    <Text className="mt-4 text-lg text-gray-700">Loading...</Text>
+                <View className="items-center p-6 rounded-lg">
+                    <ActivityIndicator size="large" color="white" />
+                    <Text className="mt-4 text-lg text-theme-primary">Loading...</Text>
                 </View>
             </View>
         </Modal>

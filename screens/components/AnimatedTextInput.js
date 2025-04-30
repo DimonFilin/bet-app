@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { View, Text, Animated, TextInput, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -16,6 +16,8 @@ export const AnimatedTextInput = ({
     showPassword,
     setShowPassword,
 }) => {
+    const inputRef = useRef(null);
+    
     const labelTop = labelAnim.interpolate({
         inputRange: [0, 1],
         outputRange: [18, -8],
@@ -26,26 +28,35 @@ export const AnimatedTextInput = ({
         outputRange: [16, 12],
     });
 
+    const handleLabelPress = () => {
+        if (inputRef.current) {
+            inputRef.current.focus();
+        }
+    };
+
     return (
         <View className="w-[80%] mb-4 ">
             <View className={`px-0 py-0 border ${error ? 'border-red-500' : 'border-white/30'} rounded-[36px] w-full bg-black/10`}>
-                <Animated.Text
-                    style={{
-                        position: 'absolute',
-                        left: 20,
-                        top: labelTop,
-                        fontSize: labelFontSize,
-                        color: error ? 'red' : 'white',
-                        backgroundColor: placeholder ? 'black' : 'transparent',
-                        paddingHorizontal: 4,
-                        zIndex: 1,
-                    }}
-                >
-                    {placeholder}
-                </Animated.Text>
+                <Pressable onPress={handleLabelPress}>
+                    <Animated.Text
+                        style={{
+                            position: 'absolute',
+                            left: 20,
+                            top: labelTop,
+                            fontSize: labelFontSize,
+                            color: error ? 'red' : 'white',
+                            backgroundColor: placeholder ? '#03162b' : 'transparent',
+                            paddingHorizontal: 4,
+                            zIndex: 1,
+                        }}
+                    >
+                        {placeholder}
+                    </Animated.Text>
+                </Pressable>
 
                 <View className="flex-row items-center">
                     <TextInput
+                        ref={inputRef}
                         value={value}
                         onChangeText={onChangeText}
                         onFocus={onFocus}
