@@ -159,6 +159,8 @@ export default function MatchesScreen() {
                             navigation={navigation}
                             fetchUserBets={fetchUserBets}
                             checkForUser={checkForUser}
+                            setUserBets={setUserBets}
+                            setIsRefreshing={setIsRefreshing}
                         />
                     )}
                 </>

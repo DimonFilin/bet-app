@@ -34,6 +34,7 @@ export const handleBet = async (betAmount, selectedTeam, user, token, matchId, u
             title: 'Bet successful!',
             type: 'success'
         });
+        return response;
     } catch (error) {
         console.log(error);
         setShowModalError('Failed to place bet');

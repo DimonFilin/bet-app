@@ -4,10 +4,10 @@ import { Ionicons } from '@expo/vector-icons';
 import BlueButton from '../components/BlueButton';
 import { AnimatedTextInput } from '../components/AnimatedTextInput';
 
-const LoginForm = ({ 
-    formData, setFormData, 
-    error, setError, isLoading, 
-    onSignup, navigation 
+const LoginForm = ({
+    formData, setFormData,
+    error, setError, isLoading,
+    onSignup, navigation
 }) => {
     const [value, setValue] = useState('');
     const [isFocused, setIsFocused] = useState(false);
@@ -40,32 +40,23 @@ const LoginForm = ({
     return (
         <View className="justify-between flex-1 w-full mx-4">
             <View className="flex items-center w-full">
-                <View className="flex-row items-center w-[80%]">
-                    <AnimatedTextInput
-                        value={value}
-                        onChangeText={(text) => {
-                            setValue(text);
-                            setFormData({ ...formData, password: text });
-                            setError('');
-                        }}
-                        placeholder={placeholderText}
-                        error={error}
-                        labelAnim={labelAnim}
-                        onFocus={handleFocus}
-                        onBlur={handleBlur}
-                        secureTextEntry={!showPassword}
-                    />
-                    <Pressable 
-                        onPress={() => setShowPassword(!showPassword)}
-                        className="absolute z-10 right-4"
-                    >
-                        <Ionicons 
-                            name={showPassword ? "eye-off" : "eye"} 
-                            size={24} 
-                            color="white" 
-                        />
-                    </Pressable>
-                </View>
+                <AnimatedTextInput
+                    value={value}
+                    onChangeText={(text) => {
+                        setValue(text);
+                        setFormData({ ...formData, password: text });
+                        setError('');
+                    }}
+                    placeholder={placeholderText}
+                    error={error}
+                    labelAnim={labelAnim}
+                    onFocus={() => handleFocus(setIsFocused, setPlaceholderText, labelAnim, "Password")}
+                    onBlur={() => handleBlur(value, setIsFocused, setPlaceholderText, labelAnim, "Your password")}
+                    secureTextEntry={true}
+                    showPassword={showPassword}
+                    setShowPassword={setShowPassword}
+                />
+
 
                 <BlueButton
                     text="Enter"

@@ -12,4 +12,4 @@ npx expo start - to run the app
 npx expo start --clear - to clear the cache
 eas build --profile preview --platform android - to build armv8 android apk
 
-//Добавить работу с токеном в главном экране, проверку, обновление
+/. Логин глазик

@@ -22,13 +22,14 @@ export const validateForm = (formData, confirmPassword, setError, setConfirmPass
     return true;
 };
 
-export const handleSignup = async (formData, confirmPassword, setError, login, navigation) => {
+export const handleSignup = async (formData, confirmPassword, setError, login, navigation, setIsLoading) => {
     if (validateForm(formData, confirmPassword, setError, setError)) {
+        setIsLoading(true);
         try {
             const response = await createUser(formData.email, formData.password);
             const response2 = await checkForUser(formData.email, formData.password);
             const data = await response2.json();
-            
+
             if (!response2.ok) {
                 if (response2.status === 401) {
                     setError(data.message || 'Wrong email or password');
@@ -38,14 +39,15 @@ export const handleSignup = async (formData, confirmPassword, setError, login, n
                 return;
             }
 
-            login({...data.user, password: formData.password}, data.access_token);
-            
+            login({ ...data.user, password: formData.password }, data.access_token);
+
             setTimeout(() => {
-                navigation.navigate('SignUp3');
+                navigation.navigate('SignUp3', {fromSignUp2: true });
             }, 100);
         } catch (error) {
-            console.error(error.message);
-            setError("Something went wrong. Try to input password again");
+            setError(error.message || 'Failed to sign up');
+        } finally {
+            setIsLoading(false);
         }
     }
 }; 

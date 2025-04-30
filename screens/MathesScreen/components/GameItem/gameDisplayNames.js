@@ -10,4 +10,5 @@ export const gameDisplayNames = {
     'LoL': 'League of Legends',
     'mlbb': 'Mobile Legends',
     'rl': 'Rocket League',
+    'starcraft-brood-war': 'Starcraft Brood War',
 };

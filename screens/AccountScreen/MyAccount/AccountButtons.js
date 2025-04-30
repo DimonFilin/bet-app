@@ -9,7 +9,7 @@ const AccountButtons = () => {
     {
       icon: require('../../../assets/icons/settings.png'),
       text: 'Settings',
-      onPress: () => { }
+      onPress: () => { navigation.push('InProgress'); }
     },
     {
       icon: require('../../../assets/icons/edit.png'),
@@ -19,7 +19,7 @@ const AccountButtons = () => {
     {
       icon: require('../../../assets/icons/link.png'),
       text: 'Link other accounts',
-      onPress: () => { }
+      onPress: () => { navigation.push('InProgress'); }
     },
   ];
 

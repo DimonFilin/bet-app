@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, Platform } from 'react-native';
-import { useNetworkStatus } from '../hooks/useNetworkStatus';
+import { useNetworkStatus } from '../../hooks/useNetworkStatus';
 import { Button } from 'react-native-paper';
 
 export const NetworkStatus = () => {
@@ -13,7 +13,7 @@ export const NetworkStatus = () => {
   if (!isConnected) {
     return (
       <View style={styles.container}>
-        <Text style={styles.text}>Нет подключения к интернету</Text>
+        <Text style={styles.text}>No internet connection</Text>
         <Button 
           mode="contained" 
           onPress={() => {
@@ -25,7 +25,7 @@ export const NetworkStatus = () => {
           }}
           style={styles.button}
         >
-          Обновить
+          Refresh
         </Button>
       </View>
     );

@@ -14,11 +14,8 @@ export const handlePlaceBet = async (
     navigation,
     setUserBets
 ) => {
-    console.log('Starting handlePlaceBet with data:', { betData, user });
-
     try {
         if (betData.amount > user.money) {
-            console.log('Insufficient funds:', { amount: betData.amount, balance: user.money });
             showNotification({
                 title: 'Error',
                 message: 'Not enough gg',
@@ -30,7 +27,6 @@ export const handlePlaceBet = async (
             return;
         }
         
-        console.log('Placing bet with data:', betData);
         const result = await handleBet(
             betData.amount.toString(),
             betData.teamId,
@@ -47,7 +43,6 @@ export const handlePlaceBet = async (
                 });
             },
             (successData) => {
-                console.log('Bet success:', successData);
                 showNotification({
                     ...successData,
                     type: 'success'
@@ -56,23 +51,28 @@ export const handlePlaceBet = async (
             matches.find(match => match.id === betData.matchId)
         );
         
-        console.log('Bet result:', result);
         await new Promise(resolve => setTimeout(resolve, 500));
         
-        console.log('Updating user data...');
-        await Promise.all([
-            fetchUserBets(user, token, setUserBets),
-            checkForUser(user, updateUser)
-        ]);
+        if (setUserBets && fetchUserBets) {
+            //console.log('Updating with both setUserBets and fetchUserBets');
+            await fetchUserBets()
+            await checkForUser();
+        
+        } else {
+            console.log('Updating only user data, missing:', {
+                setUserBets: !setUserBets,
+                fetchUserBets: !fetchUserBets
+            });
+            await checkForUser();
+        }
+
         
         setIsCalculatorOpen(false);
         setSelectedMatchIndex(null);
 
-        console.log('Scheduling final update...');
         setTimeout(async () => {
-            console.log('Performing final update...');
-            await fetchUserBets(user, token, setUserBets);
-            await checkForUser(user, updateUser);
+            await fetchUserBets();
+            await checkForUser();
         }, 2000);
         
     } catch (error) {

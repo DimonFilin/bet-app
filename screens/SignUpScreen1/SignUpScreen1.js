@@ -5,10 +5,11 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useAuth } from '../../dataConnection/AuthContext';
 import { checkAuth, handleSignup } from '../../dataConnection/authFunctions';
 import { SignUpForm } from './SignUpForm';
+import { LoadingOverlay } from '../components/LoadingOverlay';
 
 export default function SignUpScreen1() {
     const navigation = useNavigation();
-    const { isAuthenticated, loadStoredData, isRegistrationComplete, user, login } = useAuth();
+    const { isAuthenticated, loadStoredData, user, login } = useAuth();
     const [formData, setFormData] = useState({
         email: ''
     });
@@ -21,15 +22,9 @@ export default function SignUpScreen1() {
     const labelAnim = useRef(new Animated.Value(0)).current;
 
     useEffect(() => {
-        checkAuth(
-            isAuthenticated,
-            user,
-            loadStoredData,
-            login,
-            isRegistrationComplete,
-            navigation,
-            setError
-        );
+        if (isAuthenticated) {
+            navigation.navigate('Matches');
+        }
     }, [isAuthenticated]);
 
     return (
@@ -41,6 +36,7 @@ export default function SignUpScreen1() {
             style={{ flex: 1 }}
         >
             <StatusBar style="light" />
+            <LoadingOverlay visible={isLoading} />
 
             <KeyboardAvoidingView
                 behavior={Platform.OS === 'ios' ? 'padding' : 'height'}

@@ -9,7 +9,7 @@ import Spinner from 'react-native-loading-spinner-overlay';
 import handleSaveChanges from './MyAccount/handleSaveChanges';
 import ImagePickerComponent from './MyAccount/ImagePickerModal';
 import { AnimatedTextInput } from '../components/AnimatedTextInput';
-import { Animated } from 'react';
+import { Animated } from 'react-native';
 
 const EditAccountScreen = () => {
   const { user, updateUser } = useAuth();
@@ -20,12 +20,13 @@ const EditAccountScreen = () => {
   const [tempImageUri, setTempImageUri] = useState(null);
   const [isImageModalVisible, setIsImageModalVisible] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
-  const [placeholderText, setPlaceholderText] = useState('Your name');
+  const [placeholderText, setPlaceholderText] = useState('');
   const labelAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     if (user?.id) {
-      setTempImageUri(`https://dimaf.edu.andarrr.co.uk/api/upload/${user.id}.webp`);
+      const timestamp = new Date().getTime();
+      setTempImageUri(`https://dimaf.edu.andarrr.co.uk/api/upload/${user.id}.webp?t=${timestamp}`);
     }
   }, [user]);
 
@@ -49,7 +50,7 @@ const EditAccountScreen = () => {
 
   const handleBlur = () => {
     if (!name) {
-      setPlaceholderText("Your name");
+      setPlaceholderText("");
       Animated.timing(labelAnim, {
         toValue: 0,
         duration: 150,
@@ -58,6 +59,20 @@ const EditAccountScreen = () => {
     }
     setIsFocused(false);
   };
+
+  const handleSave = async () => {
+    try {
+      console.log('handleSave');
+      setLoading(true);
+      await handleSaveChanges(setLoading, name, user, updateUser, tempImageUri, setError, navigation);
+    } catch (error) {
+      console.error('Error saving changes:', error);
+      setError(error.message || 'Failed to save changes');
+    } finally {
+      setLoading(false);
+    }
+  };
+
 
   return (
     <SafeAreaView className="flex-1 bg-theme-base">
@@ -109,7 +124,7 @@ const EditAccountScreen = () => {
           <View className="w-full mt-4">
             <BlueButton
               text="Save changes"
-              onPress={handleSaveChanges(setLoading, name, user, updateUser, tempImageUri, setError, navigation)}
+              onPress={handleSave}
             />
           </View>
         </View>

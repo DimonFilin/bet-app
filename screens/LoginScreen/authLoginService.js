@@ -50,15 +50,15 @@ export const handleSignup = async (formData, login, navigation, setError, setIsL
 
         await login({...data.user, password: formData.password}, data.access_token);
         
-        if (data.user.name !== 'none') {
+        if (data.user.name == 'noname') {
             navigation.reset({
                 index: 0,
-                routes: [{ name: 'Matches' }]
+                routes: [{ name: 'SignUp3' }]
             });
         } else {
             navigation.reset({
                 index: 0,
-                routes: [{ name: 'SignUp3' }]
+                routes: [{ name: 'Matches' }]
             });
         }
     } catch (error) {

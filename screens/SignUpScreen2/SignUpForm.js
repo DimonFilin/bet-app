@@ -1,6 +1,5 @@
 import React from 'react';
-import { View, Text, Pressable } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { View, Text } from 'react-native';
 import BlueButton from '../components/BlueButton';
 import { handleConfirmFocus, handleConfirmBlur } from './handlers';
 import { handleFocus, handleBlur } from '../SignUpScreen1/handlers';
@@ -15,58 +14,38 @@ export const SignUpForm = ({
     return (
         <View className="justify-between flex-1 w-full mx-4">
             <View className="flex items-center w-full">
-                <View className="flex-row items-center w-[80%]">
-                    <AnimatedTextInput
-                        value={value}
-                        onChangeText={(text) => {
-                            setValue(text);
-                            setFormData({ ...formData, password: text });
-                            setError('');
-                        }}
-                        placeholder={placeholderText}
-                        error={error}
-                        labelAnim={labelAnim}
-                        onFocus={() => handleFocus(setIsFocused, setPlaceholderText, labelAnim, "Password")}
-                        onBlur={() => handleBlur(value, setIsFocused, setPlaceholderText, labelAnim, "Your password")}
-                        secureTextEntry={!showPassword}
-                    />
-                    <Pressable 
-                        onPress={() => setShowPassword(!showPassword)}
-                        className="absolute right-4 z-10"
-                    >
-                        <Ionicons 
-                            name={showPassword ? "eye-off" : "eye"} 
-                            size={24} 
-                            color="white" 
-                        />
-                    </Pressable>
-                </View>
+                <AnimatedTextInput
+                    value={value}
+                    onChangeText={(text) => {
+                        setValue(text);
+                        setFormData({ ...formData, password: text });
+                        setError('');
+                    }}
+                    placeholder={placeholderText}
+                    error={error}
+                    labelAnim={labelAnim}
+                    onFocus={() => handleFocus(setIsFocused, setPlaceholderText, labelAnim, "Password")}
+                    onBlur={() => handleBlur(value, setIsFocused, setPlaceholderText, labelAnim, "Your password")}
+                    secureTextEntry={true}
+                    showPassword={showPassword}
+                    setShowPassword={setShowPassword}
+                />
 
-                <View className="flex-row items-center w-[80%] mt-4">
-                    <AnimatedTextInput
-                        value={confirmPassword}
-                        onChangeText={(text) => {
-                            setConfirmPassword(text);
-                            setConfirmPasswordError('');
-                        }}
-                        placeholder={confirmPlaceholderText}
-                        error={confirmPasswordError}
-                        labelAnim={confirmLabelAnim}
-                        onFocus={() => handleConfirmFocus(setIsConfirmFocused, setConfirmPlaceholderText, confirmLabelAnim)}
-                        onBlur={() => handleConfirmBlur(confirmPassword, setIsConfirmFocused, setConfirmPlaceholderText, confirmLabelAnim)}
-                        secureTextEntry={!showConfirmPassword}
-                    />
-                    <Pressable 
-                        onPress={() => setShowConfirmPassword(!showConfirmPassword)}
-                        className="absolute right-4 z-10"
-                    >
-                        <Ionicons 
-                            name={showConfirmPassword ? "eye-off" : "eye"} 
-                            size={24} 
-                            color="white" 
-                        />
-                    </Pressable>
-                </View>
+                <AnimatedTextInput
+                    value={confirmPassword}
+                    onChangeText={(text) => {
+                        setConfirmPassword(text);
+                        setConfirmPasswordError('');
+                    }}
+                    placeholder={confirmPlaceholderText}
+                    error={confirmPasswordError}
+                    labelAnim={confirmLabelAnim}
+                    onFocus={() => handleConfirmFocus(setIsConfirmFocused, setConfirmPlaceholderText, confirmLabelAnim)}
+                    onBlur={() => handleConfirmBlur(confirmPassword, setIsConfirmFocused, setConfirmPlaceholderText, confirmLabelAnim)}
+                    secureTextEntry={true}
+                    showPassword={showConfirmPassword}
+                    setShowPassword={setShowConfirmPassword}
+                />
 
                 <BlueButton
                     text="Enter"

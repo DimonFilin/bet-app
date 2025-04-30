@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, Animated, TextInput } from 'react-native';
+import { View, Text, Animated, TextInput, Pressable } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 
 export const AnimatedTextInput = ({
     value,
@@ -12,6 +13,8 @@ export const AnimatedTextInput = ({
     keyboardType = 'default',
     secureTextEntry = false,
     autoCapitalize = 'none',
+    showPassword,
+    setShowPassword,
 }) => {
     const labelTop = labelAnim.interpolate({
         inputRange: [0, 1],
@@ -24,8 +27,8 @@ export const AnimatedTextInput = ({
     });
 
     return (
-        <View className="w-[80%]">
-            <View className={`px-0 py-0 mb-4 border ${error ? 'border-red-500' : 'border-white/30'} rounded-[36px] w-full bg-black/10`}>
+        <View className="w-[80%] mb-4 ">
+            <View className={`px-0 py-0 border ${error ? 'border-red-500' : 'border-white/30'} rounded-[36px] w-full bg-black/10`}>
                 <Animated.Text
                     style={{
                         position: 'absolute',
@@ -33,7 +36,7 @@ export const AnimatedTextInput = ({
                         top: labelTop,
                         fontSize: labelFontSize,
                         color: error ? 'red' : 'white',
-                        backgroundColor: 'black',
+                        backgroundColor: placeholder ? 'black' : 'transparent',
                         paddingHorizontal: 4,
                         zIndex: 1,
                     }}
@@ -41,21 +44,36 @@ export const AnimatedTextInput = ({
                     {placeholder}
                 </Animated.Text>
 
-                <TextInput
-                    value={value}
-                    onChangeText={onChangeText}
-                    onFocus={onFocus}
-                    onBlur={onBlur}
-                    placeholder=""
-                    placeholderTextColor="gray"
-                    keyboardType={keyboardType}
-                    secureTextEntry={secureTextEntry}
-                    autoCapitalize={autoCapitalize}
-                    className="h-[60px] bg-black/10 rounded-[50px] px-4 text-[16px] text-white"
-                />
+                <View className="flex-row items-center">
+                    <TextInput
+                        value={value}
+                        onChangeText={onChangeText}
+                        onFocus={onFocus}
+                        onBlur={onBlur}
+                        placeholder=""
+                        placeholderTextColor="gray"
+                        keyboardType={keyboardType}
+                        secureTextEntry={secureTextEntry && !showPassword}
+                        autoCapitalize={autoCapitalize}
+                        className="h-[60px] bg-black/10 rounded-[50px] px-4 text-[16px] text-white flex-1"
+                    />
+                    {secureTextEntry && (
+                        <Pressable 
+                            onPress={() => setShowPassword && setShowPassword(!showPassword)}
+                            className="absolute z-10 right-4"
+                        >
+                            <Ionicons 
+                                name={showPassword ? "eye-off" : "eye"} 
+                                size={24} 
+                                color="white" 
+                            />
+                        </Pressable>
+                    )}
+                </View>
+
             </View>
             {error && (
-                <Text className="mb-2 text-xs text-red-500">{error}</Text>
+                <Text className="mb-2 ml-3 text-xs text-red-500 ">{error}</Text>
             )}
         </View>
     );

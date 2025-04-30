@@ -123,7 +123,7 @@ export const handleSignup = async (formData, setError, setMessage, setIsLoading,
             }
         } catch (error) {
             setMessage("Something went wrong. Try to input email again");
-            setError("Network error occurred");
+            setError("Network error occurred"+API_URL+formData.email);
         } finally {
             setIsLoading(false);
         }
@@ -139,7 +139,8 @@ export const createUser = async (email, password) => {
             },
             body: JSON.stringify({
                 email,
-                password
+                password,
+                name: 'noname'
             })
         });
         const data = await response.json();

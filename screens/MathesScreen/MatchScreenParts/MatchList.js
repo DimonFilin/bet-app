@@ -5,6 +5,7 @@ import { handleMatchPress, handleCalculatorClose } from './selectionHandlers';
 import { handlePlaceBet } from './betHandlers';
 import MatchPlace from '../components/MatchPlace/MatchPlace';
 import NoMatches from '../components/NoMatches';
+import { fetchUserBets, checkForUser } from './userFunctions';
 
 const MemoizedMatchPlace = React.memo(({ match, userBets, onMatchPress, index,
     isCalculatorOpen, isSelected, onCalculatorClose, totalMatches, onPlaceBet }) => {
@@ -37,6 +38,7 @@ export const MatchList = ({
     fetchMatches,
     setPage,
     isRefreshing,
+    setIsRefreshing,
     seamlessUpdateMatches,
     selectedGame,
     selectedPeriod,
@@ -46,8 +48,6 @@ export const MatchList = ({
     user,
     updateUser,
     navigation,
-    fetchUserBets,
-    checkForUser,
     setUserBets
 }) => {
     const renderMatchItem = React.useCallback(({ item, index }) => {
@@ -80,8 +80,8 @@ export const MatchList = ({
                     token,
                     updateUser,
                     matches,
-                    fetchUserBets,
-                    checkForUser,
+                    () => fetchUserBets(user, token, setUserBets),
+                    () => checkForUser(user, updateUser),
                     setIsCalculatorOpen,
                     setSelectedMatchIndex,
                     navigation,
@@ -129,12 +129,7 @@ export const MatchList = ({
                     setMatches,
                     setHasMore,
                     setPage,
-                    setIsLoading,
-                    setIsLoadingMore,
                     setIsRefreshing,
-                    setError,
-                    logout,
-                    navigation
                 ),
                 setPage
             )}

@@ -16,8 +16,9 @@ import BetsScreen from './screens/BetsScreen/BetsScreen';
 import MyAccountScreen from './screens/AccountScreen/MyAccountScreen';
 import EditAccountScreen from './screens/AccountScreen/EditAccountScreen';
 import AddMoneyScreen from './screens/AddMoneyScreen/AddMoneyScreen';
-import { NetworkStatus } from './components/NetworkStatus';
+import { NetworkStatus } from './screens/components/NetworkStatus';
 import { Provider as PaperProvider } from 'react-native-paper';
+import InProgressScreen from './screens/InProgressScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -45,6 +46,7 @@ export default function App() {
                   <Stack.Screen name="MyAccount" component={MyAccountScreen} />
                   <Stack.Screen name="EditAccount" component={EditAccountScreen} />
                   <Stack.Screen name="AddMoney" component={AddMoneyScreen} />
+                  <Stack.Screen name="InProgress" component={InProgressScreen} />
                 </Stack.Navigator>
               </NavigationContainer>
             </NotificationProvider>

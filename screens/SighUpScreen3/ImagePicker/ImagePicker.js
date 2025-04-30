@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react'
 import { useAuth } from '../../../dataConnection/AuthContext.js';
 import * as ImagePicker from 'expo-image-picker';
 import Spinner from 'react-native-loading-spinner-overlay';
-import { api } from '../../../dataConnection/apiRequests.js';
+import { apiImage } from '../../../dataConnection/apiImageRequests.js';
 
 export default function ImagePickerNew() {
     const [userId, setUserId] = useState(0);
@@ -13,35 +13,30 @@ export default function ImagePickerNew() {
     const [imageExists, setImageExists] = useState(false);
 
     useEffect(() => {
-        const getUserId = async () => {
+        const loadInitialImage = async () => {
             try {
-                const userData = user;
-                setUserId(userData.id);
-
-                const serverAvailable = await api.checkServerAvailability();
-                console.log('Сервер доступен:', serverAvailable);
-
-                if (userData.id) {
-                    await refreshImage(userData.id);
+                if (user && user.id) {
+                    setUserId(user.id);
+                    await refreshImage(user.id);
                 }
+
             } catch (error) {
-                console.error('Error loading user data:', error);
+                console.error('Error intiial image:', error);
             }
         };
 
-        getUserId();
+        loadInitialImage();
     }, [user]);
 
     const requestPermissions = async () => {
         try {
             const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-            if (status === 'granted') {
-                console.log('Permission granted');
-                return true;
-            } else {
-                console.log('Permission denied');
+            if (status !== 'granted') {
+                alert('For image upload, you need permission to access the gallery');
                 return false;
             }
+            return true;
+
         } catch (err) {
             console.warn(err);
             return false;
@@ -49,62 +44,53 @@ export default function ImagePickerNew() {
     };
 
     const handleImagePick = async () => {
-        console.log("Gallery");
+        try {
+            const hasPermission = await requestPermissions();
+            if (!hasPermission) return;
 
-        const permissionGranted = await requestPermissions();
-
-        if (permissionGranted) {
             const result = await ImagePicker.launchImageLibraryAsync({
                 mediaTypes: ImagePicker.MediaTypeOptions.Images,
                 allowsEditing: true,
-                aspect: [4, 3],
-                quality: 1,
+                aspect: [1, 1],
+                quality: 0.5,
             });
 
-            if (result.cancelled) {
-                console.log('User cancelled image picker');
-            } else {
-                const selectedImage = result.assets[0];
-                setImageUri(selectedImage.uri);
-                uploadImage(selectedImage);
+            if (!result.canceled) {
+                await uploadImage(result.assets[0]);
             }
+        } catch (error) {
+            console.error('Error picking image:', error);
         }
+
     };
 
     const uploadImage = async (image) => {
-        setLoading(true);
-
         try {
-            try {
-                await api.uploadImage(userId, image);
-            } catch (fetchError) {
-            }
+            setLoading(true);
+            await apiImage.uploadImage(userId, image);
+            await refreshImage(userId);
 
-            setImageExists(true);
-
-            setTimeout(async () => {
-                await refreshImage(userId);
-            }, 1000);
-
-            setLoading(false);
         } catch (error) {
-            console.error('Error in file uploading:', error);
-            console.error('Error:', JSON.stringify(error, null, 2));
+            console.error('Error uploading image:', error);
+        } finally {
             setLoading(false);
-            console.error(`Error Cant load image: ${error.message || 'Unknown error'}`);
         }
     };
 
     const refreshImage = async (id) => {
         try {
-            const exists = await api.checkImageExists(id);
+            const exists = await apiImage.checkImageExists(id);
             setImageExists(exists);
             if (exists) {
-                const imageUrl = await api.getImage(id);
+                const imageUrl = await apiImage.getImage(id);
                 setImageUri(imageUrl);
+            } else {
+                setImageUri(null);
             }
         } catch (error) {
-            console.error('Error in immage uploading:', error);
+            console.error('Error refreshing image:', error);
+            setImageUri(null);
+
         }
     };
 
@@ -117,12 +103,13 @@ export default function ImagePickerNew() {
                 className='w-[150px] h-[150px] rounded-full items-center justify-center relative border-2 border-[#0166FE]'
             >
                 {imageUri ? (
-                    <Image 
-                        source={{ uri: imageUri }} 
+                    <Image
+                        source={{ uri: imageUri }}
                         className='w-full h-full rounded-full'
+                         resizeMode="cover"
                     />
                 ) : (
-                    <Image 
+                    <Image
                         source={require('../../../assets/icons/camera.png')}
                         className='w-1/2 rounded-full h-1/2'
                     />
@@ -136,7 +123,6 @@ export default function ImagePickerNew() {
                     />
                 </View>
             </TouchableOpacity>
-
         </View>
     );
 }

@@ -6,7 +6,6 @@ const AuthContext = createContext();
 export function AuthProvider({ children }) {
     const [user, setUser] = useState(null);
     const [token, setToken] = useState(null);
-    const [isRegistrationComplete, setIsRegistrationComplete] = useState(false);
 
     const login = async (userData, accessToken) => {
         try {
@@ -14,7 +13,7 @@ export function AuthProvider({ children }) {
             await AsyncStorage.setItem('token', accessToken);
             setUser(userData);
             setToken(accessToken);
-            setIsRegistrationComplete(userData.name !== 'none');
+            
             const storedUser = await AsyncStorage.getItem('user');
             const storedToken = await AsyncStorage.getItem('token');
             
@@ -26,13 +25,11 @@ export function AuthProvider({ children }) {
             throw error;
         }
     };
-
     const logout = async () => {
         try {
             await AsyncStorage.clear();
             setUser(null);
             setToken(null);
-            setIsRegistrationComplete(false);
         } catch (error) {
             console.error('Error removing auth data:', error);
         }
@@ -42,12 +39,9 @@ export function AuthProvider({ children }) {
         try {
             const storedUser = await AsyncStorage.getItem('user');
             const storedToken = await AsyncStorage.getItem('token');
-            console.log(storedUser+"userdata");
             if (storedUser && storedToken) {
                 setUser(JSON.parse(storedUser));
                 setToken(storedToken);
-                const userData = JSON.parse(storedUser);
-                setIsRegistrationComplete(userData.name !== 'none');
             }
         } catch (error) {
             console.error('Error loading auth data:', error);
@@ -70,17 +64,6 @@ export function AuthProvider({ children }) {
             console.error('Error updating user data:', error);
         }
     };
-    
-    const completeRegistration = async () => {
-        try {
-            setIsRegistrationComplete(true);
-            const updatedUser = { ...user, registrationComplete: true };
-            await AsyncStorage.setItem('user', JSON.stringify(updatedUser));
-            setUser(updatedUser);
-        } catch (error) {
-            console.error('Error completing registration:', error);
-        }
-    };
 
     return (
         <AuthContext.Provider value={{
@@ -91,8 +74,6 @@ export function AuthProvider({ children }) {
             updateUser,
             loadStoredData,
             isAuthenticated: !!token,
-            isRegistrationComplete,
-            completeRegistration
         }}>
             {children}
         </AuthContext.Provider>

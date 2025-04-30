@@ -1,8 +1,9 @@
 import React, { useState, useRef } from 'react';
-import { View, Text } from 'react-native';
+import { View, Text, Animated } from 'react-native';
 import BlueButton from '../components/BlueButton';
 import { validateForm } from './authSignUp3Functions';
 import { AnimatedTextInput } from '../components/AnimatedTextInput';
+import { handleFocus, handleBlur } from '../SignUpScreen1/handlers';
 
 const SignUpForm = ({ 
     formData, 

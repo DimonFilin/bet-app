@@ -57,7 +57,7 @@ export default function UserBetsScreen() {
                 contentContainerStyle={{ paddingBottom: 60 }}
                 ListEmptyComponent={
                     <View className="items-center justify-center flex-1 pt-10">
-                        <Text className="text-gray-500">No bets found</Text>
+                        <Text className="text-gray-500">No votes found</Text>
                     </View>
                 }
                 refreshing={false}

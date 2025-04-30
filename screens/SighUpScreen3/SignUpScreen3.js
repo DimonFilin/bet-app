@@ -1,15 +1,17 @@
 import { View, Text, StatusBar, KeyboardAvoidingView, Platform } from 'react-native'
 import React, { useState, useEffect } from 'react'
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useAuth } from '../../dataConnection/AuthContext.js';
 // import UniversalImagePicker from '../components/ImagePicker/ImagePicker.js';
 import ImagePickerNew from './ImagePicker/ImagePicker.js';
 import SignUpForm from './SignUpForm';
 import { validateForm, checkForUserAndImage } from './authSignUp3Functions.js';
+import { LoadingOverlay } from '../components/LoadingOverlay.js';
 
 export default function SignUpScreen3() {
     const navigation = useNavigation();
+    const route = useRoute();
     const [formData, setFormData] = useState({
         email: '',
         password: '',
@@ -17,9 +19,10 @@ export default function SignUpScreen3() {
         id: 0,
     });
     const [userId, setUserId] = useState(0);
-    const { updateUser, user, login, token, completeRegistration } = useAuth();
+    const { updateUser, user, login, token} = useAuth();
     const [error, setError] = useState('');
     const [message, setMessage] = useState('');
+    const [isLoading, setIsLoading] = useState(false);
 
     useEffect(() => {
         const getUserData = async () => {
@@ -39,6 +42,7 @@ export default function SignUpScreen3() {
                 }
             } catch (error) {
                 console.error('Error loading user data:', error);
+                setError('Failed to load user data');
             }
         };
 
@@ -47,6 +51,7 @@ export default function SignUpScreen3() {
 
     const handleSignup = async () => {
         if (validateForm(formData, setError)) {
+            setIsLoading(true);
             try {
                 await checkForUserAndImage(
                     formData.email,
@@ -55,12 +60,13 @@ export default function SignUpScreen3() {
                     formData.id,
                     token,
                     setError,
-                    completeRegistration,
                     navigation
                 );
             } catch (error) {
-                console.error(error.message);
-                setError("Something went wrong. Try to input password again");
+                console.error('Signup error:', error);
+                setError(error.message || "Something went wrong. Please try again");
+            } finally {
+                setIsLoading(false);
             }
         }
     };
@@ -74,6 +80,7 @@ export default function SignUpScreen3() {
             style={{ flex: 1 }}
         >
             <StatusBar style="light" />
+            <LoadingOverlay visible={isLoading} />
 
             <KeyboardAvoidingView
                 behavior={Platform.OS === 'ios' ? 'padding' : 'height'}

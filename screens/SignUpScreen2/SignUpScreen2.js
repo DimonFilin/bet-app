@@ -6,10 +6,11 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useAuth } from '../../dataConnection/AuthContext';
 import { SignUpForm } from './SignUpForm';
 import { handleSignup } from './authLogic';
+import { LoadingOverlay } from '../components/LoadingOverlay';
 
 export default function SignUpScreen2() {
     const navigation = useNavigation();
-    const { login } = useAuth();
+    const { login, isAuthenticated } = useAuth();
     const [formData, setFormData] = useState({
         email: '',
         password: ''
@@ -21,12 +22,19 @@ export default function SignUpScreen2() {
     const [isConfirmFocused, setIsConfirmFocused] = useState(false);
     const [placeholderText, setPlaceholderText] = useState('Your password');
     const [confirmPlaceholderText, setConfirmPlaceholderText] = useState('Confirm password');
+    const [isLoading, setIsLoading] = useState(false);
     const labelAnim = useRef(new Animated.Value(0)).current;
     const confirmLabelAnim = useRef(new Animated.Value(0)).current;
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [confirmPassword, setConfirmPassword] = useState('');
     const [confirmPasswordError, setConfirmPasswordError] = useState('');
+
+    useEffect(() => {
+        if (isAuthenticated) {
+            navigation.navigate('Matches');
+        }
+    }, [isAuthenticated]);
 
     useEffect(() => {
         const getEmail = async () => {
@@ -55,6 +63,7 @@ export default function SignUpScreen2() {
             style={{ flex: 1 }}
         >
             <StatusBar style="light" />
+            <LoadingOverlay visible={isLoading} />
 
             <KeyboardAvoidingView
                 behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -96,7 +105,7 @@ export default function SignUpScreen2() {
                         setConfirmPassword={setConfirmPassword}
                         confirmPasswordError={confirmPasswordError}
                         setConfirmPasswordError={setConfirmPasswordError}
-                        handleSignup={() => handleSignup(formData, confirmPassword, setError, login, navigation)}
+                        handleSignup={() => handleSignup(formData, confirmPassword, setError, login, navigation, setIsLoading)}
                         message={message}
                     />
                 </View>

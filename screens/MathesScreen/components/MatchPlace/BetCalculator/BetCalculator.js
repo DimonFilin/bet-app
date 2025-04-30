@@ -107,13 +107,13 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
                     <View className='w-[100px] h-10' />
                 </View>
 
-                <View className="flex-row flex-wrap justify-start">
+                <View className="flex-row flex-wrap justify-between">
                     {[7, 8, 9, 0].map((number) => (
                         <NumberButton key={number} number={number} onPress={handleNumberPress} />
                     ))}
                     <ControlButton text="00" onPress={() => handleNumberPress('00')} width="w-20" />
 
-                    <View style={{ width: 48 * 2 + 4, height: 10, margin: 1 }} />
+                    <View className='w-[100px] h-10' />
                 </View>
 
                 <VoteButton onPress={handlePlaceBet} />

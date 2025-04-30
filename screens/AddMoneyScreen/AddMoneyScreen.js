@@ -86,7 +86,7 @@ const AddMoneyScreen = () => {
                 </View>
             )}
 
-            <View className='absolute top-0 bottom-0 left-0 right-0 overflow-hidden pointer-events-none'>
+            <View className='absolute top-0 bottom-0 left-0 right-0 '>
                 {coins.map((coin) => (
                     <AnimatedCoin
                         key={coin.id}

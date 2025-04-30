@@ -6,6 +6,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useAuth } from '../../dataConnection/AuthContext';
 import LoginForm from './LoginForm';
 import { handleSignup } from './authLoginService';
+import { LoadingOverlay } from '../components/LoadingOverlay';
 
 export default function LoginScreen() {
     const navigation = useNavigation();
@@ -34,7 +35,12 @@ export default function LoginScreen() {
     }, []);
 
     const onSignup = async () => {
-        await handleSignup(formData, login, navigation, setError, setIsLoading);
+        setIsLoading(true);
+        try {
+            await handleSignup(formData, login, navigation, setError, setIsLoading);
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     return (
@@ -46,6 +52,7 @@ export default function LoginScreen() {
             style={{ flex: 1 }}
         >
             <StatusBar style="light" />
+            <LoadingOverlay visible={isLoading} />
 
             <KeyboardAvoidingView
                 behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
