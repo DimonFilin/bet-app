@@ -41,3 +41,5 @@ app-example
 .env.local
 .env
 build-*.apk
+eas.json
+venv/
