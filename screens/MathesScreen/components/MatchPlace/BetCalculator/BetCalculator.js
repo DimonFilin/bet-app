@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, Dimensions } from 'react-native';
-import { NumberButton, ControlButton, VoteButton } from './CalculatorButton';
+import { NumberButton, CalculatorButton } from './CalculatorButton';
 
 const { width: screenWidth } = Dimensions.get('window');
+const singleButtonWidthNumber = screenWidth * 0.088;
 
 const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
+    console.log(singleButtonWidthNumber)
     const [betAmount, setBetAmount] = useState('');
     const [internalSelectedTeam, setInternalSelectedTeam] = useState(null);
     useEffect(() => {
@@ -29,7 +31,10 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
     };
     const handlePlaceBet = () => {
         if (internalSelectedTeam && betAmount) {
-            const teamId = internalSelectedTeam; 
+            const teamId = internalSelectedTeam;
+            if (!teamId) {
+                return;
+            }
             onPlaceBet({
                 matchId: match.id,
                 teamId: teamId,
@@ -64,7 +69,7 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
     };
 
     return (
-        <View className="rounded-lg">
+        <View className="rounded-lg ">
             {internalSelectedTeam && (
                 <View className="flex-row justify-center mb-2">
                     <Text className="text-sm text-center text-white">
@@ -73,78 +78,53 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
                 </View>
             )}
 
-            <View className="flex-row justify-between mb-2">
-                <View className="flex-row overflow-hidden rounded-lg my-0.5 ml-0.5">
+            <View className="flex-row justify-between mb-2 ">
+                <View className="flex-row overflow-hidden rounded-lg my-0.5 ml-0.5 mr-1 ">
                     <TouchableOpacity
                         onPress={handleDecrement}
-                        className="items-center justify-center bg-gray-100 rounded-l-lg"
-                        style={{ width: screenWidth * 0.1, height: screenWidth * 0.12 }}
+                        className="items-center justify-center bg-gray-100 rounded-l-lg "
+                        style={{ width: singleButtonWidthNumber * 1.05, height: singleButtonWidthNumber }}
                     >
                         <Text className="text-lg text-black">−</Text>
                     </TouchableOpacity>
 
-                    <View 
-                        className="items-center justify-center bg-white"
-                        style={{ width: screenWidth * 0.25, height: screenWidth * 0.12 }}
+                    <View className="items-center justify-center bg-white"
+                        style={{ width: singleButtonWidthNumber * 2.2, height: singleButtonWidthNumber }}
                     >
                         <Text className="text-sm text-black">{betAmount || '0'}</Text>
                     </View>
 
                     <TouchableOpacity
                         onPress={handleIncrement}
-                        className="items-center justify-center bg-gray-100 rounded-r-lg"
-                        style={{ width: screenWidth * 0.1, height: screenWidth * 0.12 }}
+                        className="items-center justify-center bg-gray-100 rounded-r-lg "
+                        style={{ width: singleButtonWidthNumber * 1.1, height: singleButtonWidthNumber }}
                     >
                         <Text className="text-lg text-black">+</Text>
                     </TouchableOpacity>
                 </View>
 
-                <ControlButton 
-                    text="⌫" 
-                    onPress={handleDelete} 
-                    width={`w-[${Math.floor(screenWidth * 0.25)}px]`}
-                />
-                <ControlButton 
-                    text="Cancel" 
-                    onPress={onCancel} 
-                    width={`w-[${Math.floor(screenWidth * 0.3)}px]`}
-                />
+                <CalculatorButton text="⌫" onPress={handleDelete} width={singleButtonWidthNumber * 2.22} height={singleButtonWidthNumber} />
+                <CalculatorButton text="Cancel" onPress={onCancel} width={singleButtonWidthNumber * 2.6388} height={singleButtonWidthNumber} />
             </View>
 
             <View className="relative">
                 <View className="flex-row flex-wrap justify-between mb-2">
                     {[1, 2, 3, 4, 5, 6].map((number) => (
-                        <NumberButton 
-                            key={number} 
-                            number={number} 
-                            onPress={handleNumberPress}
-                            className={`w-[${Math.floor(screenWidth * 0.3)}px]`}
-                        />
+                        <NumberButton key={number} number={number} onPress={handleNumberPress} width={singleButtonWidthNumber} height={singleButtonWidthNumber} />
                     ))}
-                    <View style={{ width: screenWidth * 0.3, height: screenWidth * 0.12 }} />
+                    <View width={singleButtonWidthNumber * 2.77777} height={singleButtonWidthNumber} />
                 </View>
 
                 <View className="flex-row flex-wrap justify-between">
                     {[7, 8, 9, 0].map((number) => (
-                        <NumberButton 
-                            key={number} 
-                            number={number} 
-                            onPress={handleNumberPress}
-                            className={`w-[${Math.floor(screenWidth * 0.3)}px]`}
-                        />
+                        <NumberButton key={number} number={number} onPress={handleNumberPress} width={singleButtonWidthNumber} height={singleButtonWidthNumber} />
                     ))}
-                    <ControlButton 
-                        text="00" 
-                        onPress={() => handleNumberPress('00')} 
-                        width={`w-[${Math.floor(screenWidth * 0.25)}px]`}
-                    />
-                    <View style={{ width: screenWidth * 0.3, height: screenWidth * 0.12 }} />
+                    <CalculatorButton text="00" onPress={() => handleNumberPress('00')} width={singleButtonWidthNumber * 2.2} height={singleButtonWidthNumber} />
+
+                    <View width={singleButtonWidthNumber * 2.77777} height={singleButtonWidthNumber} />
                 </View>
 
-                <VoteButton 
-                    onPress={handlePlaceBet}
-                    className={`w-[${Math.floor(screenWidth * 0.3)}px]`}
-                />
+                <CalculatorButton onPress={handlePlaceBet} isVoteButton={true} height={singleButtonWidthNumber * 2.361} width={singleButtonWidthNumber * 2.61} text='Vote' />
             </View>
         </View>
     );
