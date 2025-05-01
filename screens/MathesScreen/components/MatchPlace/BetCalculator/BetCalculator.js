@@ -103,16 +103,17 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
                     </TouchableOpacity>
                 </View>
 
-                <CalculatorButton text="⌫" onPress={handleDelete} width={singleButtonWidthNumber * 2.22} height={singleButtonWidthNumber} />
+                <CalculatorButton text="⌫" onPress={handleDelete} width={singleButtonWidthNumber * 2.22} height={singleButtonWidthNumber} className='w-[36%]' />
                 <CalculatorButton text="Cancel" onPress={onCancel} width={singleButtonWidthNumber * 2.6388} height={singleButtonWidthNumber} />
             </View>
 
             <View className="relative">
                 <View className="flex-row flex-wrap justify-between mb-2">
                     {[1, 2, 3, 4, 5, 6].map((number) => (
-                        <NumberButton key={number} number={number} onPress={handleNumberPress} width={singleButtonWidthNumber} height={singleButtonWidthNumber} />
+                        <NumberButton key={number} number={number} onPress={handleNumberPress} width={singleButtonWidthNumber} height={singleButtonWidthNumber}  />
                     ))}
-                    <View width={singleButtonWidthNumber * 2.77777} height={singleButtonWidthNumber} />
+                    <View className='w-[29%] h-10' />
+
                 </View>
 
                 <View className="flex-row flex-wrap justify-between">
@@ -121,7 +122,7 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
                     ))}
                     <CalculatorButton text="00" onPress={() => handleNumberPress('00')} width={singleButtonWidthNumber * 2.2} height={singleButtonWidthNumber} />
 
-                    <View width={singleButtonWidthNumber * 2.77777} height={singleButtonWidthNumber} />
+                    <View className='w-[29%] h-10' />
                 </View>
 
                 <CalculatorButton onPress={handlePlaceBet} isVoteButton={true} height={singleButtonWidthNumber * 2.361} width={singleButtonWidthNumber * 2.61} text='Vote' />
