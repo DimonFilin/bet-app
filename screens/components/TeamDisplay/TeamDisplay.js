@@ -71,29 +71,31 @@ const TeamDisplay = ({
             onTouchEnd={handlePress}
         >
             {isLeft ? (
-                <View className='flex flex-row items-center justify-between'>
-                    <Text className={`${textSize} text-theme-primary w-[65px] text-left ${textClassName}`}>
+                <View className='flex-row items-center justify-between flex-1'>
+                    <Text className={`${textSize} md:text-sm lg:text-base text-theme-primary flex-1 text-left ${textClassName}`}>
                         {teamName}
                     </Text>
+                    <View className="w-4" />
                     <TeamImage 
                         imageUrl={teamImage}
                         isDefaultImage={isDefaultImage}
                         isRight={false}
-                        imageSize={imageSize}
+                        imageSize={`${imageSize} md:h-[40px] md:w-[40px] lg:h-[50px] lg:w-[50px]`}
                     />
                 </View>
             ) : (
-                <>
+                <View className='flex-row items-center justify-between flex-1'>
                     <TeamImage 
                         imageUrl={teamImage}
                         isDefaultImage={isDefaultImage}
                         isRight={true}
-                        imageSize={imageSize}
+                        imageSize={`${imageSize} md:h-[40px] md:w-[40px] lg:h-[50px] lg:w-[50px]`}
                     />
-                    <Text className={`ml-2 ${textSize} text-theme-primary w-[65px] text-center ${textClassName}`}>
+                    <View className="w-4" />
+                    <Text className={`${textSize} md:text-sm lg:text-base text-theme-primary flex-1 text-right ${textClassName}`}>
                         {teamName}
                     </Text>
-                </>
+                </View>
             )}
         </View>
     );

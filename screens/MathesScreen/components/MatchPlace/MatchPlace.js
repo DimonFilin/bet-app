@@ -47,17 +47,17 @@ const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, is
 
     const animationStyles = getAnimationStyles(isLastMatch, isSecondLastMatch);
 
-    const getBorderColor = () => {
-        if (match.status === 'running') return 'border-yellow-100 border-2';
-        if (match.status === 'finished') return 'border-green-900 border-2';
-        if (match.status !== 'not_started') return 'border-red-400 border-2';
-        return 'border-gray-600 border';
-    };
+    // const getBorderColor = () => {
+    //     if (match.status === 'running') return 'border-yellow-100 border-2';
+    //     if (match.status === 'finished') return 'border-green-900 border-2';
+    //     if (match.status !== 'not_started') return 'border-red-400 border-2';
+    //     return 'border-gray-600 border';
+    // };
 
     return (
         <Animated.View style={{ transform: [{ translateY: animationStyles.translateY }] }}>
             <TouchableOpacity onPress={handlePress} className="mb-3">
-                <View className={`p-4 pb-0 mb-4 rounded-lg bg-theme-accent ${getBorderColor()}`}>
+                <View className={`p-4 pb-0 mb-4 rounded-lg md:rounded-2xl bg-theme-accent border-gray-600 border`}>
                     <MatchHeader
                         match={match}
                         hasBetOnTeamA={hasBetOnTeamA}

@@ -9,7 +9,7 @@ const BetPlace = ({ bet }) => {
     const hasBetOnTeamB = bet.team == 2;
 
     return (
-        <View className={`p-4 pb-0 mb-7 rounded-lg bg-theme-accent border-gray-600 border`}>
+        <View className={`p-4 pb-0 mb-7 rounded-lg bg-theme-accent border-gray-600 border w-full`}>
             <BetHeader
                 bet={bet}
                 status={bet.status}

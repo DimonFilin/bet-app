@@ -39,7 +39,8 @@ const BetsList = ({
             renderItem={renderItem}
             keyExtractor={keyExtractor}
             contentContainerStyle={{
-                paddingHorizontal: 16
+                paddingHorizontal: 16,
+                paddingVertical: 8
             }}
             initialNumToRender={10}
             maxToRenderPerBatch={10}
@@ -60,7 +61,7 @@ const BetsList = ({
             }
             ListEmptyComponent={
                 <View className="items-center justify-center flex-1 p-4">
-                    <Text className="text-gray-500">No votes found</Text>
+                    <Text className="text-base text-gray-500">No votes found</Text>
                 </View>
             }
         />

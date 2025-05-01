@@ -1,14 +1,33 @@
 import { api } from '../../dataConnection/apiRequests';
+import { showNotification } from '../../contexts/NotificationContext';
+
 export const handleBet = async (betAmount, selectedTeam, user, token, matchId, updateUser, setShowModalError, showModalSuccess, match) => {
     const amount = parseFloat(betAmount);
-    if (isNaN(amount) || amount <= 0) {
-        setShowModalError('Please enter a valid amount');
-        return;
-    }
-   
     
     if (!selectedTeam) {
-        setShowModalError('Please select a team');
+        showNotification({
+            title: 'Error',
+            message: 'Please select a team',
+            type: 'error'
+        });
+        return;
+    }
+
+    if (isNaN(amount) || amount <= 0) {
+        showNotification({
+            title: 'Error',
+            message: 'Please enter a valid amount',
+            type: 'error'
+        });
+        return;
+    }
+    
+    if (amount > user.money) {
+        showNotification({
+            title: 'Error',
+            message: 'Not enough money',
+            type: 'error'
+        });
         return;
     }
 
@@ -22,7 +41,11 @@ export const handleBet = async (betAmount, selectedTeam, user, token, matchId, u
         });
         
         if (!response || response.error) {
-            setShowModalError('Failed to create bet');
+            showNotification({
+                title: 'Error',
+                message: 'Failed to create bet',
+                type: 'error'
+            });
             return;
         }
         
@@ -30,13 +53,18 @@ export const handleBet = async (betAmount, selectedTeam, user, token, matchId, u
         updateUser({ money: newBalance });
         
         const teamName = selectedTeam === 1 ? match.teamA : match.teamB;
-        showModalSuccess({
-            title: 'Bet successful!',
+        showNotification({
+            title: 'Success',
+            message: 'Bet placed successfully',
             type: 'success'
         });
         return response;
     } catch (error) {
         console.log(error);
-        setShowModalError('Failed to place bet');
+        showNotification({
+            title: 'Error',
+            message: 'Failed to place bet',
+            type: 'error'
+        });
     }
 };

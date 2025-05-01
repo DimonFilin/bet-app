@@ -15,6 +15,24 @@ export const handlePlaceBet = async (
     setUserBets
 ) => {
     try {
+        if (!betData.teamId) {
+            showNotification({
+                title: 'Error',
+                message: 'Please select a team',
+                type: 'error'
+            });
+            return;
+        }
+
+        if (!betData.amount || betData.amount <= 0) {
+            showNotification({
+                title: 'Error',
+                message: 'Please enter a valid amount',
+                type: 'error'
+            });
+            return;
+        }
+
         if (betData.amount > user.money) {
             showNotification({
                 title: 'Error',
@@ -35,7 +53,6 @@ export const handlePlaceBet = async (
             betData.matchId,
             updateUser,
             (errorMsg) => {
-                console.error('Bet error:', errorMsg);
                 showNotification({
                     title: 'Error',
                     message: errorMsg,
@@ -54,18 +71,11 @@ export const handlePlaceBet = async (
         await new Promise(resolve => setTimeout(resolve, 500));
         
         if (setUserBets && fetchUserBets) {
-            //console.log('Updating with both setUserBets and fetchUserBets');
-            await fetchUserBets()
+            await fetchUserBets();
             await checkForUser();
-        
         } else {
-            console.log('Updating only user data, missing:', {
-                setUserBets: !setUserBets,
-                fetchUserBets: !fetchUserBets
-            });
             await checkForUser();
         }
-
         
         setIsCalculatorOpen(false);
         setSelectedMatchIndex(null);

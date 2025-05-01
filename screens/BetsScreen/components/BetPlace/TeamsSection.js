@@ -7,22 +7,26 @@ const TeamsSection = ({
     hasBetOnTeamB,
 }) => {
     return (
-        <View className="flex-row items-center justify-between mb-3">
-            <BetPlaceTeamDisplay
-                teamId={match.teamAId}
-                teamName={match.teamA}
-                hasBet={hasBetOnTeamA}
-                isLeft={true}
-            />
+        <View className="flex-row items-center justify-between w-full mb-3">
+            <View className="flex-1">
+                <BetPlaceTeamDisplay
+                    teamId={match.teamAId}
+                    teamName={match.teamA}
+                    hasBet={hasBetOnTeamA}
+                    isLeft={true}
+                />
+            </View>
             <View className="mx-2">
                 <Text className="text-xl text-gray-100">VS</Text>
             </View>
-            <BetPlaceTeamDisplay
-                teamId={match.teamBId}
-                teamName={match.teamB}
-                hasBet={hasBetOnTeamB}
-                isLeft={false}
-            />
+            <View className="flex-1">
+                <BetPlaceTeamDisplay
+                    teamId={match.teamBId}
+                    teamName={match.teamB}
+                    hasBet={hasBetOnTeamB}
+                    isLeft={false}
+                />
+            </View>
         </View>
     );
 };

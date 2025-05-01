@@ -82,17 +82,19 @@ export default function BetsScreen() {
         };
     }, [token, user.id]);
     return (
-        <SafeAreaView className="flex-1 bg-theme-base">
+        <SafeAreaView className="flex-1 w-full bg-theme-base">
             <Header title="My votes" />
-            <BetsList
-                bets={bets}
-                isLoading={isLoading}
-                isRefreshing={isRefreshing}
-                currentPage={currentPage}
-                totalPages={totalPages}
-                onRefresh={handleRefresh}
-                onPageChange={handlePageChange}
-            />
+            <View className="flex-1 w-full">
+                <BetsList
+                    bets={bets}
+                    isLoading={isLoading}
+                    isRefreshing={isRefreshing}
+                    currentPage={currentPage}
+                    totalPages={totalPages}
+                    onRefresh={handleRefresh}
+                    onPageChange={handlePageChange}
+                />
+            </View>
             <BottomNav currentRoute="Bets" />
         </SafeAreaView>
     );

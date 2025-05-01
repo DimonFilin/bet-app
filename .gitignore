@@ -43,3 +43,4 @@ app-example
 build-*.apk
 eas.json
 venv/
+*.apk
