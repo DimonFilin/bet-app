@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
-import { View, TouchableOpacity, Animated } from 'react-native';
+import { View, TouchableOpacity, Animated, Dimensions } from 'react-native';
 import BetCalculatorSection from './BetCalculatorSection';
 import MatchTimeStatus from './MatchTimeStatus';
 import MatchHeader from './MatchHeader';
 import TeamsSection from './TeamsSection';
 import { useMatchAnimation } from './useMatchAnimation';
+
+const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
 const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, isSelected, onCalculatorClose, totalMatches, onPlaceBet }) => {
     const [selectedTeam, setSelectedTeam] = useState(null);
@@ -89,7 +91,7 @@ const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, is
                 </View>
             </TouchableOpacity>
             {isCalculatorOpen && isSelected && (
-                <View style={{ height: 230 }} />
+                <View style={{ height: screenHeight * 0.23 }} />
             )}
 
         </Animated.View>
