@@ -12,7 +12,7 @@ const TeamsSection = ({
     onTeamSelect 
 }) => {
     return (
-        <View className="flex-row items-center justify-between mb-3 md:mb-6">
+            <View className="flex-row items-center justify-between mb-3 sm:mb-6">
             <TouchableOpacity
                 onPress={() => onTeamSelect(1)}
                 disabled={!isCalculatorOpen || !isSelected}
@@ -27,8 +27,8 @@ const TeamsSection = ({
                 />
             </TouchableOpacity>
 
-            <View className="mx-2 md:mx-4">
-                <Text className="text-xl text-gray-100 md:text-3xl">VS</Text>
+            <View className="mx-2 sm:mx-4">
+                <Text className="text-xl text-gray-100 sm:text-3xl">VS</Text>
             </View>
 
             <TouchableOpacity

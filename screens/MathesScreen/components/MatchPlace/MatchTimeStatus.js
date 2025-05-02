@@ -39,10 +39,10 @@ const MatchTimeStatus = ({ match }) => {
     return (
         <View className="items-center">
             <View className="flex-row items-center px-3 py-2 rounded-t-lg md:px-6 md:py-4 bg-theme-base">
-                <View className="mt-[5px] mr-1 md:mt-[10px] md:mr-2">
+                <View className="mt-[5px] mr-1 sm:mt-[10px] sm:mr-2">
                     <Ionicons name="time-outline" size={16} color="white" />
                 </View>
-                <View className="text-base md:text-lg">
+                <View className="text-base sm:text-lg">
                     {!isBefore && (
                         <Text className="text-white">{`Starts in: ${timeText}`}</Text>
                     )}

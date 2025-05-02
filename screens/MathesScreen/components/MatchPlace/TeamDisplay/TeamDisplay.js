@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text } from 'react-native';
+import { View, Text, Dimensions } from 'react-native';
 import defaultTeamImage from '../../../../../assets/icons/game.png';
 import { loadCache } from './teamImageCache';
 import { fetchTeamImage } from './teamImageService';
 import TeamImage from './TeamImage';
+const { width: screenWidth } = Dimensions.get('window');
 
 const TeamDisplay = ({ 
     teamId, 
@@ -14,8 +15,8 @@ const TeamDisplay = ({
     isCalculatorOpen,
     onTeamSelect,
     showBorder = true,
-    imageSize = 'h-[30px] w-[30px] md:h-[50px] md:w-[50px]',
-    textSize = 'text-[12px] md:text-base',
+    imageSize,
+    textSize = 'text-[12px] sm:text-base',
     containerClassName = '',
     textClassName = ''
 }) => {
@@ -72,25 +73,37 @@ const TeamDisplay = ({
         >
             {isLeft ? (
                 <View className='flex flex-row items-center justify-between'>
-                    <Text className={`${textSize} text-theme-primary w-[65px] md:w-[100px] text-left ${textClassName}`}>
+                    <Text className={`${textSize} text-theme-primary text-left ${textClassName}`}
+                    style={{
+                        width: screenWidth * 0.16,
+                    }}
+                    >
                         {teamName}
                     </Text>
-                    <TeamImage 
+                    <TeamImage
+                    className={`aspect-square object-contain`} 
                         imageUrl={teamImage}
                         isDefaultImage={isDefaultImage}
                         isRight={false}
-                        imageSize={imageSize}
+                        width={screenWidth * 0.09}
+                        height={screenWidth * 0.09}
                     />
                 </View>
             ) : (
                 <>
                     <TeamImage 
+                        className={`aspect-square object-contain`} 
                         imageUrl={teamImage}
                         isDefaultImage={isDefaultImage}
                         isRight={true}
-                        imageSize={imageSize}
+                        width={screenWidth * 0.09}
+                        height={screenWidth * 0.09}
                     />
-                    <Text className={`ml-2 ${textSize} text-theme-primary w-[65px] md:w-[100px] text-center ${textClassName}`}>
+                    <Text className={`ml-2 ${textSize} text-theme-primary sm:text-sm text-xs text-center ${textClassName}`}
+                    style={{
+                        width: screenWidth * 0.16,
+                    }}
+                    >
                         {teamName}
                     </Text>
                 </>
