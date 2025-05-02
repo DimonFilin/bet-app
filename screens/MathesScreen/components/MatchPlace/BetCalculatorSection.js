@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Animated } from 'react-native';
 import BetCalculator from './BetCalculator/BetCalculator';
 
@@ -10,8 +10,15 @@ const BetCalculatorSection = ({
     onPlaceBet,
     calculatorOpacity,
     calculatorTranslateY,
-    calculatorScale
+    calculatorScale,
+    shouldReset
 }) => {
+    useEffect(() => {
+        if (shouldReset && isExpanded) {
+            onCancel();
+        }
+    }, [shouldReset, isExpanded, onCancel]);
+
     return (
         <Animated.View
             style={{

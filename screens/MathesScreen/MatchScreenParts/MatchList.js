@@ -8,7 +8,7 @@ import NoMatches from '../components/NoMatches';
 import { fetchUserBets, checkForUser } from './userFunctions';
 
 const MemoizedMatchPlace = React.memo(({ match, userBets, onMatchPress, index,
-    isCalculatorOpen, isSelected, onCalculatorClose, totalMatches, onPlaceBet }) => {
+    isCalculatorOpen, isSelected, onCalculatorClose, totalMatches, onPlaceBet, shouldReset }) => {
     return (
         <MatchPlace
             match={match}
@@ -20,6 +20,7 @@ const MemoizedMatchPlace = React.memo(({ match, userBets, onMatchPress, index,
             onCalculatorClose={onCalculatorClose}
             totalMatches={totalMatches}
             onPlaceBet={onPlaceBet}
+            shouldReset={shouldReset}
         />
     );
 });
@@ -87,6 +88,7 @@ export const MatchList = ({
                     navigation,
                     setUserBets
                 )}
+                shouldReset={isCalculatorOpen && selectedMatchIndex !== index}
             />
         );
     }, [userBets, isCalculatorOpen, selectedMatchIndex, matches, user, token, navigation, setUserBets]);
