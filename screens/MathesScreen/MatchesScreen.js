@@ -70,6 +70,8 @@ export default function MatchesScreen() {
     useEffect(() => {
         if (selectedGame) {
             setPage(1);
+            setIsCalculatorOpen(false);
+            setSelectedMatchIndex(null);
             fetchMatches(
                 1, true, selectedGame, selectedPeriod, token, setMatches, setHasMore,
                 setPage, setIsLoading, setIsLoadingMore, setIsRefreshing, setError,
@@ -80,6 +82,8 @@ export default function MatchesScreen() {
 
     useEffect(() => {
         setPage(1);
+        setIsCalculatorOpen(false);
+        setSelectedMatchIndex(null);
         fetchMatches(
             1, true, selectedGame, selectedPeriod, token, setMatches,
             setHasMore, setPage, setIsLoading, setIsLoadingMore, setIsRefreshing,

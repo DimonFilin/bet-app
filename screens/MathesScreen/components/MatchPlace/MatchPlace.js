@@ -85,6 +85,7 @@ const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, is
                         calculatorOpacity={animationStyles.calculatorOpacity}
                         calculatorTranslateY={animationStyles.calculatorTranslateY}
                         calculatorScale={animationStyles.calculatorScale}
+                        shouldReset={isCalculatorOpen && !isSelected}
                     />
 
                     <MatchTimeStatus match={match} />

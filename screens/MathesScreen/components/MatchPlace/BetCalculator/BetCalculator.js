@@ -7,7 +7,7 @@ const singleButtonWidthNumber = screenWidth * 0.088;
 
 const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
     console.log(singleButtonWidthNumber)
-    const [betAmount, setBetAmount] = useState('');
+    const [betAmount, setBetAmount] = useState(10);
     const [internalSelectedTeam, setInternalSelectedTeam] = useState(null);
     useEffect(() => {
         if (match.id) {
@@ -91,7 +91,7 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
                     <View className="items-center justify-center bg-white"
                         style={{ width: singleButtonWidthNumber * 2.2, height: singleButtonWidthNumber }}
                     >
-                        <Text className="text-sm text-black">{betAmount || '0'}</Text>
+                        <Text className="text-sm text-black">{betAmount || '10'}</Text>
                     </View>
 
                     <TouchableOpacity
