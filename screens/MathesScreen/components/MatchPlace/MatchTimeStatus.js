@@ -43,7 +43,7 @@ const MatchTimeStatus = ({ match }) => {
                     <Ionicons name="time-outline" size={16} color="white" />
                 </View>
                 <View className="text-base sm:text-lg">
-                    {!isBefore ? (
+                    {!isBefore && match.status == 'not_started' ? (
                         <Text className="text-white">{`Starts in: ${timeText}`}</Text>
                     ) : (
 

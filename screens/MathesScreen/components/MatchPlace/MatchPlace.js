@@ -25,9 +25,9 @@ const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, is
     };
 
     const handlePlaceBet = (betData) => {
-        setSelectedTeam(null);
-        setIsExpanded(false);
-        onCalculatorClose();
+        // setSelectedTeam(null);
+        // setIsExpanded(false);
+        // onCalculatorClose();
         onPlaceBet(betData);
     };
 

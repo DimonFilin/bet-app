@@ -2,15 +2,14 @@ import { api } from '../../dataConnection/apiRequests';
 import { showNotification } from '../../contexts/NotificationContext';
 
 export const handleBet = async (betAmount, selectedTeam, user, token, matchId, updateUser, setShowModalError, showModalSuccess, match) => {
-    const amount = parseFloat(betAmount);
-    
+    const amount = parseFloat(betAmount);   
     if (!selectedTeam) {
         showNotification({
             title: 'Error',
             message: 'Please select a team',
             type: 'error'
         });
-        return;
+        return { success: false, shouldClose: false };
     }
 
     if (isNaN(amount) || amount <= 0) {
@@ -19,7 +18,7 @@ export const handleBet = async (betAmount, selectedTeam, user, token, matchId, u
             message: 'Please enter a valid amount',
             type: 'error'
         });
-        return;
+        return { success: false, shouldClose: false };
     }
     
     if (amount > user.money) {
@@ -28,7 +27,7 @@ export const handleBet = async (betAmount, selectedTeam, user, token, matchId, u
             message: 'Not enough money',
             type: 'error'
         });
-        return;
+        return { success: false, shouldClose: true };
     }
 
     try {
@@ -39,14 +38,23 @@ export const handleBet = async (betAmount, selectedTeam, user, token, matchId, u
             matchId: matchId,
             sum: amount
         });
-        
+
+        if(response.error === 'Forbidden') {
+            showNotification({
+                title: 'Error',
+                message: 'Failed to place bet on already started match',
+                type: 'error'
+            });
+            return { success: false, shouldClose: true };
+        }
+
         if (!response || response.error) {
             showNotification({
                 title: 'Error',
                 message: 'Failed to create bet',
                 type: 'error'
             });
-            return;
+            return { success: false, shouldClose: true };
         }
         
         const newBalance = user.money - amount;
@@ -58,13 +66,14 @@ export const handleBet = async (betAmount, selectedTeam, user, token, matchId, u
             message: 'Bet placed successfully',
             type: 'success'
         });
-        return response;
+        return { success: true, shouldClose: true };
     } catch (error) {
-        console.log(error);
+        console.error(error);
         showNotification({
             title: 'Error',
             message: 'Failed to place bet',
             type: 'error'
         });
+        return { success: false, shouldClose: true };
     }
 };

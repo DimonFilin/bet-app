@@ -14,25 +14,8 @@ export const handlePlaceBet = async (
     navigation,
     setUserBets
 ) => {
+    console.log('betData', betData);
     try {
-        if (!betData.teamId) {
-            showNotification({
-                title: 'Error',
-                message: 'Please select a team',
-                type: 'error'
-            });
-            return;
-        }
-
-        if (!betData.amount || betData.amount <= 0) {
-            showNotification({
-                title: 'Error',
-                message: 'Please enter a valid amount',
-                type: 'error'
-            });
-            return;
-        }
-
         if (betData.amount > user.money) {
             showNotification({
                 title: 'Error',
@@ -67,24 +50,27 @@ export const handlePlaceBet = async (
             },
             matches.find(match => match.id === betData.matchId)
         );
-        
-        await new Promise(resolve => setTimeout(resolve, 500));
-        
-        if (setUserBets && fetchUserBets) {
-            await fetchUserBets();
-            await checkForUser();
-        } else {
-            await checkForUser();
+
+        if (result.shouldClose) {
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            if (setUserBets && fetchUserBets) {
+                await fetchUserBets();
+                await checkForUser();
+            } else {
+                await checkForUser();
+            }
+            
+            setIsCalculatorOpen(false);
+            setSelectedMatchIndex(null);
+
+            setTimeout(async () => {
+                await fetchUserBets();
+                await checkForUser();
+            }, 2000);
         }
         
-        setIsCalculatorOpen(false);
-        setSelectedMatchIndex(null);
-
-        setTimeout(async () => {
-            await fetchUserBets();
-            await checkForUser();
-        }, 2000);
-        
+        return result;
     } catch (error) {
         console.error('Error in handlePlaceBet:', error);
         showNotification({
@@ -92,5 +78,6 @@ export const handlePlaceBet = async (
             message: 'An error occurred while placing a bet',
             type: 'error'
         });
+        throw error;
     }
 }; 

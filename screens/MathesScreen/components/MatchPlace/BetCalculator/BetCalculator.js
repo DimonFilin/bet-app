@@ -1,14 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, TouchableOpacity, Dimensions } from 'react-native';
+import { View, Text, TouchableOpacity, Dimensions, Modal, ActivityIndicator } from 'react-native';
 import { NumberButton, CalculatorButton } from './CalculatorButton';
 
 const { width: screenWidth } = Dimensions.get('window');
 const singleButtonWidthNumber = screenWidth * 0.088;
 
 const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
-    console.log(singleButtonWidthNumber)
     const [betAmount, setBetAmount] = useState(10);
     const [internalSelectedTeam, setInternalSelectedTeam] = useState(null);
+    const [isLoading, setIsLoading] = useState(false);
+
     useEffect(() => {
         if (match.id) {
         }
@@ -19,29 +20,33 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
             setInternalSelectedTeam(null);
         }
     }, [match.id, selectedTeam]);
+
     const handleNumberPress = (number) => {
         if (betAmount.length < 7) {
             const newAmount = betAmount + number;
             setBetAmount(newAmount);
         }
     };
+
     const handleDelete = () => {
         const newAmount = betAmount.slice(0, -1);
         setBetAmount(newAmount);
     };
-    const handlePlaceBet = () => {
-        if (internalSelectedTeam && betAmount) {
+
+    const handlePlaceBet = async () => {
+        setIsLoading(true);
+        try {
             const teamId = internalSelectedTeam;
-            if (!teamId) {
-                return;
-            }
-            onPlaceBet({
+            await onPlaceBet({
                 matchId: match.id,
                 teamId: teamId,
                 amount: parseInt(betAmount)
             });
+        } finally {
+            setIsLoading(false);
         }
     };
+
     const handleIncrement = () => {
         if (betAmount) {
             const newAmount = parseInt(betAmount) + 10;
@@ -50,6 +55,7 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
             setBetAmount('10');
         }
     };
+
     const handleDecrement = () => {
         if (betAmount) {
             const newAmount = Math.max(0, parseInt(betAmount) - 10);
@@ -69,7 +75,20 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
     };
 
     return (
-        <View className="rounded-lg ">
+        <View className="rounded-lg">
+            <Modal
+                visible={isLoading}
+                transparent={true}
+                animationType="fade"
+            >
+                <View className="items-center justify-center flex-1 bg-black/50">
+                    <View className="p-4 rounded-lg">
+                        <ActivityIndicator size="large" color="#FFFFFF" />
+                        <Text className="mt-2 text-center text-theme-primary">Placing bet...</Text>
+                    </View>
+                </View>
+            </Modal>
+
             {internalSelectedTeam && (
                 <View className="flex-row justify-center mb-2">
                     <Text className="text-sm text-center text-white">
