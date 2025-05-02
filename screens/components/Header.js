@@ -1,4 +1,4 @@
-import { View, Text, TouchableOpacity, Image } from 'react-native';
+import { View, Text, TouchableOpacity, Image, Dimensions } from 'react-native';
 import { Platform, StatusBar } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useAuth } from '../../dataConnection/AuthContext';
@@ -7,6 +7,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { API_URL } from '@env';
 import moneyImage from '../../assets/icons/money.png';
 
+const { width: screenWidth , height: screenHeight } = Dimensions.get('window');
 export default function Header({ title = "no title", showBackButton = false }) {
     const statusBarHeight = Platform.OS === 'android' ? StatusBar.currentHeight : 0;
     const navigation = useNavigation();
@@ -60,13 +61,14 @@ export default function Header({ title = "no title", showBackButton = false }) {
     }, [user?.money]);
 
     return (
-        <View style={{ marginTop: statusBarHeight * -0.6 }} className="flex-row items-center justify-between px-4 py-3 bg-theme-base min-h-[70px]">
+        <View style={{ marginTop: statusBarHeight * -0.6 }} className="flex-row items-center justify-between px-4 pt-3 bg-theme-base min-h-[9%]">
             {showBackButton ? (
                 <>
                     <TouchableOpacity onPress={handleGoBack} className='w-[25%]'>
                         <Image
                             source={require('../../assets/icons/back.png')}
-                            className='mt-1 w-[12px] h-[20.5px]'
+                            className='mt-1 ml-1'
+                            style={{ width: screenWidth * 0.03, height: screenHeight * 0.024 }}
                         />
                     </TouchableOpacity>
                     <Text className="flex-1 mx-2 ml-2 text-sm font-bold text-center text-white">
@@ -82,7 +84,7 @@ export default function Header({ title = "no title", showBackButton = false }) {
                 <TouchableOpacity onPress={handleAddMoney}>
                     <Image
                         source={moneyImage}
-                        style={{ width: 34, height: 34, marginRight: 8 }}
+                        style={{ width: screenWidth * 0.090, height: screenHeight * 0.041, marginRight: 8 }}
                         resizeMode="contain"
                     />
                 </TouchableOpacity>

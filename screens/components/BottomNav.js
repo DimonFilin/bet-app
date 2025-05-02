@@ -2,6 +2,8 @@ import { View, Text, TouchableOpacity, Dimensions, Image } from 'react-native';
 import { useState, useEffect } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { tabs } from './const';
+const { width: screenWidth , height: screenHeight } = Dimensions.get('window');
+
 export default function BottomNav({ currentRoute }) {
     const navigation = useNavigation();
 
@@ -11,19 +13,21 @@ export default function BottomNav({ currentRoute }) {
 
     return (
         <View className="bottom-0 w-full">
-            <View className="flex-row items-center justify-around h-16 border-t bg-theme-accent">
+            <View className="flex-row items-center justify-around border-t bg-theme-accent"
+            style={{ height: screenHeight * 0.092 }}
+            >
                 {tabs.map((tab) => (
                     <TouchableOpacity
                     key={tab.name}
                     onPress={() => handleTabPress(tab)}
-                    className="items-center justify-center w-1/4"
+                    className="items-center justify-center w-[25%]"
                 >
                     <View style={{ opacity: currentRoute  === tab.route ? 1 : 0.5 }} className="items-center">
                         <Image
                             source={tab.icon}
                             style={{
-                                width: 24,
-                                height: 24,
+                                width: screenWidth * 0.078,
+                                height: screenHeight * 0.033,
                                 tintColor: '#F3F4F6'
                             }}
                             resizeMode="contain"
