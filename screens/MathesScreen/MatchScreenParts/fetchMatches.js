@@ -1,5 +1,6 @@
 import { api } from '../../../dataConnection/apiRequests';
 import { getDateRange } from './getDateRange';
+import { sortMatches } from './sortMathces';
 export const fetchMatches = async (
     pageNum,
     shouldRefresh,
@@ -30,7 +31,7 @@ export const fetchMatches = async (
         const response = await api.get(
             `/match/matches/${selectedGame ? `${selectedGame}` : ''}?page=${pageNum}&perPage=20&filter=%7B%7D&order=asc&sort=time&from=${dateRange.from}&to=${dateRange.to}&upcoming=true`
         );
-        let filteredMatches = response.data;
+        let filteredMatches = sortMatches(response.data);
 
         if (shouldRefresh || pageNum === 1) {
             setMatches(filteredMatches);

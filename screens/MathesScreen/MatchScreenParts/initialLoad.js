@@ -1,5 +1,6 @@
 import { api } from '../../../dataConnection/apiRequests';
 import { getDateRange } from './getDateRange';
+import { sortMatches } from './sortMathces';
 export const initialLoad = async (
     token,
     user,
@@ -17,7 +18,7 @@ export const initialLoad = async (
     try {
         setIsInitialLoading(true);
         setError(null);
-        
+
         api.init(token);
 
         const gamesResponse = await api.get('/match/active-sport-types');
@@ -28,7 +29,7 @@ export const initialLoad = async (
 
         if (user && user.id) {
             const betsResponse = await api.get(`/bet/betByUserId/${user.id}`);
-            
+
             if (betsResponse && Array.isArray(betsResponse)) {
                 setUserBets(betsResponse);
             } else if (betsResponse && betsResponse.data && Array.isArray(betsResponse.data)) {
@@ -42,7 +43,10 @@ export const initialLoad = async (
         const matchesResponse = await api.get(
             `/match/matches/${gamesResponse[0] ? `${gamesResponse[0]}` : ''}?page=1&perPage=20&filter=%7B%7D&order=asc&sort=time&from=${dateRange.from}&to=${dateRange.to}&upcoming=true`
         );
-        setMatches(matchesResponse.data);
+
+        const sortedMatches = sortMatches(matchesResponse.data);
+        console.log(sortedMatches);
+        setMatches(sortedMatches);
         setSelectedGame(gamesResponse[0]);
 
         await preloadGameImages(gamesResponse, setGameImagesCache);

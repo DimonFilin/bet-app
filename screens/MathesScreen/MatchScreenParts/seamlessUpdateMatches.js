@@ -1,5 +1,6 @@
 import { api } from '../../../dataConnection/apiRequests';
 import { getDateRange } from './getDateRange';
+import { sortMatches } from './sortMathces';
 export const seamlessUpdateMatches = async (
     selectedGame,
     selectedPeriod,
@@ -14,8 +15,8 @@ export const seamlessUpdateMatches = async (
         const response = await api.get(
             `/match/matches/${selectedGame ? `${selectedGame}` : ''}?page=1&perPage=20&filter=%7B%7D&order=asc&sort=time&from=${dateRange.from}&to=${dateRange.to}&upcoming=true`
         );
-        const newMatches = response.data;
-
+        const newMatches = sortMatches(response.data);
+        
         setMatches(prevMatches => {
             const existingMatchesMap = new Map();
             prevMatches.forEach(match => {
