@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text } from 'react-native';
 import { differenceInMinutes } from 'date-fns';
 import { Ionicons } from '@expo/vector-icons';
+import AdaptiveText from '../../../components/AdaptiveText';
 
 const MatchTimeStatus = ({ match }) => {
     const matchDate = new Date(match.date);
@@ -16,6 +17,19 @@ const MatchTimeStatus = ({ match }) => {
         timeText = `${hours > 0 ? `${hours}h ` : ''}${minutes}m`;
     }
 
+    const formatTime = () => {
+        if (isBefore) return '';
+        
+        if (diffMinutes >= 1) {
+            const hours = Math.floor(diffMinutes / 60);
+            const minutes = diffMinutes % 60;
+            return `${hours > 0 ? `${hours}h ` : ''}${minutes}min`;
+        } else {
+            return `${diffSeconds}sec`;
+        }
+    };
+
+    
     let statusText = '';
     let statusColor = 'text-white';
 
@@ -39,16 +53,16 @@ const MatchTimeStatus = ({ match }) => {
     return (
         <View className="items-center">
             <View className="flex-row items-center px-3 py-2 rounded-t-lg md:px-6 md:py-4 bg-theme-base">
-                <View className="mt-[5px] mr-1 sm:mt-[10px] sm:mr-2">
+                <View className="mt-[0px] mr-1 sm:mt-[10px] sm:mr-2">
                     <Ionicons name="time-outline" size={16} color="white" />
                 </View>
-                <View className="text-base sm:text-lg">
+                <View className="textSize-base sm:textSize-lg">
                     {!isBefore && match.status == 'not_started' ? (
-                        <Text className="text-theme-primary">{`Starts in: ${timeText}`}</Text>
+                        <AdaptiveText size="xs" className2="text-theme-primary">{`${formatTime()}`}</AdaptiveText>
                     ) : (
-                        <Text className={`mt-1 font-bold ${statusColor}`}>
+                        <AdaptiveText size="xsm" className2={`mt-1 font-bold ${statusColor}`}>
                             {statusText}
-                        </Text>
+                        </AdaptiveText>
                     )}
                 </View>
             </View>

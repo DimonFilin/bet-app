@@ -76,7 +76,7 @@ const NameInput = ({ value, onChangeText, error, baseValue = 'Your name'}) => {
         />
       </View>
       {error ? (
-        <Text className="mb-2 text-xs text-red-500">{error}</Text>
+        <Text className="mb-2 text-red-500 textSize-xs">{error}</Text>
       ) : null}
     </View>
   );

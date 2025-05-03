@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { View, Text, Animated, TextInput, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import AdaptiveText from './AdaptiveText';
 
 export const AnimatedTextInput = ({
     value,
@@ -84,7 +85,7 @@ export const AnimatedTextInput = ({
 
             </View>
             {error && (
-                <Text className="mb-2 ml-3 text-xs text-red-500">{error}</Text>
+                <AdaptiveText size="xs" className2="mb-2 ml-3 text-red-500">{error}</AdaptiveText>
             )}
         </View>
     );

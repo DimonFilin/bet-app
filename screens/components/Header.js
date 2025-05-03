@@ -6,6 +6,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { API_URL } from '@env';
 import moneyImage from '../../assets/icons/money.png';
+import AdaptiveText from './AdaptiveText';
 
 const { width: screenWidth , height: screenHeight } = Dimensions.get('window');
 export default function Header({ title = "no title", showBackButton = false }) {
@@ -71,16 +72,16 @@ export default function Header({ title = "no title", showBackButton = false }) {
                             style={{ width: screenWidth * 0.03, height: screenHeight * 0.024 }}
                         />
                     </TouchableOpacity>
-                    <Text className="flex-1 mx-2 ml-2 text-sm font-bold text-center text-theme-primary">
+                    <AdaptiveText size="sm" className2="flex-1 mx-2 ml-2 font-bold text-center text-theme-primary">
                         {title}
-                    </Text>
+                    </AdaptiveText>
                 </>
             ) : (
-                <Text className="text-xl font-bold text-theme-primary">{title}</Text>
+                <AdaptiveText size="xl" className2="font-bold text-theme-primary">{title}</AdaptiveText>
             )}
             
             <View className="flex-row items-end">
-                <Text className="mr-2 text-theme-primary">{money}gg</Text>
+                <AdaptiveText size="base" className2="mr-2 text-theme-primary">{money}gg</AdaptiveText>
                 <TouchableOpacity onPress={handleAddMoney}>
                     <Image
                         source={moneyImage}

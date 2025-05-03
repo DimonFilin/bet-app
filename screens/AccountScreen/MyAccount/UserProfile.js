@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, Image, TouchableOpacity } from 'react-native';
 import { useAuth } from '../../../dataConnection/AuthContext';
 import { apiImage } from '../../../dataConnection/apiImageRequests';
+import AdaptiveText from '../../components/AdaptiveText';
 
 const UserProfile = ({ onImagePress, imageTimestamp }) => {
   const { user } = useAuth();
@@ -42,8 +43,8 @@ const UserProfile = ({ onImagePress, imageTimestamp }) => {
           />
         )}
       </TouchableOpacity>
-      <Text className="mt-2 text-xl font-bold text-theme-primary">{user?.name}</Text>
-      <Text className="text-theme-subtle">{user?.email}</Text>
+      <AdaptiveText size="xl" className2="mt-2 font-bold text-theme-primary">{user?.name}</AdaptiveText>
+      <AdaptiveText size="base" className2="text-theme-subtle">{user?.email}</AdaptiveText>
     </View>
   );
 };

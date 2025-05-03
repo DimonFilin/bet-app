@@ -7,6 +7,7 @@ module.exports = {
   ],
   theme: {
     extend: {
+      
       screens: {
         '2xs': '320px',
         'xs': '375px',
@@ -39,23 +40,10 @@ module.exports = {
         'xl': ['20px', { lineHeight: '1.2' }],
         '2xl': ['24px', { lineHeight: '1.2' }],
         '3xl': ['30px', { lineHeight: '1.2' }],
+        '4xl': ['38px', { lineHeight: '1.2' }],
+        '5xl': ['48px', { lineHeight: '1.2' }],
+        '6xl': ['56px', { lineHeight: '1.2' }],
       },
-      textStyles: {
-        'header': 'text-xl font-bold text-white',
-        'subheader': 'text-lg font-semibold text-theme-primary',
-        'body': 'text-base text-theme-primary',
-        'small': 'text-sm text-theme-primary',
-        'caption': 'text-xs text-theme-subtle',
-        'button': 'text-base font-medium text-white',
-        'input': 'text-base text-theme-primary',
-        'error': 'text-sm text-red-500',
-        'success': 'text-sm text-green-500',
-        'link': 'text-sm text-theme-secondary',
-        'status': 'text-[10px] md:text-xs lg:text-sm xl:text-base text-theme-primary',
-        'match-title': 'text-sm sm:text-lg text-center text-theme-subtle',
-        'bet-amount': 'text-[10px] md:text-xs lg:text-sm xl:text-base',
-        'time': 'text-sm text-white md:text-base lg:text-lg xl:text-xl',
-      }
     },
   },
   plugins: []

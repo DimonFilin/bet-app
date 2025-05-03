@@ -1,8 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { TouchableOpacity, Text, Image } from 'react-native';
+import { TouchableOpacity, Image, Dimensions } from 'react-native';
 import defaultGameImage from '../../../../assets/icons/game.png';
 import { gameDisplayNames } from './gameDisplayNames';
 import getGameImage from './getGameImage';
+import AdaptiveText from '../../../components/AdaptiveText';
+
+const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
+const IMAGE_SIZE = Math.min(SCREEN_WIDTH * 0.1, SCREEN_WIDTH * 0.1);
 
 const GameItem = ({ item, isSelected, onSelect, gameImagesCache, setGameImagesCache }) => {
     const [imageSource, setImageSource] = useState(defaultGameImage);
@@ -31,12 +35,17 @@ const GameItem = ({ item, isSelected, onSelect, gameImagesCache, setGameImagesCa
         >
             <Image
                 source={typeof imageSource === 'string' ? { uri: imageSource } : imageSource}
-                className="w-10 h-10 mr-2"
+                style={{ width: IMAGE_SIZE, height: IMAGE_SIZE }}
+                className="mr-2"
                 resizeMode="contain"
             />
-            <Text className="text-xs text-center text-white" numberOfLines={1}>
+            <AdaptiveText 
+                size="xs"
+                className2="text-center text-white"
+                numberOfLines={1}
+            >
                 {gameDisplayNames[item] || item}
-            </Text>
+            </AdaptiveText>
         </TouchableOpacity>
     );
 };

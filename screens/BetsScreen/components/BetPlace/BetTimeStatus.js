@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text } from 'react-native';
 import { format } from 'date-fns';
+import AdaptiveText from '../../../components/AdaptiveText';
 
 const BetFooter = ({ bet }) => {
     const formatDate = (dateString) => {
@@ -47,9 +48,9 @@ const BetFooter = ({ bet }) => {
 
     return (
         <View className="flex-row items-center justify-between px-3 py-2">
-            <Text className="text-sm text-theme-primary md:text-base lg:text-lg xl:text-xl">{timeText}</Text>
+            <AdaptiveText size="sm" className2="text-theme-primary">{timeText}</AdaptiveText>
             <View className={`p-1 md:p-2 lg:p-3 border-2 border-dashed rounded-full border-theme-subtle`}>
-                <Text className={`text-[10px] md:text-xs lg:text-sm xl:text-base px-2 ${getAmountStyle()}`}>{getAmountText()}</Text>
+                <AdaptiveText size="2xs" className2={`px-2 ${getAmountStyle()}`}>{getAmountText()}</AdaptiveText>
             </View>
         </View>
     );

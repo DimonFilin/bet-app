@@ -6,6 +6,7 @@ import Animated, {
     Easing, runOnJS
 } from 'react-native-reanimated';
 import { ModalSuccess, ModalError } from '../../assets/icons/icons';
+import AdaptiveText from './AdaptiveText';
 
 const Notification = ({
     title, message,
@@ -84,13 +85,13 @@ const Notification = ({
                     <ModalError width={24} height={24} />
                 )}
                 <View className="flex-1 ml-4">
-                    <Text className={`text-lg font-bold text-theme-primary`}>
+                    <AdaptiveText size="lg" className2="font-bold text-theme-primary">
                         {title}
-                    </Text>
+                    </AdaptiveText>
                     {message && (
-                        <Text className={`text-sm text-theme-primary`}>
+                        <AdaptiveText size="sm" className2="text-theme-primary">
                             {message}
-                        </Text>
+                        </AdaptiveText>
                     )}
                 </View>
             </View>

@@ -10,6 +10,7 @@ import handleSaveChanges from './MyAccount/handleSaveChanges';
 import ImagePickerComponent from './MyAccount/ImagePickerModal';
 import { AnimatedTextInput } from '../components/AnimatedTextInput';
 import { Animated } from 'react-native';
+import AdaptiveText from '../components/AdaptiveText';
 
 const EditAccountScreen = () => {
   const { user, updateUser } = useAuth();
@@ -121,7 +122,7 @@ const EditAccountScreen = () => {
             onBlur={handleBlur}
           />
 
-          <Text className="text-sm text-center text-theme-primary">{error}</Text>
+          <Text className="textSize-sm text-center text-theme-primary">{error}</Text>
 
           <View className="w-full mt-4">
             <BlueButton

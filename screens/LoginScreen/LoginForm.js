@@ -3,6 +3,7 @@ import { View, Text, Pressable, TouchableOpacity, Animated } from 'react-native'
 import { Ionicons } from '@expo/vector-icons';
 import BlueButton from '../components/BlueButton';
 import { AnimatedTextInput } from '../components/AnimatedTextInput';
+import AdaptiveText from '../components/AdaptiveText';
 
 const LoginForm = ({
     formData, setFormData,
@@ -63,16 +64,18 @@ const LoginForm = ({
                     onPress={onSignup}
                     disabled={isLoading}
                     classname='w-[80%]'
-                />
+                >
+                    <AdaptiveText size="base" className2="text-center text-white">Enter</AdaptiveText>
+                </BlueButton>
                 <TouchableOpacity
                     onPress={() => {
                         navigation.navigate('ForgotPassword');
                     }}
                     className="mt-4"
                 >
-                    <Text className="text-center text-theme-primary">
+                    <AdaptiveText size="base" className2="text-center text-theme-primary">
                         Forget your password?
-                    </Text>
+                    </AdaptiveText>
                 </TouchableOpacity>
             </View>
         </View>

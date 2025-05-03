@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text } from 'react-native';
+import AdaptiveText from '../../../components/AdaptiveText';
 
 const MatchHeader = ({ match, hasBetOnTeamA, hasBetOnTeamB }) => {
     return (
@@ -7,15 +8,15 @@ const MatchHeader = ({ match, hasBetOnTeamA, hasBetOnTeamB }) => {
             {(hasBetOnTeamA || hasBetOnTeamB) && (
                 <View className="absolute z-10 top-2 left-2">
                     <View className="p-1 border-2 border-dashed rounded-full sm:p-3 border-theme-secondary">
-                        <Text className="text-theme-primary text-[10px] sm:text-base px-2">Voted</Text>
+                        <AdaptiveText size="2xs" className2="text-theme-primary px-2">Voted</AdaptiveText>
                     </View>
                 </View>
             )}
             
             <View className="items-center mb-3">
-                <Text className="mx-[60px] text-sm sm:text-lg text-center text-theme-subtle">
+                <AdaptiveText size="sm" className2="mx-[60px] text-center text-theme-subtle">
                     {match.name || `${match.teamA} vs ${match.teamB}`}
-                </Text>
+                </AdaptiveText>
             </View>
         </>
     );

@@ -1,15 +1,16 @@
 import React, { useEffect } from 'react';
 import { View, Text } from 'react-native';
-import Animated, { 
-    useAnimatedStyle, 
-    useSharedValue, 
-    withRepeat, 
-    withSequence, 
+import Animated, {
+    useAnimatedStyle,
+    useSharedValue,
+    withRepeat,
+    withSequence,
     withTiming,
     Easing
 } from 'react-native-reanimated';
 import Header from './components/Header';
 import BottomNav from './components/BottomNav';
+import AdaptiveText from './components/AdaptiveText';
 
 const InProgressScreen = ({ navigation, route }) => {
     const progress = useSharedValue(0.4);
@@ -34,18 +35,18 @@ const InProgressScreen = ({ navigation, route }) => {
     return (
         <View className="flex-1 bg-theme-base">
             <Header title="In Progress" showBackButton={true} />
-            
+
             <View className="items-center justify-center flex-1 px-5">
-                <Text className="mb-4 text-4xl font-bold text-theme-primary">
+                <AdaptiveText size="3xl" className2="mb-4 text-theme-primary">
                     In Progress
-                </Text>
+                </AdaptiveText>                
                 <Text className="mb-8 text-lg text-center text-theme-subtle">
                     We are working on this screen right now
                 </Text>
-                
+
                 <View className="w-4/5">
                     <View className="w-full h-2 overflow-hidden rounded-full bg-theme-muted">
-                        <Animated.View 
+                        <Animated.View
                             className="h-full rounded-full bg-theme-secondary"
                             style={animatedStyle}
                         />

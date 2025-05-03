@@ -19,7 +19,6 @@ import AddMoneyScreen from './screens/AddMoneyScreen/AddMoneyScreen';
 import { NetworkStatus } from './screens/components/NetworkStatus';
 import { Provider as PaperProvider } from 'react-native-paper';
 import InProgressScreen from './screens/InProgressScreen';
-
 const Stack = createNativeStackNavigator();
 
 export default function App() {

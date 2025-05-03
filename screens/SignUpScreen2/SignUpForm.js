@@ -4,6 +4,7 @@ import BlueButton from '../components/BlueButton';
 import { handleConfirmFocus, handleConfirmBlur } from './handlers';
 import { handleFocus, handleBlur } from '../SignUpScreen1/handlers';
 import { AnimatedTextInput } from '../components/AnimatedTextInput';
+import AdaptiveText from '../components/AdaptiveText';
 
 export const SignUpForm = ({
     value, setValue, formData, setFormData, error, setError, isFocused, setIsFocused, isConfirmFocused, setIsConfirmFocused, placeholderText,
@@ -54,7 +55,7 @@ export const SignUpForm = ({
                 />
             </View>
             <View className='items-center'>
-                <Text className="text-sm text-center mb-8 text-theme-primary w-[80%]">{message}</Text>
+                <AdaptiveText size="sm" className2="text-center mb-8 text-theme-primary w-[80%]">{message}</AdaptiveText>
             </View>
         </View>
     );

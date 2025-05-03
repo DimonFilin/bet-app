@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { View, Text, Animated, TextInput, Pressable, ActivityIndicator, TouchableOpacity } from 'react-native';
 import { validateEmail, handleResetPassword } from './authForgotPasswordFunctions';
+import AdaptiveText from '../components/AdaptiveText';
 
 const ForgotPasswordForm = ({ 
     formData, 
@@ -90,10 +91,10 @@ const ForgotPasswordForm = ({
                     />
                 </View>
                 {successMessage ? (
-                    <Text className="text-center text-green-500">{successMessage}</Text>
+                    <AdaptiveText size="base" className2="text-center text-green-500">{successMessage}</AdaptiveText>
                 ) : null}
                 {error ? (
-                    <Text className="mb-2 text-xs text-red-500">{error}</Text>
+                    <AdaptiveText size="xs" className2="mb-2 text-red-500">{error}</AdaptiveText>
                 ) : null}
                 <Pressable
                     onPress={() => handleResetPassword(
@@ -109,20 +110,20 @@ const ForgotPasswordForm = ({
                     {isLoading ? (
                         <ActivityIndicator color="white" />
                     ) : (
-                        <Text className="text-lg text-center text-white">Enter</Text>
+                        <AdaptiveText size="lg" className2="text-center text-white">Enter</AdaptiveText>
                     )}
                 </Pressable>
                 <TouchableOpacity
                     onPress={() => navigation.navigate('Login')}
                     className="mt-4"
                 >
-                    <Text className="text-center text-theme-primary">
+                    <AdaptiveText size="base" className2="text-center text-theme-primary">
                         Back to Login
-                    </Text>
+                    </AdaptiveText>
                 </TouchableOpacity>
             </View>
             <View className='w-[60%]'>
-                <Text className="text-sm text-center b-8 text-theme-primary">{message}</Text>
+                <Text className="textSize-sm text-center b-8 text-theme-primary">{message}</Text>
             </View>
         </View>
     );

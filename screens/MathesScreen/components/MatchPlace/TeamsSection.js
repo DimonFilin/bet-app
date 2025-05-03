@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import TeamDisplay from './TeamDisplay/TeamDisplay';
+import AdaptiveText from '../../../components/AdaptiveText';
 
 const TeamsSection = ({ 
     match, 
@@ -28,7 +29,7 @@ const TeamsSection = ({
             </TouchableOpacity>
 
             <View className="mx-2 sm:mx-4">
-                <Text className="text-xl text-theme-subtle sm:text-3xl">VS</Text>
+                <AdaptiveText size="xl" className2="text-theme-subtle">VS</AdaptiveText>
             </View>
 
             <TouchableOpacity

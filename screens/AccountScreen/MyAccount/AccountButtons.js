@@ -1,7 +1,8 @@
 import React from 'react';
-import { View } from 'react-native';
+import { View, Text } from 'react-native';
 import BlueButton from '../../components/BlueButton';
 import { useNavigation } from '@react-navigation/native';
+import AdaptiveText from '../../components/AdaptiveText';
 
 const AccountButtons = () => {
   const navigation = useNavigation();
@@ -32,7 +33,9 @@ const AccountButtons = () => {
           text={button.text}
           onPress={button.onPress}
           classname="bg-transparent border border-theme-secondary"
-        />
+        >
+          <AdaptiveText size="base" className2="text-theme-primary">{button.text}</AdaptiveText>
+        </BlueButton>
       ))}
     </View>
   );

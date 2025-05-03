@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, Platform } from 'react-native';
 import { useNetworkStatus } from '../../hooks/useNetworkStatus';
 import { Button } from 'react-native-paper';
+import AdaptiveText from './AdaptiveText';
 
 export const NetworkStatus = () => {
   const { isConnected, isLoading } = useNetworkStatus();
@@ -13,7 +14,7 @@ export const NetworkStatus = () => {
   if (!isConnected) {
     return (
       <View style={styles.container}>
-        <Text style={styles.text}>No internet connection</Text>
+        <AdaptiveText size="base" className2="text-white">No internet connection</AdaptiveText>
         <Button 
           mode="contained" 
           onPress={() => {

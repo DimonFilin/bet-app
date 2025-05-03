@@ -1,7 +1,10 @@
 import React from 'react';
-import { ScrollView, View } from 'react-native';
+import { ScrollView, View, Dimensions } from 'react-native';
 import { handleGameSelect } from './selectionHandlers';
 import GameItem from '../components/GameItem/GameItem';
+
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
+const PADDING_HORIZONTAL = SCREEN_WIDTH * 0.02; // 2% от ширины экрана
 
 const MemoizedGameItem = React.memo(({ item, isSelected, onSelect, gameImagesCache, setGameImagesCache }) => {
     return (
@@ -34,7 +37,7 @@ export const GameList = ({ games, selectedGame, setSelectedGame, gameImagesCache
             <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
-                contentContainerStyle={{ paddingHorizontal: 8 }}
+                contentContainerStyle={{ paddingHorizontal: PADDING_HORIZONTAL }}
             >
                 {games.map(game => (
                     <View key={game}>

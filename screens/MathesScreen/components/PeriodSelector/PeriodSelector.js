@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
+import AdaptiveText from '../../../components/AdaptiveText';
 
 const PeriodSelector = ({ selectedPeriod, onSelectPeriod }) => {
     const periods = [
@@ -9,25 +10,28 @@ const PeriodSelector = ({ selectedPeriod, onSelectPeriod }) => {
     ];
 
     return (
-        <View className="flex-row justify-center mb-4">
-            <View className="flex-row m-auto overflow-hidden bg-black border border-blue-500 rounded-full">
+        <View className="flex-row justify-center w-full mb-4">
+            <View className="flex-row w-[80%] overflow-hidden bg-black border border-blue-500 rounded-full">
                 {periods.map((period) => (
                     <TouchableOpacity
                         key={period.id}
                         onPress={() => onSelectPeriod(period.id)}
-                        className={`px-5 py-2 border-blue-500 ${
+                        className={`flex-1 items-center justify-center py-2 border-blue-500 ${
                             selectedPeriod === period.id
                                 ? 'bg-blue-500'
                                 : 'bg-black'
                         }`}
                     >
-                        <Text className={`text-sm ${
-                            selectedPeriod === period.id
-                                ? 'text-white font-bold'
-                                : 'text-white'
-                        }`}>
+                        <AdaptiveText 
+                            size="sm"
+                            className2={`${
+                                selectedPeriod === period.id
+                                    ? 'text-white font-bold'
+                                    : 'text-white'
+                            }`}
+                        >
                             {period.label}
-                        </Text>
+                        </AdaptiveText>
                     </TouchableOpacity>
                 ))}
             </View>

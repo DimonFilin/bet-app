@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, Modal } from 'react-native';
+import AdaptiveText from './AdaptiveText';
 
 const InfoModal = ({ 
     showModal, 
@@ -44,20 +45,20 @@ const InfoModal = ({
         >
             <View className="items-center justify-center flex-1 bg-black bg-opacity-50">
                 <View className={`w-4/5 p-6 ${styles.container} rounded-lg`}>
-                    <Text className={`mb-4 text-xl text-center ${styles.title}`}>
+                    <AdaptiveText size="xl" className2={`mb-4 text-center ${styles.title}`}>
                         {title}
-                    </Text>
+                    </AdaptiveText>
                     {message && (
-                        <Text className="mb-4 text-center text-theme-primary">
+                        <AdaptiveText size="base" className2="mb-4 text-center text-theme-primary">
                             {message}
-                        </Text>
+                        </AdaptiveText>
                     )}
                     {details && (
                         <View className="mb-4">
                             {Object.entries(details).map(([key, value]) => (
-                                <Text key={key} className="text-center text-theme-primary">
+                                <AdaptiveText key={key} size="base" className2="text-center text-theme-primary">
                                     {key}: {value}
-                                </Text>
+                                </AdaptiveText>
                             ))}
                         </View>
                     )}
@@ -65,7 +66,7 @@ const InfoModal = ({
                         className={`p-3 ${styles.button} rounded-lg`}
                         onPress={() => setShowModal(false)}
                     >
-                        <Text className="text-center text-theme-primary">{buttonText}</Text>
+                        <AdaptiveText size="base" className2="text-center text-theme-primary">{buttonText}</AdaptiveText>
                     </TouchableOpacity>
                 </View>
             </View>

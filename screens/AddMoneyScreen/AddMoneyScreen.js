@@ -10,6 +10,7 @@ import Rays from './Rays';
 import { api } from '../../dataConnection/apiRequests';
 import { useAuth } from './../../dataConnection/AuthContext';
 import InfoModal from '../components/CustomModals';
+import AdaptiveText from '../components/AdaptiveText';
 
 const AddMoneyScreen = () => {
     const { user, updateUser } = useAuth();
@@ -57,9 +58,9 @@ const AddMoneyScreen = () => {
 
             <View className="items-center justify-center flex-1 px-4">
                 <View className="w-full p-8 bg-theme-accent rounded-2xl">
-                    <Text className="mb-4 text-3xl font-bold text-center text-theme-primary">
+                    <AdaptiveText size="3xl" className2="mb-4 font-bold text-center text-theme-primary">
                         Not enough coins. Get coins for free
-                    </Text>
+                    </AdaptiveText>
                     <View className="relative items-center my-8">
                         <View className="relative w-32 h-32">
                             <Rays width={160} height={160} />
@@ -68,9 +69,9 @@ const AddMoneyScreen = () => {
                                 className="w-32 h-32"
                                 resizeMode="contain" />
                         </View>
-                        <Text className="mt-4 text-4xl font-bold text-theme-primary">
+                        <AdaptiveText size="3xl" className2="mt-4 font-bold text-theme-primary">
                             1000 gg
-                        </Text>
+                        </AdaptiveText>
                     </View>
                     <BlueButton
                         text="Get coins"

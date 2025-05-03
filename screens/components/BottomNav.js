@@ -2,6 +2,7 @@ import { View, Text, TouchableOpacity, Dimensions, Image } from 'react-native';
 import { useState, useEffect } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { tabs } from './const';
+import AdaptiveText from './AdaptiveText';
 const { width: screenWidth , height: screenHeight } = Dimensions.get('window');
 
 export default function BottomNav({ currentRoute }) {
@@ -32,9 +33,9 @@ export default function BottomNav({ currentRoute }) {
                             }}
                             resizeMode="contain"
                         />
-                        <Text className="mt-1 text-xs text-theme-subtle">
+                        <AdaptiveText className2="mt-1 text-theme-subtle" size="sm">
                             {tab.name}
-                        </Text>
+                        </AdaptiveText>
                     </View>
                 </TouchableOpacity>
                 ))}
