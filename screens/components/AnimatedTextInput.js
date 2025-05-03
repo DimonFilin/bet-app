@@ -84,7 +84,7 @@ export const AnimatedTextInput = ({
 
             </View>
             {error && (
-                <Text className="mb-2 ml-3 text-xs text-red-500 ">{error}</Text>
+                <Text className="text-error">{error}</Text>
             )}
         </View>
     );

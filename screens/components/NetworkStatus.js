@@ -13,7 +13,7 @@ export const NetworkStatus = () => {
   if (!isConnected) {
     return (
       <View style={styles.container}>
-        <Text style={styles.text}>No internet connection</Text>
+        <Text className="text-error">No internet connection</Text>
         <Button 
           mode="contained" 
           onPress={() => {

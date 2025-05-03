@@ -61,7 +61,7 @@ export default function Header({ title = "no title", showBackButton = false }) {
     }, [user?.money]);
 
     return (
-        <View style={{ marginTop: statusBarHeight * -0.6 }} className="flex-row items-center justify-between px-4 pt-3 bg-theme-base min-h-[9%]">
+        <View style={{ marginTop: statusBarHeight * -0.6 }} className="flex-row items-center justify-between px-4 pt-3 bg-white xs:bg-blue-500 sm:bg-orange-500 md:bg-red-700 lg:bg-slate-500 min-h-[9%]">
             {showBackButton ? (
                 <>
                     <TouchableOpacity onPress={handleGoBack} className='w-[25%]'>
@@ -80,7 +80,7 @@ export default function Header({ title = "no title", showBackButton = false }) {
             )}
             
             <View className="flex-row items-end">
-                <Text className="mr-2 text-white">{money}gg</Text>
+                <Text className="text-body">{money}gg</Text>
                 <TouchableOpacity onPress={handleAddMoney}>
                     <Image
                         source={moneyImage}

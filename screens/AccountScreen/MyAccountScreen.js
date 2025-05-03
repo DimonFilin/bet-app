@@ -53,6 +53,8 @@ const MyAccountScreen = () => {
             </TouchableOpacity>
           </Modal>
           <View className="mt-4">
+            <Text className="text-body">{user?.name}</Text>
+            <Text className="text-caption">{user?.email}</Text>
             <AccountButtons />
           </View>
         </View>

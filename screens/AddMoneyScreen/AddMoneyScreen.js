@@ -57,7 +57,7 @@ const AddMoneyScreen = () => {
 
             <View className="items-center justify-center flex-1 px-4">
                 <View className="w-full p-8 bg-theme-accent rounded-2xl">
-                    <Text className="mb-4 text-3xl font-bold text-center text-theme-primary">
+                    <Text className="text-header">
                         Not enough coins. Get coins for free
                     </Text>
                     <View className="relative items-center my-8">
@@ -68,7 +68,7 @@ const AddMoneyScreen = () => {
                                 className="w-32 h-32"
                                 resizeMode="contain" />
                         </View>
-                        <Text className="mt-4 text-4xl font-bold text-theme-primary">
+                        <Text className="text-header">
                             1000 gg
                         </Text>
                     </View>

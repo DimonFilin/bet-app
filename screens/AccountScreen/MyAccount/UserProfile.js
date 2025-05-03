@@ -42,8 +42,8 @@ const UserProfile = ({ onImagePress, imageTimestamp }) => {
           />
         )}
       </TouchableOpacity>
-      <Text className="mt-2 text-xl font-bold text-white">{user?.name}</Text>
-      <Text className="text-gray-400">{user?.email}</Text>
+      <Text className="text-header">{user?.name}</Text>
+      <Text className="text-caption">{user?.email}</Text>
     </View>
   );
 };

@@ -32,7 +32,7 @@ export default function BottomNav({ currentRoute }) {
                             }}
                             resizeMode="contain"
                         />
-                        <Text className="mt-1 text-xs text-gray-100">
+                        <Text className="text-caption">
                             {tab.name}
                         </Text>
                     </View>

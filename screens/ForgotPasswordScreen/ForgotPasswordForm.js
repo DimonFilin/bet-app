@@ -90,10 +90,10 @@ const ForgotPasswordForm = ({
                     />
                 </View>
                 {successMessage ? (
-                    <Text className="text-center text-green-500">{successMessage}</Text>
+                    <Text className="text-success">{successMessage}</Text>
                 ) : null}
                 {error ? (
-                    <Text className="mb-2 text-xs text-red-500">{error}</Text>
+                    <Text className="text-error">{error}</Text>
                 ) : null}
                 <Pressable
                     onPress={() => handleResetPassword(
@@ -116,7 +116,7 @@ const ForgotPasswordForm = ({
                     onPress={() => navigation.navigate('Login')}
                     className="mt-4"
                 >
-                    <Text className="text-center text-theme-primary">
+                    <Text className="text-link">
                         Back to Login
                     </Text>
                 </TouchableOpacity>

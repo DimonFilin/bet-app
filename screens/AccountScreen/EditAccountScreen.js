@@ -121,6 +121,8 @@ const EditAccountScreen = () => {
             onBlur={handleBlur}
           />
 
+          <Text className="text-error">{error}</Text>
+
           <View className="w-full mt-4">
             <BlueButton
               text="Save changes"
