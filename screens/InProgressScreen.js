@@ -36,10 +36,10 @@ const InProgressScreen = ({ navigation, route }) => {
             <Header title="In Progress" showBackButton={true} />
             
             <View className="items-center justify-center flex-1 px-5">
-                <Text className="text-header mb-4 text-4xl font-bold text-theme-primary">
+                <Text className="mb-4 text-4xl font-bold text-theme-primary">
                     In Progress
                 </Text>
-                <Text className="text-body mb-8 text-lg text-center text-theme-subtle">
+                <Text className="mb-8 text-lg text-center text-theme-subtle">
                     We are working on this screen right now
                 </Text>
                 

@@ -13,7 +13,7 @@ export const LoadingOverlay = ({ visible }) => {
             <View className="items-center justify-center flex-1 bg-black/50">
                 <View className="items-center p-6 rounded-lg">
                     <ActivityIndicator size="large" color="white" />
-                    <Text className="text-body">Loading...</Text>
+                    <Text className="mt-4 text-lg text-theme-primary">Loading...</Text>
                 </View>
             </View>
         </Modal>

@@ -84,11 +84,11 @@ const Notification = ({
                     <ModalError width={24} height={24} />
                 )}
                 <View className="flex-1 ml-4">
-                    <Text className="text-header">
+                    <Text className={`text-lg font-bold text-black`}>
                         {title}
                     </Text>
                     {message && (
-                        <Text className="text-body">
+                        <Text className={`text-sm text-black`}>
                             {message}
                         </Text>
                     )}

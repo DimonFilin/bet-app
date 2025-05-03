@@ -44,11 +44,13 @@ const MatchTimeStatus = ({ match }) => {
                 </View>
                 <View className="text-base sm:text-lg">
                     {!isBefore && match.status == 'not_started' ? (
-                        <Text className="text-time">{`Starts in: ${timeText}`}</Text>
+                        <Text className="text-white">{`Starts in: ${timeText}`}</Text>
                     ) : (
-                        <Text className={`text-status ${statusColor}`}>
+
+                        <Text className={`mt-1 font-bold ${statusColor}`}>
                             {statusText}
                         </Text>
+
                     )}
                 </View>
             </View>

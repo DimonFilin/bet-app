@@ -57,6 +57,7 @@ const LoginForm = ({
                     setShowPassword={setShowPassword}
                 />
 
+
                 <BlueButton
                     text="Enter"
                     onPress={onSignup}
@@ -69,7 +70,7 @@ const LoginForm = ({
                     }}
                     className="mt-4"
                 >
-                    <Text className="text-link">
+                    <Text className="text-center text-theme-primary">
                         Forget your password?
                     </Text>
                 </TouchableOpacity>

@@ -47,9 +47,9 @@ const BetFooter = ({ bet }) => {
 
     return (
         <View className="flex-row items-center justify-between px-3 py-2">
-            <Text className="text-time">{timeText}</Text>
+            <Text className="text-sm text-white md:text-base lg:text-lg xl:text-xl">{timeText}</Text>
             <View className={`p-1 md:p-2 lg:p-3 border-2 border-dashed rounded-full border-theme-subtle`}>
-                <Text className={`text-bet-amount ${getAmountStyle()}`}>{getAmountText()}</Text>
+                <Text className={`text-[10px] md:text-xs lg:text-sm xl:text-base px-2 ${getAmountStyle()}`}>{getAmountText()}</Text>
             </View>
         </View>
     );

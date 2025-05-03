@@ -8,7 +8,7 @@ const BlueButton = ({ icon, text, onPress, classname = ''}) => {
       className={`flex flex-row items-center justify-center w-full p-4 bg-theme-secondary rounded-full my-2  ${classname && classname}`}
     >
       {icon && <Image source={icon} className="w-6 h-6 mr-2" />}
-      <Text className="text-button">{text}</Text>
+      <Text className="text-white ">{text}</Text>
     </TouchableOpacity>
   );
 };

@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
 import BlueButton from '../../components/BlueButton';
 import { useNavigation } from '@react-navigation/native';
 
@@ -29,7 +29,7 @@ const AccountButtons = () => {
         <BlueButton
           key={index}
           icon={button.icon}
-          text={<Text className="text-button">{button.text}</Text>}
+          text={button.text}
           onPress={button.onPress}
         />
       ))}
