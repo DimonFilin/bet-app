@@ -55,6 +55,8 @@ const MyAccountScreen = () => {
           <View className="mt-4">
             <AccountButtons />
           </View>
+          <Text className="mt-2 text-xl font-bold text-theme-primary">{user?.name}</Text>
+          <Text className="text-theme-subtle">{user?.email}</Text>
         </View>
 
         <View className="p-4">

@@ -31,6 +31,7 @@ const AccountButtons = () => {
           icon={button.icon}
           text={button.text}
           onPress={button.onPress}
+          classname="bg-transparent border border-theme-secondary"
         />
       ))}
     </View>

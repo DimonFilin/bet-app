@@ -71,16 +71,16 @@ export default function Header({ title = "no title", showBackButton = false }) {
                             style={{ width: screenWidth * 0.03, height: screenHeight * 0.024 }}
                         />
                     </TouchableOpacity>
-                    <Text className="flex-1 mx-2 ml-2 text-sm font-bold text-center text-white">
+                    <Text className="flex-1 mx-2 ml-2 text-sm font-bold text-center text-theme-primary">
                         {title}
                     </Text>
                 </>
             ) : (
-                <Text className="text-xl font-bold text-white">{title}</Text>
+                <Text className="text-xl font-bold text-theme-primary">{title}</Text>
             )}
             
             <View className="flex-row items-end">
-                <Text className="mr-2 text-white">{money}gg</Text>
+                <Text className="mr-2 text-theme-primary">{money}gg</Text>
                 <TouchableOpacity onPress={handleAddMoney}>
                     <Image
                         source={moneyImage}

@@ -28,7 +28,7 @@ const TeamsSection = ({
             </TouchableOpacity>
 
             <View className="mx-2 sm:mx-4">
-                <Text className="text-xl text-gray-100 sm:text-3xl">VS</Text>
+                <Text className="text-xl text-theme-subtle sm:text-3xl">VS</Text>
             </View>
 
             <TouchableOpacity

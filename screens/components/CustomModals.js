@@ -48,14 +48,14 @@ const InfoModal = ({
                         {title}
                     </Text>
                     {message && (
-                        <Text className="mb-4 text-center text-white">
+                        <Text className="mb-4 text-center text-theme-primary">
                             {message}
                         </Text>
                     )}
                     {details && (
                         <View className="mb-4">
                             {Object.entries(details).map(([key, value]) => (
-                                <Text key={key} className="text-center text-white">
+                                <Text key={key} className="text-center text-theme-primary">
                                     {key}: {value}
                                 </Text>
                             ))}
@@ -65,7 +65,7 @@ const InfoModal = ({
                         className={`p-3 ${styles.button} rounded-lg`}
                         onPress={() => setShowModal(false)}
                     >
-                        <Text className="text-center text-white">{buttonText}</Text>
+                        <Text className="text-center text-theme-primary">{buttonText}</Text>
                     </TouchableOpacity>
                 </View>
             </View>

@@ -59,7 +59,7 @@ const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, is
     return (
         <Animated.View style={{ transform: [{ translateY: animationStyles.translateY }] }}>
             <TouchableOpacity onPress={handlePress} className="mb-3">
-                <View className={`p-4 pb-0 mb-4 rounded-lg md:rounded-2xl bg-theme-accent border-gray-600 border`}>
+                <View className={`p-4 pb-0 mb-4 rounded-lg md:rounded-2xl bg-theme-accent border-theme-subtle border`}>
                     <MatchHeader
                         match={match}
                         hasBetOnTeamA={hasBetOnTeamA}
