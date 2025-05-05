@@ -1,8 +1,10 @@
 import React from 'react';
-import { View, Text, StyleSheet, Platform } from 'react-native';
+import { View, StyleSheet, Platform, Dimensions } from 'react-native';
 import { useNetworkStatus } from '../../hooks/useNetworkStatus';
 import { Button } from 'react-native-paper';
 import AdaptiveText from './AdaptiveText';
+
+const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
 export const NetworkStatus = () => {
   const { isConnected, isLoading } = useNetworkStatus();
@@ -13,10 +15,14 @@ export const NetworkStatus = () => {
 
   if (!isConnected) {
     return (
-      <View style={styles.container}>
+      <View
+        className="absolute top-0 left-0 right-0 bg-[#ff4444] items-center z-[1000]"
+        style={
+          padding = screenWidth * 0.024
+        }>
         <AdaptiveText size="base" className2="text-white">No internet connection</AdaptiveText>
-        <Button 
-          mode="contained" 
+        <Button
+          mode="contained"
           onPress={() => {
             if (Platform.OS === 'web') {
               window.location.reload();
@@ -24,9 +30,12 @@ export const NetworkStatus = () => {
               return;
             }
           }}
-          style={styles.button}
+          style={{
+            marginTop: screenHeight * 0.012,
+            width: screenWidth * 0.35
+          }}
         >
-          Refresh
+          <AdaptiveText size="base" className2="text-white">Refresh</AdaptiveText>
         </Button>
       </View>
     );
@@ -34,23 +43,3 @@ export const NetworkStatus = () => {
 
   return null;
 };
-
-const styles = StyleSheet.create({
-  container: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    backgroundColor: '#ff4444',
-    padding: 10,
-    alignItems: 'center',
-    zIndex: 1000,
-  },
-  text: {
-    color: 'white',
-    fontSize: 16,
-  },
-  button: {
-    marginTop: 10,
-  },
-}); 

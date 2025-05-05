@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { View, Image, TouchableOpacity, Modal } from 'react-native';
+import { View, Image, TouchableOpacity, Modal, Dimensions } from 'react-native';
 import { Icon } from 'react-native-elements';
 import * as ImagePicker from 'expo-image-picker';
 import { apiImage } from '../../../dataConnection/apiImageRequests';
 
-const ImagePickerComponent = ({ userId, onImageChange, onImagePress }) => {
+const { width: screenWidth } = Dimensions.get('window');
+
+const ImagePickerComponent = ({ userId, onImageChange, onImagePress, className2 }) => {
   const [loading, setLoading] = useState(false);
   const [currentImageUri, setCurrentImageUri] = useState(null);
   const [tempImageUri, setTempImageUri] = useState(null);
@@ -74,12 +76,15 @@ const ImagePickerComponent = ({ userId, onImageChange, onImagePress }) => {
   const getImageUrl = () => {
     return tempImageUri || currentImageUri;
   };
-
   return (
-    <View className="relative mb-10">
+    <View className={`relative mb-10 ${className2}`}>
       <TouchableOpacity
         onPress={handleImagePick}
-        className="items-center justify-center w-32 h-32 overflow-hidden rounded-full  border-2 border-[#0166FE] "
+        className="items-center justify-center overflow-hidden rounded-full  border-2 border-[#0166FE] "
+      style={{
+        height: screenWidth * 0.40,
+        width: screenWidth * 0.40,
+      }}
       >
         {getImageUrl() ? (
           <Image

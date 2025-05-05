@@ -10,7 +10,6 @@ import handleSaveChanges from './MyAccount/handleSaveChanges';
 import ImagePickerComponent from './MyAccount/ImagePickerModal';
 import { AnimatedTextInput } from '../components/AnimatedTextInput';
 import { Animated } from 'react-native';
-import AdaptiveText from '../components/AdaptiveText';
 
 const EditAccountScreen = () => {
   const { user, updateUser } = useAuth();
@@ -63,8 +62,12 @@ const EditAccountScreen = () => {
 
   const handleSave = async () => {
     try {
-      console.log('handleSave');
       setLoading(true);
+      if (name.length < 3) {
+        setError('Name must be at least 3 characters long');
+        setLoading(false);
+        return;
+      }
       await handleSaveChanges(setLoading, name, user, updateUser, tempImageUri, setError, navigation);
     } catch (error) {
       console.error('Error saving changes:', error);
@@ -88,9 +91,7 @@ const EditAccountScreen = () => {
             userId={user?.id}
             onImageChange={handleImageChange}
             onImagePress={handleImagePress}
-            imageSize={128}
-            buttonSize={40}
-            className="mb-10"
+            className2="mt-5 mb-10"
           />
 
           <Modal
@@ -120,11 +121,10 @@ const EditAccountScreen = () => {
             labelAnim={labelAnim}
             onFocus={handleFocus}
             onBlur={handleBlur}
+            className2="w-[85%] mb-0"
           />
 
-          <Text className="textSize-sm text-center text-theme-primary">{error}</Text>
-
-          <View className="w-full mt-4">
+          <View className=" w-[85%]">
             <BlueButton
               text="Save changes"
               onPress={handleSave}

@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, Image, TouchableOpacity } from 'react-native';
+import { View, Text, Image, TouchableOpacity, Dimensions } from 'react-native';
 import { useAuth } from '../../../dataConnection/AuthContext';
 import { apiImage } from '../../../dataConnection/apiImageRequests';
 import AdaptiveText from '../../components/AdaptiveText';
 
+const { width: screenWidth } = Dimensions.get('window');
 const UserProfile = ({ onImagePress, imageTimestamp }) => {
   const { user } = useAuth();
   const [imageUrl, setImageUrl] = useState(false);
-  
   useEffect(() => {
     async function fetchImage() {
       
@@ -26,7 +26,7 @@ const UserProfile = ({ onImagePress, imageTimestamp }) => {
     <View className="items-center p-4">
       <TouchableOpacity
         className='rounded-full items-center justify-center relative border-2 border-[#0166FE] w-24 h-24'
-        onPress={onImagePress}>
+        onPress={imageUrl ? onImagePress : null}>
         {imageUrl ? (
           <Image
             source={{
@@ -34,6 +34,10 @@ const UserProfile = ({ onImagePress, imageTimestamp }) => {
               cache: 'reload'
             }}
             className="w-24 h-24 rounded-full"
+            style={{
+              width: screenWidth * 0.23,
+              height: screenWidth * 0.23,
+            }}
             onError={(e) => console.error('UserProfile: Image loading error:', e.nativeEvent.error)}
           />
         ) : (

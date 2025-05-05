@@ -7,7 +7,6 @@ import AccountButtons from './MyAccount/AccountButtons';
 import BottomNav from '../components/BottomNav';
 import BlueButton from '../components/BlueButton';
 import Header from '../components/Header';
-import AdaptiveText from '../components/AdaptiveText';
 
 const MyAccountScreen = () => {
   const { logout, user } = useAuth();
@@ -56,8 +55,6 @@ const MyAccountScreen = () => {
           <View className="mt-4">
             <AccountButtons />
           </View>
-          <AdaptiveText size="xl" className2="mt-2 font-bold text-theme-primary">{user?.name}</AdaptiveText>
-          <AdaptiveText size="base" className2="text-theme-subtle">{user?.email}</AdaptiveText>
         </View>
 
         <View className="p-4">
