@@ -33,7 +33,7 @@ export default function BottomNav({ currentRoute }) {
                             }}
                             resizeMode="contain"
                         />
-                        <AdaptiveText className2="mt-1 text-theme-subtle" size="sm">
+                        <AdaptiveText className2="mt-1 text-theme-subtle" size="xs">
                             {tab.name}
                         </AdaptiveText>
                     </View>

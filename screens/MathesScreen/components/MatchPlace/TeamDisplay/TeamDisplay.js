@@ -6,17 +6,16 @@ import { fetchTeamImage } from './teamImageService';
 import TeamImage from './TeamImage';
 const { width: screenWidth } = Dimensions.get('window');
 
-const TeamDisplay = ({ 
-    teamId, 
-    teamName, 
-    hasBet, 
-    isLeft, 
-    isSelected, 
+const TeamDisplay = ({
+    teamId,
+    teamName,
+    hasBet,
+    isLeft,
+    isSelected,
     isCalculatorOpen,
     onTeamSelect,
     showBorder = true,
-    imageSize,
-    textSize = 'text-[12px] sm:text-base',
+
     containerClassName = '',
     textClassName = ''
 }) => {
@@ -46,7 +45,7 @@ const TeamDisplay = ({
 
     const getBorderStyle = () => {
         if (!showBorder) return '';
-        
+
         if (isCalculatorOpen) {
             if (isSelected) {
                 return 'border-2 border-blue-500';
@@ -67,42 +66,40 @@ const TeamDisplay = ({
     };
 
     return (
-        <View 
+        <View
             className={`flex-1 flex-row justify-between items-center p-3 rounded-lg ${getBorderStyle()} ${containerClassName}`}
             onTouchEnd={handlePress}
         >
             {isLeft ? (
                 <View className='flex flex-row items-center justify-between'>
-                    <Text className={`${textSize} text-theme-primary text-left ${textClassName}`}
-                    style={{
-                        width: screenWidth * 0.16,
-                    }}
+                    <Text className={` text-theme-primary text-left ${textClassName} text-xs md:text-sm lg:text-base xl:text-lg`}
+                        style={{
+                            width: screenWidth * 0.16,
+                        }}
                     >
                         {teamName}
                     </Text>
                     <TeamImage
-                    className={`aspect-square object-contain`} 
+                        className={`aspect-square object-contain`}
                         imageUrl={teamImage}
                         isDefaultImage={isDefaultImage}
                         isRight={false}
                         width={screenWidth * 0.09}
-                        height={screenWidth * 0.09}
                     />
                 </View>
             ) : (
                 <>
-                    <TeamImage 
-                        className={`aspect-square object-contain`} 
+                    <TeamImage
+                        className={`aspect-square object-contain`}
                         imageUrl={teamImage}
                         isDefaultImage={isDefaultImage}
                         isRight={true}
                         width={screenWidth * 0.09}
-                        height={screenWidth * 0.09}
                     />
-                    <Text className={`ml-2 ${textSize} text-theme-primary sm:text-sm text-xs text-center ${textClassName}`}
-                    style={{
-                        width: screenWidth * 0.16,
-                    }}
+                    <Text className={`ml-2  text-theme-primary text-right ${textClassName} text-xs md:text-sm lg:text-base xl:text-lg`}
+                        style={{
+                            width: screenWidth * 0.16,
+                        }}
                     >
                         {teamName}
                     </Text>

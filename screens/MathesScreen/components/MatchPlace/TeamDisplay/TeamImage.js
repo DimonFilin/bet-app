@@ -4,8 +4,7 @@ const TeamImage = ({
     imageUrl,
     isDefaultImage,
     isRight,
-    width,
-    height
+    width
 }) => {
     if (isDefaultImage) {
         return (
@@ -14,7 +13,7 @@ const TeamImage = ({
                 className={`${isRight ? 'mr-1' : 'ml-2'}`}
                 style={{
                     width: width,
-                    height: height,
+                    height: width,
                 }}
                 resizeMode="contain"
             />
@@ -27,7 +26,7 @@ const TeamImage = ({
                 source={{ uri: imageUrl }}
                 style={{
                     width: width,
-                    height: height,
+                    height: width,
                 }}
                 resizeMode="contain"
             />

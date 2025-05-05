@@ -45,7 +45,6 @@ export const initialLoad = async (
         );
 
         const sortedMatches = sortMatches(matchesResponse.data);
-        console.log(sortedMatches);
         setMatches(sortedMatches);
         setSelectedGame(gamesResponse[0]);
 

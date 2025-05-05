@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text } from 'react-native';
+import { View, Text, Dimensions } from 'react-native';
 import defaultTeamImage from '../../../assets/icons/game.png';
 import { loadCache } from './teamImageCache';
 import { fetchTeamImage } from './teamImageService';
 import TeamImage from './TeamImage';
-
+const { width: screenWidth } = Dimensions.get('window');
 const TeamDisplay = ({ 
     teamId, 
     teamName, 
@@ -14,8 +14,6 @@ const TeamDisplay = ({
     isCalculatorOpen,
     onTeamSelect,
     showBorder = true,
-    imageSize = 'h-[30px] w-[30px]',
-    textSize = 'text-[12px]',
     containerClassName = '',
     textClassName = ''
 }) => {
@@ -71,16 +69,20 @@ const TeamDisplay = ({
             onTouchEnd={handlePress}
         >
             {isLeft ? (
-                <View className='flex-row items-center justify-between flex-1'>
-                    <Text className={`${textSize} md:text-sm lg:text-base text-theme-primary flex-1 text-left ${textClassName}`}>
+                <View className='flex flex-row items-center justify-between'>
+                    <Text className={`mr-1 text-theme-primary text-left ${textClassName} text-xs md:text-sm lg:text-base xl:text-lg`}
+                        style={{
+                            width: screenWidth * 0.16,
+                        }}
+                    >
                         {teamName}
                     </Text>
-                    <View className="w-4" />
                     <TeamImage 
                         imageUrl={teamImage}
                         isDefaultImage={isDefaultImage}
                         isRight={false}
-                        imageSize={`${imageSize} md:h-[40px] md:w-[40px] lg:h-[50px] lg:w-[50px]`}
+                        width={screenWidth * 0.08}
+                        className={`aspect-square object-contain`} 
                     />
                 </View>
             ) : (
@@ -89,10 +91,14 @@ const TeamDisplay = ({
                         imageUrl={teamImage}
                         isDefaultImage={isDefaultImage}
                         isRight={true}
-                        imageSize={`${imageSize} md:h-[40px] md:w-[40px] lg:h-[50px] lg:w-[50px]`}
+                        width={screenWidth * 0.08}
+                        className={`aspect-square object-contain`} 
                     />
-                    <View className="w-4" />
-                    <Text className={`${textSize} md:text-sm lg:text-base text-theme-primary flex-1 text-right ${textClassName}`}>
+                     <Text className={`ml-2  text-theme-primary text-right ${textClassName} text-xs md:text-sm lg:text-base xl:text-lg`}
+                        style={{
+                            width: screenWidth * 0.16,
+                        }}
+                    >
                         {teamName}
                     </Text>
                 </View>
