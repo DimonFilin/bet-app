@@ -70,8 +70,9 @@ export const AnimatedTextInput = ({
                             keyboardType={keyboardType}
                             secureTextEntry={secureTextEntry && !showPassword}
                             autoCapitalize={autoCapitalize}
-                            className="bg-black/10 px-4 text-[16px] text-white flex-1"
+                            className="bg-black/10 px-4  text-[16px] text-white flex-1"
                             style={{
+                                marginLeft: screenWidth * 0.019,
                                 height: screenHeight * 0.069,
                                 borderRadius: screenHeight * 0.069 / 2,
                                 paddingHorizontal: screenWidth * 0.039,

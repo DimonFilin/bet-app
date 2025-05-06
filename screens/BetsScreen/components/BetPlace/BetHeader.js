@@ -7,7 +7,7 @@ const BetHeader = ({ bet, status }) => {
         <View className="flex-row items-center justify-between mb-5">
             <View className="flex-row items-center">
                 <View className={`p-1 md:p-2 border-2 border-dashed rounded-full  ${status === 'won' ? 'border-theme-win' : status === 'lost' ? 'border-theme-lose' :status === 'canceled' ? 'border-theme-subtle' : 'border-theme-active'}`}>
-                    <AdaptiveText size="2xs" className2="text-theme-primary px-2">{status === 'won' ? 'Won' : status === 'lost' ? 'Lost' : status === 'canceled' ? 'Canceled' : 'Active'}</AdaptiveText>
+                    <AdaptiveText size="xs" className2="text-theme-primary px-2">{status === 'won' ? 'Won' : status === 'lost' ? 'Lost' : status === 'canceled' ? 'Canceled' : 'Active'}</AdaptiveText>
                 </View>
             </View>
             <AdaptiveText size="sm" className2="mx-1 text-center text-theme-subtle max-w-[70%] truncate">

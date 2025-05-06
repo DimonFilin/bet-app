@@ -7,10 +7,10 @@ const PeriodSelector = ({ selectedPeriod, onSelectPeriod }) => {
         { id: 'today', label: 'Today' },
         { id: 'tomorrow', label: 'Tomorrow' },
         { id: 'week', label: 'This Week' }
-    ];console.log(screenHeight * 0.018);
+    ];
 
     return (
-        <View className="flex-row justify-center w-full mt-4 mb-4">
+        <View className="flex-row justify-center w-full mb-4 sm:mt-2 md:mt-4">
             <View className="flex-row w-[80%] overflow-hidden bg-black border border-blue-500 rounded-full">
                 {periods.map((period) => (
                     <TouchableOpacity

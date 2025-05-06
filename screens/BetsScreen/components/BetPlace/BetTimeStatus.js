@@ -50,7 +50,7 @@ const BetFooter = ({ bet }) => {
         <View className="flex-row items-center justify-between px-3 py-2">
             <AdaptiveText size="sm" className2="text-theme-primary">{timeText}</AdaptiveText>
             <View className={`p-1 md:p-2 lg:p-3 border-2 border-dashed rounded-full border-theme-subtle`}>
-                <AdaptiveText size="2xs" className2={`px-2 ${getAmountStyle()}`}>{getAmountText()}</AdaptiveText>
+                <AdaptiveText size="xs" className2={`px-2 ${getAmountStyle()}`}>{getAmountText()}</AdaptiveText>
             </View>
         </View>
     );

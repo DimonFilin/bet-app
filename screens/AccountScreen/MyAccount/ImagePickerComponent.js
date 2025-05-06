@@ -117,7 +117,10 @@ const ImagePickerComponent = ({ userId, onImageChange, onImagePress, className2 
       >
          <Image
           source={require('../../../assets/icons/bold-plus.png')}
-          className='w-[20px] h-[20px]'
+          style={{
+            height: screenWidth * 0.0486,
+            width: screenWidth * 0.0486,
+          }}
         />
       </TouchableOpacity>
 
