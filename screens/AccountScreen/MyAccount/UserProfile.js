@@ -25,7 +25,11 @@ const UserProfile = ({ onImagePress, imageTimestamp }) => {
   return (
     <View className="items-center p-4">
       <TouchableOpacity
-        className='rounded-full items-center justify-center relative border-2 border-[#0166FE] w-24 h-24'
+        className='rounded-full items-center justify-center relative border-2 border-[#0166FE]'
+        style={{
+          width: screenWidth * 0.23,
+          height: screenWidth * 0.23,
+        }}
         onPress={imageUrl ? onImagePress : null}>
         {imageUrl ? (
           <Image

@@ -1,13 +1,13 @@
 import React from 'react';
-import { View, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity, Dimensions } from 'react-native';
 import AdaptiveText from '../../../components/AdaptiveText';
-
+const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 const PeriodSelector = ({ selectedPeriod, onSelectPeriod }) => {
     const periods = [
         { id: 'today', label: 'Today' },
         { id: 'tomorrow', label: 'Tomorrow' },
         { id: 'week', label: 'This Week' }
-    ];
+    ];console.log(screenHeight * 0.018);
 
     return (
         <View className="flex-row justify-center w-full mb-4">
@@ -16,11 +16,14 @@ const PeriodSelector = ({ selectedPeriod, onSelectPeriod }) => {
                     <TouchableOpacity
                         key={period.id}
                         onPress={() => onSelectPeriod(period.id)}
-                        className={`flex-1 items-center justify-center py-2 border-blue-500 ${
+                        className={`flex-1 items-center justify-center border-blue-500 ${
                             selectedPeriod === period.id
                                 ? 'bg-blue-500'
                                 : 'bg-black'
                         }`}
+                        style={{
+                            padding: screenHeight * 0.008,
+                        }}
                     >
                         <AdaptiveText 
                             size="sm"

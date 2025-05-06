@@ -6,7 +6,7 @@ import getGameImage from './getGameImage';
 import AdaptiveText from '../../../components/AdaptiveText';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
-const IMAGE_SIZE = Math.min(SCREEN_WIDTH * 0.1, SCREEN_WIDTH * 0.1);
+const IMAGE_SIZE = Math.min(SCREEN_WIDTH * 0.09, SCREEN_WIDTH * 0.09);
 
 const GameItem = ({ item, isSelected, onSelect, gameImagesCache, setGameImagesCache }) => {
     const [imageSource, setImageSource] = useState(defaultGameImage);
@@ -31,7 +31,7 @@ const GameItem = ({ item, isSelected, onSelect, gameImagesCache, setGameImagesCa
     return (
         <TouchableOpacity
             onPress={() => onSelect(item)}
-            className={`items-center mx-2 p-2 flex-row ${isSelected ? 'border-b-2 border-white pb-1' : 'pb-3'}`}
+            className={`items-end mx-2 p-2 flex-row ${isSelected ? 'border-b-2 border-white pb-1' : 'pb-3'}`}
         >
             <Image
                 source={typeof imageSource === 'string' ? { uri: imageSource } : imageSource}
