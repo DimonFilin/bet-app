@@ -40,9 +40,9 @@ const InProgressScreen = ({ navigation, route }) => {
                 <AdaptiveText size="3xl" className2="mb-4 text-theme-primary">
                     In Progress
                 </AdaptiveText>                
-                <Text className="mb-8 text-lg text-center text-theme-subtle">
+                <AdaptiveText size='lg' className="mb-8 text-center text-theme-subtle">
                     We are working on this screen right now
-                </Text>
+                </AdaptiveText>
 
                 <View className="w-4/5">
                     <View className="w-full h-2 overflow-hidden rounded-full bg-theme-muted">

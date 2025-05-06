@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
+import AdaptiveText from '../../../../components/AdaptiveText';
 
 export const CalculatorButton = ({ 
     text, 
@@ -16,11 +17,11 @@ export const CalculatorButton = ({
             isVoteButton ? 'absolute right-0 top-0 m-[2px] rounded-[8px] bg-theme-danger' : ''
         }`}
     >
-        <Text className={`text-center text-white ${isVoteButton ? ' text-base font-semibold' : 'text-sm'}`}>
+        <AdaptiveText size={isVoteButton ? ' base' : 'sm'} className2={`text-center text-white ${isVoteButton ? 'font-semibold' : ''}`}>
             {text}
-        </Text>
+        </AdaptiveText>
         {isVoteButton && (
-            <Text className="text-xs text-center text-white">win 2gg +   bonus</Text>
+            <AdaptiveText size="xs" className2="text-center text-white">win 2gg +   bonus</AdaptiveText>
         )}
     </TouchableOpacity>
 );

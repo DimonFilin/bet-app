@@ -3,7 +3,7 @@ import { View, Image, TouchableOpacity, Modal } from 'react-native';
 import { Icon } from 'react-native-elements';
 import * as ImagePicker from 'expo-image-picker';
 import { api } from '../../dataConnection/apiRequests';
-import ImagePickerModal from '../AccountScreen/MyAccount/ImagePickerModal';
+import ImagePickerModal from '../AccountScreen/MyAccount/ImagePickerComponent';
 
 const ImagePickerComponent = ({ userId, onImageChange}) => {
   const [currentImageUri, setCurrentImageUri] = useState(null);

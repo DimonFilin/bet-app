@@ -7,7 +7,7 @@ import BlueButton from '../components/BlueButton';
 import BottomNav from '../components/BottomNav';
 import Spinner from 'react-native-loading-spinner-overlay';
 import handleSaveChanges from './MyAccount/handleSaveChanges';
-import ImagePickerComponent from './MyAccount/ImagePickerModal';
+import ImagePickerComponent from './MyAccount/ImagePickerComponent';
 import { AnimatedTextInput } from '../components/AnimatedTextInput';
 import { Animated } from 'react-native';
 

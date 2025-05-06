@@ -10,7 +10,7 @@ const PeriodSelector = ({ selectedPeriod, onSelectPeriod }) => {
     ];console.log(screenHeight * 0.018);
 
     return (
-        <View className="flex-row justify-center w-full mb-4">
+        <View className="flex-row justify-center w-full mt-4 mb-4">
             <View className="flex-row w-[80%] overflow-hidden bg-black border border-blue-500 rounded-full">
                 {periods.map((period) => (
                     <TouchableOpacity

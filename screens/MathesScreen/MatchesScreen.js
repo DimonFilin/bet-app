@@ -11,6 +11,7 @@ import {
     fetchMatches, seamlessUpdateMatches, GameList, MatchList
 } from './MatchScreenParts';
 import { useNotification } from '../../contexts/NotificationContext';
+import AdaptiveText from '../components/AdaptiveText';
 
 export default function MatchesScreen() {
     const { user, token, logout, isAuthenticated, updateUser } = useAuth();
@@ -117,11 +118,11 @@ export default function MatchesScreen() {
                     {isLoading ? (
                         <View className="items-center justify-center flex-1">
                             <ActivityIndicator size="large" color="#FFFFFF" />
-                            <Text className="mt-4 text-theme-primary">Loading matches...</Text>
+                            <AdaptiveText size='base' className="mt-4 text-theme-primary">Loading matches...</AdaptiveText>
                         </View>
                     ) : error ? (
                         <View className="items-center justify-center flex-1 p-4">
-                            <Text className="mb-4 text-center text-red-500">{error}</Text>
+                            <AdaptiveText size='base' className="mb-4 text-center text-red-500">{error}</AdaptiveText>
                             <TouchableOpacity
                                 className="px-4 py-2 rounded-lg bg-primary"
                                 onPress={() => {
@@ -134,7 +135,7 @@ export default function MatchesScreen() {
                                     );
                                 }}
                             >
-                                <Text className="text-white">Try Again</Text>
+                                <AdaptiveText size='base' className="text-white">Try Again</AdaptiveText>
                             </TouchableOpacity>
                         </View>
                     ) : (

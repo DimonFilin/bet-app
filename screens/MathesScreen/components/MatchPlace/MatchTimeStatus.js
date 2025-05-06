@@ -58,9 +58,9 @@ const MatchTimeStatus = ({ match }) => {
                 </View>
                 <View className="textSize-base sm:textSize-lg">
                     {!isBefore && match.status == 'not_started' ? (
-                        <AdaptiveText size="xs" className2="text-theme-primary">{`${formatTime()}`}</AdaptiveText>
+                        <AdaptiveText size="sm" className2="text-theme-primary">{`${formatTime()}`}</AdaptiveText>
                     ) : (
-                        <AdaptiveText size="xsm" className2={`mt-1 font-bold ${statusColor}`}>
+                        <AdaptiveText size="sm" className2={`mt-1 font-bold ${statusColor}`}>
                             {statusText}
                         </AdaptiveText>
                     )}

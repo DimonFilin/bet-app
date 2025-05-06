@@ -97,7 +97,11 @@ const ImagePickerComponent = ({ userId, onImageChange, onImagePress, className2 
         ) : (
           <Image
             source={require('../../../assets/icons/camera.png')}
-            className='w-10 h-10 rounded-full '
+            className='rounded-full'
+            style={{
+              height:  screenWidth * 0.0973,
+              width: screenWidth * 0.0973,
+            }}
           />
         )}
 
@@ -105,7 +109,11 @@ const ImagePickerComponent = ({ userId, onImageChange, onImagePress, className2 
 
       <TouchableOpacity
         onPress={handleImagePick}
-        className="absolute items-center justify-center w-[40px] h-[40px] rounded-full -bottom-0 -right-0 bg-theme-secondary"
+        className="absolute items-center justify-center rounded-full -bottom-0 -right-0 bg-theme-secondary"
+        style={{
+          height: screenWidth * 0.0973,
+          width: screenWidth * 0.0973,
+        }}
       >
          <Image
           source={require('../../../assets/icons/bold-plus.png')}

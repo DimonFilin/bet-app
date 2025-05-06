@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, Dimensions, Modal, ActivityIndicator } from 'react-native';
 import { NumberButton, CalculatorButton } from './CalculatorButton';
+import AdaptiveText from '../../../../components/AdaptiveText';
 
 const { width: screenWidth } = Dimensions.get('window');
 const singleButtonWidthNumber = screenWidth * 0.088;
@@ -84,16 +85,16 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
                 <View className="items-center justify-center flex-1 bg-black/50">
                     <View className="p-4 rounded-lg">
                         <ActivityIndicator size="large" color="#FFFFFF" />
-                        <Text className="mt-2 text-center text-theme-primary">Placing bet...</Text>
+                        <AdaptiveText className2="mt-2 text-center text-theme-primary">Placing bet...</AdaptiveText>
                     </View>
                 </View>
             </Modal>
 
             {internalSelectedTeam && (
                 <View className="flex-row justify-center mb-2">
-                    <Text className="text-sm text-center text-white">
+                    <AdaptiveText size="sm" className2="text-center text-white">
                         {getSelectedTeamName()} wins
-                    </Text>
+                    </AdaptiveText>
                 </View>
             )}
 
@@ -104,13 +105,13 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
                         className="items-center justify-center bg-gray-100 rounded-l-lg "
                         style={{ width: singleButtonWidthNumber * 1.05, height: singleButtonWidthNumber }}
                     >
-                        <Text className="text-lg text-black">−</Text>
+                        <AdaptiveText size="lg" className2="text-black">−</AdaptiveText>
                     </TouchableOpacity>
 
                     <View className="items-center justify-center bg-white"
                         style={{ width: singleButtonWidthNumber * 2.2, height: singleButtonWidthNumber }}
                     >
-                        <Text className="text-sm text-black">{betAmount || '10'}</Text>
+                        <AdaptiveText size="base" className2="text-black">{betAmount || '10'}</AdaptiveText>
                     </View>
 
                     <TouchableOpacity
@@ -118,7 +119,7 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
                         className="items-center justify-center bg-gray-100 rounded-r-lg "
                         style={{ width: singleButtonWidthNumber * 1.1, height: singleButtonWidthNumber }}
                     >
-                        <Text className="text-lg text-black">+</Text>
+                        <AdaptiveText size="lg" className2="text-black">+</AdaptiveText>
                     </TouchableOpacity>
                 </View>
 

@@ -6,7 +6,7 @@ import getGameImage from './getGameImage';
 import AdaptiveText from '../../../components/AdaptiveText';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
-const IMAGE_SIZE = Math.min(SCREEN_WIDTH * 0.09, SCREEN_WIDTH * 0.09);
+const IMAGE_SIZE = Math.min(SCREEN_WIDTH * 0.07, SCREEN_WIDTH * 0.07);
 
 const GameItem = ({ item, isSelected, onSelect, gameImagesCache, setGameImagesCache }) => {
     const [imageSource, setImageSource] = useState(defaultGameImage);
@@ -40,8 +40,8 @@ const GameItem = ({ item, isSelected, onSelect, gameImagesCache, setGameImagesCa
                 resizeMode="contain"
             />
             <AdaptiveText 
-                size="xs"
-                className2="text-center text-white"
+                size="base"
+                className2="text-center text-white ml-2"
                 numberOfLines={1}
             >
                 {gameDisplayNames[item] || item}
