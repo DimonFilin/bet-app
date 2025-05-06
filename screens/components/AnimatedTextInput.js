@@ -16,7 +16,7 @@ export const AnimatedTextInput = ({
     keyboardType = 'default',
     secureTextEntry = false,
     autoCapitalize = 'none',
-    showPassword,
+    showPassword = false,
     setShowPassword,
     className2,
 }) => {
@@ -37,6 +37,13 @@ export const AnimatedTextInput = ({
             inputRef.current.focus();
         }
     };
+
+    const handlePasswordToggle = () => {
+        if (setShowPassword) {
+            setShowPassword(!showPassword);
+        }
+    };
+
     return (
         <View className={`w-[80%] mb-4 ${className2}`}
             style={{
@@ -73,39 +80,27 @@ export const AnimatedTextInput = ({
                         />
                     </View>
                 </View>
-                <Pressable 
-                    onPress={handleLabelPress}
+                <Animated.Text
                     style={{
                         position: 'absolute',
-                        top: 0,
-                        left: 0,
-                        right: 0,
-                        bottom: 0,
-                        zIndex: 2,
+                        left: screenWidth * 0.049,
+                        top: labelTop,
+                        fontSize: labelFontSize,
+                        color: error ? 'red' : 'white',
+                        backgroundColor: placeholder ? '#03162b' : 'transparent',
+                        paddingHorizontal: screenWidth * 0.01,
+                        zIndex: 3,
                     }}
                 >
-                    <Animated.Text
-                        style={{
-                            position: 'absolute',
-                            left: screenWidth * 0.049,
-                            top: labelTop,
-                            fontSize: labelFontSize,
-                            color: error ? 'red' : 'white',
-                            backgroundColor: placeholder ? '#03162b' : 'transparent',
-                            paddingHorizontal: screenWidth * 0.01,
-                            zIndex: 3,
-                        }}
-                    >
-                        {placeholder}
-                    </Animated.Text>
-                </Pressable>
+                    {placeholder}
+                </Animated.Text>
                 {secureTextEntry && (
                     <Pressable
-                        onPress={() => setShowPassword && setShowPassword(!showPassword)}
+                        onPress={handlePasswordToggle}
                         style={{
                             position: 'absolute',
                             right: screenWidth * 0.039,
-                            top: screenHeight * 0.069 / 2 - screenWidth * 0.029, // центрирование по вертикали
+                            top: screenHeight * 0.069 / 2 - screenWidth * 0.029,
                             zIndex: 3,
                         }}
                     >

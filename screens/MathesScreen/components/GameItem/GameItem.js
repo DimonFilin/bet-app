@@ -31,7 +31,7 @@ const GameItem = ({ item, isSelected, onSelect, gameImagesCache, setGameImagesCa
     return (
         <TouchableOpacity
             onPress={() => onSelect(item)}
-            className={`items-end mx-2 p-2 flex-row ${isSelected ? 'border-b-2 border-white pb-1' : 'pb-3'}`}
+            className={`items-center mx-2 p-2 flex-row ${isSelected ? 'border-b-2 border-white pb-1' : 'pb-3'}`}
         >
             <Image
                 source={typeof imageSource === 'string' ? { uri: imageSource } : imageSource}
@@ -40,8 +40,8 @@ const GameItem = ({ item, isSelected, onSelect, gameImagesCache, setGameImagesCa
                 resizeMode="contain"
             />
             <AdaptiveText 
-                size="base"
-                className2="text-center text-white ml-2"
+                size="sm"
+                className2="text-center text-white md:ml-2"
                 numberOfLines={1}
             >
                 {gameDisplayNames[item] || item}
