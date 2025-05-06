@@ -72,7 +72,7 @@ export const AnimatedTextInput = ({
                             autoCapitalize={autoCapitalize}
                             className="bg-black/10 px-4  text-[16px] text-white flex-1"
                             style={{
-                                marginLeft: screenWidth * 0.019,
+                                marginLeft: screenWidth * 0.022,
                                 height: screenHeight * 0.069,
                                 borderRadius: screenHeight * 0.069 / 2,
                                 paddingHorizontal: screenWidth * 0.039,
@@ -114,7 +114,7 @@ export const AnimatedTextInput = ({
                 )}
             </View>
             {error && (
-                <AdaptiveText size="xs" className2="mb-2 ml-3 text-red-500">{error}</AdaptiveText>
+                <AdaptiveText size="sm" className2="mb-2 ml-3 text-red-500">{error}</AdaptiveText>
             )}
         </View>
     );

@@ -118,11 +118,11 @@ export default function MatchesScreen() {
                     {isLoading ? (
                         <View className="items-center justify-center flex-1">
                             <ActivityIndicator size="large" color="#FFFFFF" />
-                            <AdaptiveText size='base' className="mt-4 text-theme-primary">Loading matches...</AdaptiveText>
+                            <AdaptiveText size='lg' className2="mt-4 text-theme-primary">Loading matches...</AdaptiveText>
                         </View>
                     ) : error ? (
                         <View className="items-center justify-center flex-1 p-4">
-                            <AdaptiveText size='base' className="mb-4 text-center text-red-500">{error}</AdaptiveText>
+                            <AdaptiveText size='base' className2="mb-4 text-center text-red-500">{error}</AdaptiveText>
                             <TouchableOpacity
                                 className="px-4 py-2 rounded-lg bg-primary"
                                 onPress={() => {
@@ -135,7 +135,7 @@ export default function MatchesScreen() {
                                     );
                                 }}
                             >
-                                <AdaptiveText size='base' className="text-white">Try Again</AdaptiveText>
+                                <AdaptiveText size='base' className2="text-white">Try Again</AdaptiveText>
                             </TouchableOpacity>
                         </View>
                     ) : (

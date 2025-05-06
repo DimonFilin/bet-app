@@ -6,6 +6,7 @@ import Header from '../components/Header';
 import { useNavigation } from '@react-navigation/native';
 import BottomNav from '../components/BottomNav';
 import BetItem from './components/renderBetsItem';
+import AdaptiveText from '../components/AdaptiveText';
 
 export default function UserBetsScreen() {
     const { user, token } = useAuth();
@@ -57,7 +58,7 @@ export default function UserBetsScreen() {
                 contentContainerStyle={{ paddingBottom: 60 }}
                 ListEmptyComponent={
                     <View className="items-center justify-center flex-1 pt-10">
-                        <Text className="text-gray-500">No votes found</Text>
+                        <AdaptiveText size='base' className2="text-gray-500">No votes found</AdaptiveText>
                     </View>
                 }
                 refreshing={false}

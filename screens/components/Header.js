@@ -72,7 +72,7 @@ export default function Header({ title = "no title", showBackButton = false }) {
                             style={{ width: screenWidth * 0.03, height: screenHeight * 0.024 }}
                         />
                     </TouchableOpacity>
-                    <AdaptiveText size="sm" className2="flex-1 mx-2 ml-2 font-bold text-center text-theme-primary">
+                    <AdaptiveText size="base" className2="flex-1 mx-2 ml-2 font-bold text-center text-theme-primary">
                         {title}
                     </AdaptiveText>
                 </>

@@ -72,7 +72,7 @@ const TeamDisplay = ({
         >
             {isLeft ? (
                 <View className='flex flex-row items-center justify-between'>
-                    <Text className={` text-theme-primary text-left ${textClassName} text-xs sm:text-sm md:text-xl`}
+                    <Text className={` text-theme-primary text-left ${textClassName} text-xs sm:text-base md:text-xl`}
                         style={{
                             width: screenWidth * 0.16,
                         }}
@@ -96,7 +96,7 @@ const TeamDisplay = ({
                         isRight={true}
                         width={screenWidth * 0.09}
                     />
-                    <Text className={`ml-2  text-theme-primary text-right ${textClassName} text-xs sm:text-sm md:text-xl`}
+                    <Text className={`ml-2  text-theme-primary text-right ${textClassName} text-xs sm:text-base md:text-xl`}
                         style={{
                             width: screenWidth * 0.16,
                         }}
