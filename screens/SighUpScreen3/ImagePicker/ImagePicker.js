@@ -1,4 +1,4 @@
-import { View, Image, TouchableOpacity } from 'react-native';
+import { View, Image, TouchableOpacity, Dimensions } from 'react-native';
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../../dataConnection/AuthContext.js';
 import * as ImagePicker from 'expo-image-picker';
@@ -6,6 +6,12 @@ import Spinner from 'react-native-loading-spinner-overlay';
 import { apiImage } from '../../../dataConnection/apiImageRequests.js';
 
 export default function ImagePickerNew() {
+    const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
+
+    const PROFILE_SIZE = SCREEN_WIDTH * 0.35;
+    const BUTTON_SIZE = SCREEN_WIDTH * 0.0973;
+    const ICON_SIZE = SCREEN_WIDTH * 0.0486;
+    const BORDER_WIDTH = 2;
     const [userId, setUserId] = useState(0);
     const { user } = useAuth();
     const [loading, setLoading] = useState(false);
@@ -90,31 +96,57 @@ export default function ImagePickerNew() {
     };
 
     return (
-        <View className="items-center justify-center my-[15%]">
+        <View
+            className="items-center justify-center"
+            style={{ marginVertical: SCREEN_HEIGHT * 0.03 }}
+        >
             <Spinner visible={loading} textContent={'Loading...'} textStyle={{ color: '#FFF' }} />
 
             <TouchableOpacity
                 onPress={handleImagePick}
-                className="w-[150px] h-[150px] rounded-full items-center justify-center relative border-2 border-[#0166FE]"
+                className="items-center justify-center relative border-[#0166FE]"
+                style={{
+                    width: PROFILE_SIZE,
+                    height: PROFILE_SIZE,
+                    borderRadius: PROFILE_SIZE / 2,
+                    borderWidth: BORDER_WIDTH,
+                }}
             >
                 {imageUri ? (
                     <Image
                         source={{ uri: imageUri }}
                         className="w-full h-full rounded-full"
+                        style={{
+                            borderRadius: PROFILE_SIZE / 2,
+                        }}
                         resizeMode="cover"
                     />
                 ) : (
                     <Image
                         source={require('../../../assets/icons/camera.png')}
-                        className="w-1/2 rounded-full h-1/2"
+                        style={{
+                            width: PROFILE_SIZE / 2,
+                            height: PROFILE_SIZE / 2,
+                        }}
                     />
                 )}
 
-                <View className="absolute bottom-0 right-0 w-[50px] h-[50px] rounded-full bg-[#0166FE] items-center justify-center border-2 border-[#0166FE]">
+                <View
+                    className="absolute bottom-0 right-0 bg-[#0166FE] items-center justify-center border-[#0166FE]"
+                    style={{
+                        width: BUTTON_SIZE,
+                        height: BUTTON_SIZE,
+                        borderRadius: BUTTON_SIZE / 2,
+                        borderWidth: BORDER_WIDTH,
+                    }}
+                >
                     <Image
                         source={require('../../../assets/icons/bold-plus.png')}
-                        className="w-[25px] h-[25px]"
-                        style={{ tintColor: 'white' }}
+                        style={{
+                            width: ICON_SIZE,
+                            height: ICON_SIZE,
+                            tintColor: 'white',
+                        }}
                     />
                 </View>
             </TouchableOpacity>

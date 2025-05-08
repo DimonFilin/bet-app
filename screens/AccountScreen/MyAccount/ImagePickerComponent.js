@@ -4,9 +4,8 @@ import * as ImagePicker from 'expo-image-picker';
 import { apiImage } from '../../../dataConnection/apiImageRequests';
 import PropTypes from 'prop-types';
 
-const { width: screenWidth } = Dimensions.get('window');
-
-const ImagePickerComponent = ({ userId, onImageChange, className2 }) => {
+const ImagePickerComponent = ({ userId, onImageChange, className2 = '' }) => {
+    const { width: screenWidth } = Dimensions.get('window');
     const [currentImageUri, setCurrentImageUri] = useState(null);
     const [tempImageUri, setTempImageUri] = useState(null);
     const [, setImageExists] = useState(false);
@@ -143,10 +142,6 @@ ImagePickerComponent.propTypes = {
     userId: PropTypes.string.isRequired,
     onImageChange: PropTypes.func.isRequired,
     className2: PropTypes.string,
-};
-
-ImagePickerComponent.defaultProps = {
-    className2: '',
 };
 
 export default ImagePickerComponent;

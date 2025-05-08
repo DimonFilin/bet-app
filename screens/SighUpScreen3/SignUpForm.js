@@ -66,9 +66,4 @@ SignUpForm.propTypes = {
     message: PropTypes.string,
 };
 
-SignUpForm.defaultProps = {
-    error: '',
-    message: '',
-};
-
 export default SignUpForm;
