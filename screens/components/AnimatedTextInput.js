@@ -1,7 +1,8 @@
 import React, { useRef } from 'react';
-import { View, Animated, TextInput, Pressable, StyleSheet, Dimensions } from 'react-native';
+import { View, Animated, TextInput, Pressable, Dimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import AdaptiveText from './AdaptiveText';
+import PropTypes from 'prop-types';
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
@@ -31,12 +32,6 @@ export const AnimatedTextInput = ({
         inputRange: [0, 1],
         outputRange: [screenWidth * 0.039, screenWidth * 0.029], // [16, 12],
     });
-
-    const handleLabelPress = () => {
-        if (inputRef.current) {
-            inputRef.current.focus();
-        }
-    };
 
     const handlePasswordToggle = () => {
         if (setShowPassword) {
@@ -118,4 +113,30 @@ export const AnimatedTextInput = ({
             )}
         </View>
     );
+};
+
+AnimatedTextInput.propTypes = {
+    value: PropTypes.string.isRequired,
+    onChangeText: PropTypes.func.isRequired,
+    placeholder: PropTypes.string.isRequired,
+    error: PropTypes.string,
+    labelAnim: PropTypes.object.isRequired,
+    onFocus: PropTypes.func.isRequired,
+    onBlur: PropTypes.func.isRequired,
+    keyboardType: PropTypes.string,
+    secureTextEntry: PropTypes.bool,
+    autoCapitalize: PropTypes.string,
+    showPassword: PropTypes.bool,
+    setShowPassword: PropTypes.func,
+    className2: PropTypes.string,
+};
+
+AnimatedTextInput.defaultProps = {
+    error: null,
+    keyboardType: 'default',
+    secureTextEntry: false,
+    autoCapitalize: 'none',
+    className2: '',
+    setShowPassword: () => {},
+    showPassword: false,
 };

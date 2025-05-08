@@ -1,6 +1,6 @@
 import { useAuth } from '../../dataConnection/AuthContext';
-import { View, Text, FlatList } from 'react-native';
-import { useState, useEffect } from 'react';
+import { View, FlatList } from 'react-native';
+import React, { useState, useEffect } from 'react';
 import { api } from '../../dataConnection/apiRequests';
 import Header from '../components/Header';
 import { useNavigation } from '@react-navigation/native';

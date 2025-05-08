@@ -1,16 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { View, Image, TouchableOpacity, Modal, Dimensions } from 'react-native';
-import { Icon } from 'react-native-elements';
 import * as ImagePicker from 'expo-image-picker';
 import { apiImage } from '../../../dataConnection/apiImageRequests';
+import PropTypes from 'prop-types';
 
 const { width: screenWidth } = Dimensions.get('window');
 
-const ImagePickerComponent = ({ userId, onImageChange, onImagePress, className2 }) => {
-  const [loading, setLoading] = useState(false);
+const ImagePickerComponent = ({ userId, onImageChange, className2 }) => {
   const [currentImageUri, setCurrentImageUri] = useState(null);
   const [tempImageUri, setTempImageUri] = useState(null);
-  const [imageExists, setImageExists] = useState(false);
+  const [, setImageExists] = useState(false);
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [imageTimestamp, setImageTimestamp] = useState(Date.now());
 
@@ -62,14 +61,6 @@ const ImagePickerComponent = ({ userId, onImageChange, onImagePress, className2 
       }
     } catch (error) {
       console.error('Error in image refreshing:', error);
-    }
-  };
-
-  const handleMainImagePress = () => {
-    if (onImagePress) {
-      onImagePress();
-    } else {
-      setIsModalVisible(true);
     }
   };
 
@@ -149,5 +140,15 @@ const ImagePickerComponent = ({ userId, onImageChange, onImagePress, className2 
     </View>
   );
 };
+
+ImagePickerComponent.propTypes = {
+  userId: PropTypes.string.isRequired,
+  onImageChange: PropTypes.func.isRequired,
+  className2: PropTypes.string,
+}
+
+ImagePickerComponent.defaultProps = {
+  className2: '',
+}
 
 export default ImagePickerComponent;

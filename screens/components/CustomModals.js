@@ -1,6 +1,7 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, Modal } from 'react-native';
+import { View, TouchableOpacity, Modal } from 'react-native';
 import AdaptiveText from './AdaptiveText';
+import PropTypes from 'prop-types';
 
 const InfoModal = ({ 
     showModal, 
@@ -73,5 +74,21 @@ const InfoModal = ({
         </Modal>
     );
 };
+
+InfoModal.propTypes = {
+    showModal: PropTypes.bool.isRequired,
+    setShowModal: PropTypes.func.isRequired,
+    type: PropTypes.oneOf(['success', 'error', 'info']),
+    title: PropTypes.string.isRequired,
+    message: PropTypes.string.isRequired,
+    details: PropTypes.object.isRequired,
+    buttonText: PropTypes.string
+};
+
+InfoModal.defaultProps = {
+    type: 'success',
+    buttonText: 'OK'
+};
+
 
 export default InfoModal; 

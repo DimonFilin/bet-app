@@ -1,6 +1,7 @@
 import React, { useRef, useState, forwardRef, useImperativeHandle } from 'react';
 import { View, Modal, StyleSheet, TouchableOpacity, Image } from 'react-native';
 import { Video } from 'expo-av';
+import PropTypes from 'prop-types';
 
 const AdPlayer = forwardRef((props, ref) => {
   const videoRef = useRef(null);
@@ -26,7 +27,7 @@ const AdPlayer = forwardRef((props, ref) => {
 
   return (
     <Modal visible={showAd} animationType="slide" presentationStyle="fullScreen">
-      <View style={styles.container}>
+      <View className="flex-1">
         <Video
           ref={videoRef}
           source={props.source}
@@ -43,12 +44,12 @@ const AdPlayer = forwardRef((props, ref) => {
           }}
         />
         <TouchableOpacity 
-          style={styles.muteButton} 
+          className="absolute bottom-5 left-5 p-[10px] bg-[rgba(0,0,0,0.5)] rounded-full"
           onPress={toggleMute}
         >
           <Image
             source={isMuted ? require('../../assets/icons/unmute.png') : require('../../assets/icons/mute.png')}
-            style={styles.muteIcon}
+            className="w-6 h-6"
           />
         </TouchableOpacity>
       </View>
@@ -56,22 +57,15 @@ const AdPlayer = forwardRef((props, ref) => {
   );
 });
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  muteButton: {
-    position: 'absolute',
-    bottom: 20,
-    left: 20,
-    padding: 10,
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    borderRadius: 25,
-  },
-  muteIcon: {
-    width: 24,
-    height: 24,
-  },
-});
+AdPlayer.displayName = 'AdPlayer';
+
+AdPlayer.propTypes = {
+  source: PropTypes.string.isRequired,
+  onAdFinished: PropTypes.func,
+}
+
+AdPlayer.defaultProps = {
+  onAdFinished: () => {},
+}
 
 export default AdPlayer;

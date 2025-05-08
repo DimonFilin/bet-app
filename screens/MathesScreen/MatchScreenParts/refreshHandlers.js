@@ -2,9 +2,7 @@ export const handleRefresh = async (
     setIsRefreshing,
     setPage,
     seamlessUpdateMatches,
-    fetchUserBets,
-    selectedGame,
-    selectedPeriod
+    fetchUserBets
 ) => {
     setIsRefreshing(true);
     setPage(1);

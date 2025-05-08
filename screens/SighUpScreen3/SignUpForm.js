@@ -1,9 +1,8 @@
 import React, { useState, useRef } from 'react';
 import { View, Text, Animated } from 'react-native';
 import BlueButton from '../components/BlueButton';
-import { validateForm } from './authSignUp3Functions';
 import { AnimatedTextInput } from '../components/AnimatedTextInput';
-import { handleFocus, handleBlur } from '../SignUpScreen1/handlers';
+import PropTypes from 'prop-types';
 
 const SignUpForm = ({ 
     formData, 
@@ -13,7 +12,7 @@ const SignUpForm = ({
     message 
 }) => {
     const [value, setValue] = useState('');
-    const [isFocused, setIsFocused] = useState(false);
+    const [, setIsFocused] = useState(false);
     const [placeholderText, setPlaceholderText] = useState('Your name');
     const labelAnim = useRef(new Animated.Value(0)).current;
 
@@ -65,6 +64,19 @@ const SignUpForm = ({
             </View>
         </View>
     );
+};
+
+SignUpForm.propTypes = {
+    formData: PropTypes.object.isRequired,
+    setFormData: PropTypes.func.isRequired,
+    handleSignup: PropTypes.func.isRequired,
+    error: PropTypes.string,
+    message: PropTypes.string,
+};
+
+SignUpForm.defaultProps = {
+    error: '',
+    message: '',
 };
 
 export default SignUpForm; 

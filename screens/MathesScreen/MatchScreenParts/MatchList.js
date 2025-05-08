@@ -6,6 +6,7 @@ import { handlePlaceBet } from './betHandlers';
 import MatchPlace from '../components/MatchPlace/MatchPlace';
 import NoMatches from '../components/NoMatches';
 import { fetchUserBets, checkForUser } from './userFunctions';
+import { MatchListPropTypes, MemoizedMatchPlacePropTypes } from './MatchList.types';
 
 const MemoizedMatchPlace = React.memo(({ match, userBets, onMatchPress, index,
     isCalculatorOpen, isSelected, onCalculatorClose, totalMatches, onPlaceBet, shouldReset }) => {
@@ -25,31 +26,18 @@ const MemoizedMatchPlace = React.memo(({ match, userBets, onMatchPress, index,
     );
 });
 
-export const MatchList = ({
-    matches,
-    userBets,
-    isCalculatorOpen,
-    selectedMatchIndex,
-    setIsCalculatorOpen,
-    setSelectedMatchIndex,
-    flatListRef,
-    isLoadingMore,
-    hasMore,
-    page,
-    fetchMatches,
-    setPage,
-    isRefreshing,
-    setIsRefreshing,
-    seamlessUpdateMatches,
-    selectedGame,
-    selectedPeriod,
-    token,
-    setMatches,
-    setHasMore,
-    user,
-    updateUser,
-    navigation,
-    setUserBets
+MemoizedMatchPlace.displayName = 'MemoizedMatchPlace';
+MemoizedMatchPlace.propTypes = MemoizedMatchPlacePropTypes;
+
+const MatchList = ({
+    matches, userBets, isCalculatorOpen, selectedMatchIndex,
+    setIsCalculatorOpen, setSelectedMatchIndex,
+    flatListRef, isLoadingMore, hasMore, page,
+    fetchMatches, setPage, isRefreshing,
+    setIsRefreshing, seamlessUpdateMatches,
+    selectedGame, selectedPeriod, token,
+    setMatches, setHasMore, user, updateUser,
+    navigation, setUserBets
 }) => {
     const renderMatchItem = React.useCallback(({ item, index }) => {
         return (
@@ -172,4 +160,8 @@ export const MatchList = ({
             scrollEnabled={!isCalculatorOpen}
         />
     );
-}; 
+};
+
+MatchList.propTypes = MatchListPropTypes;
+
+export default MatchList; 

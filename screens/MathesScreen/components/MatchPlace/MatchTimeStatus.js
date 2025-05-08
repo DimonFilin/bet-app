@@ -1,21 +1,22 @@
 import React from 'react';
-import { View, Text } from 'react-native';
-import { differenceInMinutes } from 'date-fns';
+import { View } from 'react-native';
+import { differenceInMinutes, differenceInSeconds } from 'date-fns';
 import { Ionicons } from '@expo/vector-icons';
 import AdaptiveText from '../../../components/AdaptiveText';
-
+import PropTypes from 'prop-types';
 const MatchTimeStatus = ({ match }) => {
     const matchDate = new Date(match.date);
     const now = new Date();
     const diffMinutes = differenceInMinutes(matchDate, now);
+    const diffSeconds = differenceInSeconds(matchDate, now);
     const isBefore = diffMinutes <= 0;
 
-    let timeText = '';
-    if (!isBefore) {
-        const hours = Math.floor(diffMinutes / 60);
-        const minutes = diffMinutes % 60;
-        timeText = `${hours > 0 ? `${hours}h ` : ''}${minutes}m`;
-    }
+    // let timeText = '';
+    // if (!isBefore) {
+    //     const hours = Math.floor(diffMinutes / 60);
+    //     const minutes = diffMinutes % 60;
+    //     timeText = `${hours > 0 ? `${hours}h ` : ''}${minutes}m`;
+    // }
 
     const formatTime = () => {
         if (isBefore) return '';
@@ -68,6 +69,10 @@ const MatchTimeStatus = ({ match }) => {
             </View>
         </View>
     );
+};
+
+MatchTimeStatus.propTypes = {
+    match: PropTypes.object.isRequired,
 };
 
 export default MatchTimeStatus; 

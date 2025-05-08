@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { View, Text } from 'react-native';
+import { View, } from 'react-native';
 import Animated, {
     useAnimatedStyle,
     useSharedValue,
@@ -12,7 +12,7 @@ import Header from './components/Header';
 import BottomNav from './components/BottomNav';
 import AdaptiveText from './components/AdaptiveText';
 
-const InProgressScreen = ({ navigation, route }) => {
+const InProgressScreen = () => {
     const progress = useSharedValue(0.4);
 
     useEffect(() => {

@@ -1,8 +1,10 @@
+import React from 'react';
 import { Modal, View } from 'react-native';
 import { Text, Button } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
+import PropTypes from 'prop-types';
 
-export default function CustomModal({ showModal, setShowModal, successBet }) {
+function CustomModal({ showModal, setShowModal, successBet }) {
     const navigation = useNavigation();
     return (
         <Modal
@@ -49,3 +51,15 @@ export default function CustomModal({ showModal, setShowModal, successBet }) {
         </Modal>
     );
 };
+
+CustomModal.propTypes = {
+    showModal: PropTypes.bool.isRequired,
+    setShowModal: PropTypes.func.isRequired,
+    successBet: PropTypes.object.isRequired,
+};
+
+CustomModal.defaultProps = {
+    successBet: {},
+};
+
+export default CustomModal;

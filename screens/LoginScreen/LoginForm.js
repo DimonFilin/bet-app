@@ -1,9 +1,9 @@
 import React, { useState, useRef } from 'react';
-import { View, Text, Pressable, TouchableOpacity, Animated } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { View, TouchableOpacity, Animated } from 'react-native';
 import BlueButton from '../components/BlueButton';
 import { AnimatedTextInput } from '../components/AnimatedTextInput';
 import AdaptiveText from '../components/AdaptiveText';
+import PropTypes from 'prop-types';
 
 const LoginForm = ({
     formData, setFormData,
@@ -11,7 +11,7 @@ const LoginForm = ({
     onSignup, navigation
 }) => {
     const [value, setValue] = useState('');
-    const [isFocused, setIsFocused] = useState(false);
+    const [, setIsFocused] = useState(false);
     const [placeholderText, setPlaceholderText] = useState('Your password');
     const [showPassword, setShowPassword] = useState(false);
     const labelAnim = useRef(new Animated.Value(0)).current;
@@ -82,4 +82,13 @@ const LoginForm = ({
     );
 };
 
+LoginForm.propTypes = {
+    formData: PropTypes.object.isRequired,
+    setFormData: PropTypes.func.isRequired,
+    error: PropTypes.string.isRequired,
+    setError: PropTypes.func.isRequired,
+    isLoading: PropTypes.bool.isRequired,
+    onSignup: PropTypes.func.isRequired,
+    navigation: PropTypes.object.isRequired,
+}
 export default LoginForm; 

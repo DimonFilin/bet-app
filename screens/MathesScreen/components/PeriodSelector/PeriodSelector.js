@@ -1,8 +1,11 @@
 import React from 'react';
 import { View, TouchableOpacity, Dimensions } from 'react-native';
 import AdaptiveText from '../../../components/AdaptiveText';
-const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
+import PropTypes from 'prop-types';
+
 const PeriodSelector = ({ selectedPeriod, onSelectPeriod }) => {
+    const { height: screenHeight } = Dimensions.get('window');
+
     const periods = [
         { id: 'today', label: 'Today' },
         { id: 'tomorrow', label: 'Tomorrow' },
@@ -42,4 +45,8 @@ const PeriodSelector = ({ selectedPeriod, onSelectPeriod }) => {
     );
 };
 
+PeriodSelector.propTypes = {
+    selectedPeriod: PropTypes.number.isRequired,
+    onSelectPeriod: PropTypes.func.isRequired
+}
 export default PeriodSelector; 

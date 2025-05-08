@@ -1,4 +1,4 @@
-import { View, Image, StatusBar, KeyboardAvoidingView, Platform, Animated} from 'react-native';
+import { View, Image, StatusBar, KeyboardAvoidingView, Platform} from 'react-native';
 import React, { useState, useEffect } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';

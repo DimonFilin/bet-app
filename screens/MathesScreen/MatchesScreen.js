@@ -1,6 +1,6 @@
 import { useAuth } from '../../dataConnection/AuthContext';
 import { View, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
-import { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Header from '../components/Header';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
@@ -10,7 +10,6 @@ import {
     checkForUser, fetchUserBets, preloadGameImages, initialLoad,
     fetchMatches, seamlessUpdateMatches, GameList, MatchList
 } from './MatchScreenParts';
-import { useNotification } from '../../contexts/NotificationContext';
 import AdaptiveText from '../components/AdaptiveText';
 
 export default function MatchesScreen() {
@@ -33,7 +32,6 @@ export default function MatchesScreen() {
     const [isCalculatorOpen, setIsCalculatorOpen] = useState(false);
     const [selectedMatchIndex, setSelectedMatchIndex] = useState(null);
     const [isInitialLoading, setIsInitialLoading] = useState(true);
-    const { showNotification } = useNotification();
 
     useEffect(() => {
         checkForUser(user, updateUser);

@@ -1,13 +1,13 @@
 import React from 'react';
 import { Animated, Dimensions } from 'react-native';
-
-const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
+import PropTypes from 'prop-types';
 
 const getRandomNumber = (min, max) => {
     return Math.random() * (max - min) + min;
 };
 
 export const AnimatedCoin = ({ startPosition, onAnimationEnd }) => {
+    const { width: SCREEN_WIDTH } = Dimensions.get('window');
     const translateX = new Animated.Value(0);
     const translateY = new Animated.Value(0);
     const rotate = new Animated.Value(0);
@@ -62,10 +62,12 @@ export const AnimatedCoin = ({ startPosition, onAnimationEnd }) => {
                 transform: [
                     { translateX },
                     { translateY },
-                    { rotate: rotate.interpolate({
-                        inputRange: [0, 1],
-                        outputRange: ['0deg', '360deg'],
-                    })},
+                    {
+                        rotate: rotate.interpolate({
+                            inputRange: [0, 1],
+                            outputRange: ['0deg', '360deg'],
+                        })
+                    },
                     { scale },
                 ],
             }]}
@@ -74,6 +76,7 @@ export const AnimatedCoin = ({ startPosition, onAnimationEnd }) => {
 };
 
 export const createCoins = (count) => {
+    const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
     return Array(count).fill(0).map((_, index) => ({
         id: index,
         startPosition: {
@@ -81,4 +84,14 @@ export const createCoins = (count) => {
             top: SCREEN_HEIGHT / 2 - 18,
         },
     }));
+};
+
+AnimatedCoin.propTypes = {
+    startPosition: PropTypes.object.isRequired,
+    onAnimationEnd: PropTypes.func.isRequired,
+};
+
+
+createCoins.propTypes = {
+    count: PropTypes.number.isRequired,
 };

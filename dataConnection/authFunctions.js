@@ -39,10 +39,7 @@ export const checkEmail = async (email) => {
         }
 
         const data = await response.json();
-        console.log("checkEmail2");
-        console.log(data);
-        console.log(response);
-        return { response, data };
+        return data;
     } catch (error) {
         console.error('Error checking email:', error);
         throw error;
@@ -100,11 +97,7 @@ export const handleSignup = async (formData, setError, setMessage, setIsLoading,
     if (validateEmail(formData.email, setError)) {
         try {
             setIsLoading(true);
-            console.log("checkEmail");
-            console.log(formData.email);
-            console.log("API_URL");
-            console.log(API_URL);
-            const { response, data } = await checkEmail(formData.email);
+            const data = await checkEmail(formData.email);
 
             switch (data.status) {
                 case 'available':
@@ -172,7 +165,7 @@ export const handleSignup2 = async (formData, confirmPassword, setError, setConf
     }
 
     try {
-        const response = await createUser(formData.email, formData.password);
+        await createUser(formData.email, formData.password);
         const response2 = await checkForUser(formData.email, formData.password);
         const data = await response2.json();
         

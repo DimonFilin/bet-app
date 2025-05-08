@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { View, SafeAreaView, Text, Image, TouchableOpacity, Modal } from 'react-native';
+import { View, SafeAreaView, Image, TouchableOpacity, Modal } from 'react-native';
 import { useAuth } from '../../dataConnection/AuthContext';
 import { useNavigation } from '@react-navigation/native';
 import Header from '../components/Header';
@@ -19,7 +19,7 @@ const EditAccountScreen = () => {
   const [loading, setLoading] = useState(false);
   const [tempImageUri, setTempImageUri] = useState(null);
   const [isImageModalVisible, setIsImageModalVisible] = useState(false);
-  const [isFocused, setIsFocused] = useState(false);
+  const [, setIsFocused] = useState(false);
   const [placeholderText, setPlaceholderText] = useState('');
   const labelAnim = useRef(new Animated.Value(0)).current;
 

@@ -16,7 +16,7 @@ export default function SignUpScreen2() {
         password: ''
     });
     const [error, setError] = useState('');
-    const [message, setMessage] = useState('');
+    const [message, ] = useState('');
     const [value, setValue] = useState('');
     const [isFocused, setIsFocused] = useState(false);
     const [isConfirmFocused, setIsConfirmFocused] = useState(false);

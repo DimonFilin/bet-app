@@ -1,6 +1,7 @@
 import React from 'react';
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
 import AdaptiveText from '../../../components/AdaptiveText';
+import PropTypes from 'prop-types';
 
 const BetHeader = ({ bet, status }) => {
     return (
@@ -16,5 +17,12 @@ const BetHeader = ({ bet, status }) => {
         </View>
     );
 };
+
+BetHeader.propTypes = {
+    bet: PropTypes.object.with({
+        match: PropTypes.object.isRequired,
+    }).isRequired,
+    status: PropTypes.string.isRequired,
+}
 
 export default BetHeader; 

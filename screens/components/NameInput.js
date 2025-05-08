@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { TextInput, Animated, Text, View } from 'react-native';
+import PropTypes from 'prop-types';
 
 const NameInput = ({ value, onChangeText, error, baseValue = 'Your name'}) => {
   const [isFocused, setIsFocused] = useState(false);
@@ -82,4 +83,17 @@ const NameInput = ({ value, onChangeText, error, baseValue = 'Your name'}) => {
   );
 };
 
+NameInput.propTypes = {
+  value: PropTypes.string.isRequired,
+  onChangeText: PropTypes.func.isRequired,
+  error: PropTypes.string,
+  baseValue: PropTypes.string
+};
+
+NameInput.defaultProps = {
+  baseValue: 'Your name',
+  error: null
+};
+
 export default NameInput; 
+

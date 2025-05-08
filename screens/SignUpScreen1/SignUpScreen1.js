@@ -3,13 +3,13 @@ import React, { useState, useEffect, useRef } from 'react'
 import { useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient'; 
 import { useAuth } from '../../dataConnection/AuthContext';
-import { checkAuth, handleSignup } from '../../dataConnection/authFunctions';
+import { handleSignup } from '../../dataConnection/authFunctions';
 import { SignUpForm } from './SignUpForm';
 import { LoadingOverlay } from '../components/LoadingOverlay';
 
 export default function SignUpScreen1() {
     const navigation = useNavigation();
-    const { isAuthenticated, loadStoredData, user, login } = useAuth();
+    const { isAuthenticated } = useAuth();
     const [formData, setFormData] = useState({
         email: ''
     });

@@ -1,6 +1,7 @@
 import React from 'react';
-import { View, Text, ActivityIndicator, Modal } from 'react-native';
+import { View, ActivityIndicator, Modal } from 'react-native';
 import AdaptiveText from './AdaptiveText';
+import PropTypes from 'prop-types';
 
 export const LoadingOverlay = ({ visible }) => {
     if (!visible) return null;
@@ -20,3 +21,11 @@ export const LoadingOverlay = ({ visible }) => {
         </Modal>
     );
 }; 
+
+LoadingOverlay.propTypes = {
+    visible: PropTypes.bool.isRequired,
+};
+
+LoadingOverlay.defaultProps = {
+    visible: false
+};

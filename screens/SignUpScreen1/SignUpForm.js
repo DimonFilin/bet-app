@@ -3,10 +3,10 @@ import { View, Text } from 'react-native';
 import BlueButton from '../components/BlueButton';
 import { handleFocus, handleBlur } from './handlers';
 import { AnimatedTextInput } from '../components/AnimatedTextInput';
-
+import PropTypes from 'prop-types';
 export const SignUpForm = ({
     value, setValue, formData, setFormData, error, setError,
-    isFocused, setIsFocused, placeholderText, setPlaceholderText, labelAnim,
+    setIsFocused, placeholderText, setPlaceholderText, labelAnim,
     handleSignup, message, isLoading
 }) => {
     return (
@@ -40,3 +40,24 @@ export const SignUpForm = ({
         </View>
     );
 }; 
+
+SignUpForm.propTypes = {
+    value: PropTypes.string.isRequired,
+    setValue: PropTypes.func.isRequired,
+    formData: PropTypes.object.isRequired,
+    setFormData: PropTypes.func.isRequired,
+    error: PropTypes.string,
+    setError: PropTypes.func.isRequired,
+    setIsFocused: PropTypes.func.isRequired,
+    placeholderText: PropTypes.string.isRequired,
+    setPlaceholderText: PropTypes.func.isRequired,
+    labelAnim: PropTypes.object.isRequired,
+    handleSignup: PropTypes.func.isRequired,
+    message: PropTypes.string,
+    isLoading: PropTypes.bool.isRequired,
+};
+
+SignUpForm.defaultProps = {
+    error: '',
+    message: '',
+};

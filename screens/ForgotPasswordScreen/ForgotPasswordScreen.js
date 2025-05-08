@@ -1,4 +1,4 @@
-import { View, Text, StatusBar, KeyboardAvoidingView, Platform, Image } from 'react-native'
+import { View, StatusBar, Image } from 'react-native'
 import React, { useState } from 'react'
 import { useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -11,7 +11,7 @@ export default function ForgotPasswordScreen() {
     const [formData, setFormData] = useState({
         email: ''
     });
-    const [message, setMessage] = useState('');
+    const [message,] = useState('');
 
     return (
         <LinearGradient

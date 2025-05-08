@@ -1,20 +1,17 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, TouchableOpacity, Dimensions, Modal, ActivityIndicator } from 'react-native';
+import { View, TouchableOpacity, Dimensions, Modal, ActivityIndicator } from 'react-native';
 import { NumberButton, CalculatorButton } from './CalculatorButton';
 import AdaptiveText from '../../../../components/AdaptiveText';
-
-const { width: screenWidth } = Dimensions.get('window');
-const singleButtonWidthNumber = screenWidth * 0.088;
+import PropTypes from 'prop-types';
 
 const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
+    const { width: screenWidth } = Dimensions.get('window');
+    const singleButtonWidthNumber = screenWidth * 0.088;
     const [betAmount, setBetAmount] = useState(10);
     const [internalSelectedTeam, setInternalSelectedTeam] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
 
     useEffect(() => {
-        if (match.id) {
-        }
-
         if (selectedTeam) {
             setInternalSelectedTeam(selectedTeam);
         } else {
@@ -130,7 +127,7 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
             <View className="relative">
                 <View className="flex-row flex-wrap justify-between mb-2">
                     {[1, 2, 3, 4, 5, 6].map((number) => (
-                        <NumberButton key={number} number={number} onPress={handleNumberPress} width={singleButtonWidthNumber} height={singleButtonWidthNumber}  />
+                        <NumberButton key={number} number={number} onPress={handleNumberPress} width={singleButtonWidthNumber} height={singleButtonWidthNumber} />
                     ))}
                     <View className='w-[29%] h-10' />
 
@@ -150,5 +147,16 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
         </View>
     );
 }
+
+BetCalculator.propTypes = {
+    match: PropTypes.object.isRequired,
+    onCancel: PropTypes.func.isRequired,
+    onPlaceBet: PropTypes.func.isRequired,
+    selectedTeam: PropTypes.number,
+};
+
+BetCalculator.defaultProps = {
+    selectedTeam: null,
+};
 
 export default BetCalculator; 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, StyleSheet, Platform, Dimensions } from 'react-native';
+import { View, Platform, Dimensions } from 'react-native';
 import { useNetworkStatus } from '../../hooks/useNetworkStatus';
 import { Button } from 'react-native-paper';
 import AdaptiveText from './AdaptiveText';
@@ -17,9 +17,9 @@ export const NetworkStatus = () => {
     return (
       <View
         className="absolute top-0 left-0 right-0 bg-[#ff4444] items-center z-[1000]"
-        style={
-          padding = screenWidth * 0.024
-        }>
+        style={{
+          padding: screenWidth * 0.024
+        }}>
         <AdaptiveText size="base" className2="text-white">No internet connection</AdaptiveText>
         <Button
           mode="contained"

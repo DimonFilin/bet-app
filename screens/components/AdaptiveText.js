@@ -1,5 +1,6 @@
 import React from 'react';
 import { Text } from 'react-native';
+import PropTypes from 'prop-types';
 
 const sizeMap = {
   xs: 'text-xs sm:text-sm md:text-xl',
@@ -20,8 +21,8 @@ const sizeMap = {
 const AdaptiveText = ({ 
   children, 
   className2, 
-  size = 'base', 
-  responsive = true,
+  size, 
+  responsive,
 }) => {
   const sizeClasses = responsive ? sizeMap[size] : `text-${size}`;
   return (
@@ -29,6 +30,19 @@ const AdaptiveText = ({
       {children}
     </Text>
   );
+};
+
+AdaptiveText.propTypes = {
+  children: PropTypes.node.isRequired,
+  className2: PropTypes.string,
+  size: PropTypes.string,
+  responsive: PropTypes.bool,
+};
+
+AdaptiveText.defaultProps = {
+  className2: '',
+  size: 'base',
+  responsive: true,
 };
 
 export default AdaptiveText;

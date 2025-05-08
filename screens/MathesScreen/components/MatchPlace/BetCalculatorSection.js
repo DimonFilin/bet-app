@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Animated } from 'react-native';
 import BetCalculator from './BetCalculator/BetCalculator';
+import PropTypes from 'prop-types';
 
 const BetCalculatorSection = ({ 
     isExpanded, 
@@ -48,6 +49,23 @@ const BetCalculatorSection = ({
             )}
         </Animated.View>
     );
+};
+
+BetCalculatorSection.propTypes = {
+    isExpanded: PropTypes.bool.isRequired,
+    match: PropTypes.object.isRequired,
+    selectedTeam: PropTypes.number,
+    onCancel: PropTypes.func.isRequired,
+    onPlaceBet: PropTypes.func.isRequired,
+    calculatorOpacity: PropTypes.number.isRequired,
+    calculatorTranslateY: PropTypes.number.isRequired,
+    calculatorScale: PropTypes.number.isRequired,
+    shouldReset: PropTypes.bool,
+};
+
+BetCalculatorSection.defaultProps = {
+    shouldReset: false,
+    selectedTeam: null,
 };
 
 export default BetCalculatorSection;

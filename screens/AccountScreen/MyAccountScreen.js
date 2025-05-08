@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, SafeAreaView, Text, Modal, TouchableOpacity, Image } from 'react-native';
+import { View, SafeAreaView, Modal, TouchableOpacity, Image } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useAuth } from '../../dataConnection/AuthContext';
 import UserProfile from './MyAccount/UserProfile';

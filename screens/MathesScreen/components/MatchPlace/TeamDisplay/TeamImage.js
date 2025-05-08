@@ -1,5 +1,7 @@
 import React from 'react';
 import { View, Image } from 'react-native';
+import PropTypes from 'prop-types';
+
 const TeamImage = ({
     imageUrl,
     isDefaultImage,
@@ -32,6 +34,13 @@ const TeamImage = ({
             />
         </View>
     );
+};
+
+TeamImage.propTypes = {
+    imageUrl: PropTypes.string.isRequired,
+    isDefaultImage: PropTypes.bool.isRequired,
+    isRight: PropTypes.bool.isRequired,
+    width: PropTypes.number.isRequired,
 };
 
 export default TeamImage; 

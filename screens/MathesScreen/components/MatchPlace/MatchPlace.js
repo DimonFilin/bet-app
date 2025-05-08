@@ -5,10 +5,11 @@ import MatchTimeStatus from './MatchTimeStatus';
 import MatchHeader from './MatchHeader';
 import TeamsSection from './TeamsSection';
 import { useMatchAnimation } from './useMatchAnimation';
-
-const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
+import PropTypes from 'prop-types';
 
 const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, isSelected, onCalculatorClose, totalMatches, onPlaceBet }) => {
+const { height: screenHeight } = Dimensions.get('window');
+
     const [selectedTeam, setSelectedTeam] = useState(null);
     const { isExpanded, setIsExpanded, getAnimationStyles } = useMatchAnimation(isSelected, isCalculatorOpen);
 
@@ -48,14 +49,7 @@ const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, is
     const isSecondLastMatch = index === totalMatches - 2;
 
     const animationStyles = getAnimationStyles(isLastMatch, isSecondLastMatch);
-
-    // const getBorderColor = () => {
-    //     if (match.status === 'running') return 'border-yellow-100 border-2';
-    //     if (match.status === 'finished') return 'border-green-900 border-2';
-    //     if (match.status !== 'not_started') return 'border-red-400 border-2';
-    //     return 'border-gray-600 border';
-    // };
-
+    
     return (
         <Animated.View style={{ transform: [{ translateY: animationStyles.translateY }] }}>
             <TouchableOpacity onPress={handlePress} className="mb-3">
@@ -65,7 +59,6 @@ const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, is
                         hasBetOnTeamA={hasBetOnTeamA}
                         hasBetOnTeamB={hasBetOnTeamB}
                     />
-
                     <TeamsSection
                         match={match}
                         hasBetOnTeamA={hasBetOnTeamA}
@@ -75,7 +68,6 @@ const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, is
                         isSelected={isSelected}
                         onTeamSelect={handleTeamSelect}
                     />
-
                     <BetCalculatorSection
                         isExpanded={isExpanded}
                         match={match}
@@ -87,7 +79,6 @@ const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, is
                         calculatorScale={animationStyles.calculatorScale}
                         shouldReset={isCalculatorOpen && !isSelected}
                     />
-
                     <MatchTimeStatus match={match} />
                 </View>
             </TouchableOpacity>
@@ -98,5 +89,22 @@ const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, is
         </Animated.View>
     );
 };
+
+MatchPlace.propTypes = {
+    match: PropTypes.object.isRequired,
+    userBets: PropTypes.array,
+    onMatchPress: PropTypes.func.isRequired,
+    index: PropTypes.number.isRequired,
+    isCalculatorOpen: PropTypes.bool.isRequired,
+    isSelected: PropTypes.bool.isRequired,
+    onCalculatorClose: PropTypes.func.isRequired,
+    totalMatches: PropTypes.number.isRequired,
+    onPlaceBet: PropTypes.func.isRequired,
+};
+
+MatchPlace.defaultProps = {
+    userBets: [],
+};
+
 
 export default MatchPlace;

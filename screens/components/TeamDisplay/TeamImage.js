@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Image } from 'react-native';
-import defaultTeamImage from '../../../assets/icons/game.png';
+import PropTypes from 'prop-types';
 
 const TeamImage = ({ 
     imageUrl, 
@@ -34,6 +34,21 @@ const TeamImage = ({
             />
         </View>
     );
+};
+
+TeamImage.propTypes = {
+    imageUrl: PropTypes.oneOfType([
+        PropTypes.string,
+        PropTypes.object
+    ]).isRequired,
+    isDefaultImage: PropTypes.bool,
+    isRight: PropTypes.bool,
+    width: PropTypes.number.isRequired
+};
+
+TeamImage.defaultProps = {
+    isDefaultImage: false,
+    isRight: false
 };
 
 export default TeamImage; 

@@ -1,6 +1,6 @@
 import { useAuth } from '../../dataConnection/AuthContext';
 import { View } from 'react-native';
-import { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { api } from '../../dataConnection/apiRequests';
 import Header from '../components/Header';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -88,6 +88,8 @@ export default function BetsScreen() {
                 <BetsList
                     bets={bets}
                     isLoading={isLoading}
+                    setIsLoading={setIsLoading}
+                    loadPage={loadPage}
                     isRefreshing={isRefreshing}
                     currentPage={currentPage}
                     totalPages={totalPages}

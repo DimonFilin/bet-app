@@ -1,15 +1,15 @@
-import { View, Text, TouchableOpacity, Image, Dimensions } from 'react-native';
-import { Platform, StatusBar } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import React, { View, TouchableOpacity, Image, Dimensions, Platform, StatusBar } from 'react-native';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { useAuth } from '../../dataConnection/AuthContext';
 import { useEffect, useState, useCallback } from 'react';
-import { useFocusEffect } from '@react-navigation/native';
 import { API_URL } from '@env';
 import moneyImage from '../../assets/icons/money.png';
 import AdaptiveText from './AdaptiveText';
+import PropTypes from 'prop-types';
 
-const { width: screenWidth , height: screenHeight } = Dimensions.get('window');
-export default function Header({ title = "no title", showBackButton = false }) {
+const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
+
+export default function Header({ title, showBackButton }) {
     const statusBarHeight = Platform.OS === 'android' ? StatusBar.currentHeight : 0;
     const navigation = useNavigation();
     const { user, updateUser } = useAuth();
@@ -22,8 +22,6 @@ export default function Header({ title = "no title", showBackButton = false }) {
             navigation.navigate('Matches');
         }
     };
-
-    
 
     const checkForUser = async () => {
         try {
@@ -93,3 +91,13 @@ export default function Header({ title = "no title", showBackButton = false }) {
         </View>
     );
 }
+
+Header.propTypes = {
+    title: PropTypes.string,
+    showBackButton: PropTypes.bool,
+};
+
+Header.defaultProps = {
+    title: '',
+    showBackButton: false,
+};

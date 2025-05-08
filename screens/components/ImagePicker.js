@@ -11,7 +11,7 @@ export default function ImagePickerNew() {
     const { user } = useAuth();
     const [loading, setLoading] = useState(false);
     const [imageUri, setImageUri] = useState(null);
-    const [imageExists, setImageExists] = useState(false);
+    const [, setImageExists] = useState(false);
 
     useEffect(() => {
         const getUserId = async () => {

@@ -1,7 +1,7 @@
 import React from 'react';
-import { View, Text } from 'react-native';
-import { format } from 'date-fns';
+import { View } from 'react-native';
 import AdaptiveText from '../../../components/AdaptiveText';
+import PropTypes from 'prop-types';
 
 const BetFooter = ({ bet }) => {
     const formatDate = (dateString) => {
@@ -55,5 +55,13 @@ const BetFooter = ({ bet }) => {
         </View>
     );
 };
+
+BetFooter.propTypes = {
+    bet: PropTypes.object.with({
+        match: PropTypes.object.isRequired,
+        sum: PropTypes.number.isRequired,
+        status: PropTypes.string.isRequired,
+    }).isRequired,
+}
 
 export default BetFooter; 

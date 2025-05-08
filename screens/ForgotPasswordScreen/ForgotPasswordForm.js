@@ -1,21 +1,18 @@
 import React, { useState, useRef } from 'react';
-import { View, Text, Animated, TextInput, Pressable, ActivityIndicator, TouchableOpacity } from 'react-native';
-import { validateEmail, handleResetPassword } from './authForgotPasswordFunctions';
-import AdaptiveText from '../components/AdaptiveText';
+import { View, Animated, Pressable, ActivityIndicator, TouchableOpacity } from 'react-native';
+import { handleResetPassword } from './authForgotPasswordFunctions';
 import { AnimatedTextInput } from '../components/AnimatedTextInput';
+import PropTypes from 'prop-types';
+import AdaptiveText from '../components/AdaptiveText';
 
 const ForgotPasswordForm = ({
-    formData,
-    setFormData,
-    error,
-    setError,
-    successMessage,
-    setSuccessMessage,
-    message,
-    navigation
+    formData, setFormData,
+    error, setError,
+    successMessage, setSuccessMessage,
+    message, navigation
 }) => {
     const [isFocused, setIsFocused] = useState(false);
-    const [placeholderText, setPlaceholderText] = useState('Your email');
+    const [, setPlaceholderText] = useState('Your email');
     const [isLoading, setIsLoading] = useState(false);
     const labelAnim = useRef(new Animated.Value(0)).current;
 
@@ -40,16 +37,6 @@ const ForgotPasswordForm = ({
         }
         setIsFocused(false);
     };
-
-    const labelTop = labelAnim.interpolate({
-        inputRange: [0, 1],
-        outputRange: [18, -8],
-    });
-
-    const labelFontSize = labelAnim.interpolate({
-        inputRange: [0, 1],
-        outputRange: [16, 12],
-    });
 
     return (
         <View className="justify-between flex-1 w-full mx-4">
@@ -98,10 +85,21 @@ const ForgotPasswordForm = ({
                 </TouchableOpacity>
             </View>
             <View className='w-[60%]'>
-                <Text className="text-center textSize-sm b-8 text-theme-primary">{message}</Text>
+                <AdaptiveText size="sm" className="text-center text-theme-primary">{message}</AdaptiveText>
             </View>
         </View>
     );
 };
+
+ForgotPasswordForm.propTypes = {
+    formData: PropTypes.object.isRequired,
+    setFormData: PropTypes.func.isRequired,
+    error: PropTypes.string.isRequired,
+    setError: PropTypes.func.isRequired,
+    successMessage: PropTypes.string.isRequired,
+    setSuccessMessage: PropTypes.func.isRequired,
+    message: PropTypes.string.isRequired,
+    navigation: PropTypes.object.isRequired,
+}
 
 export default ForgotPasswordForm; 

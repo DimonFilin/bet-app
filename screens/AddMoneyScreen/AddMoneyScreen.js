@@ -1,6 +1,6 @@
 import AdPlayer from './AdPlayer';
 import React, { useState, useRef } from 'react';
-import { View, Text, Image, ActivityIndicator } from 'react-native';
+import { View, Image, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../components/Header';
 import BottomNav from '../components/BottomNav';

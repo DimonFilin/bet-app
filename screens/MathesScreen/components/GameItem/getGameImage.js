@@ -1,6 +1,6 @@
-export default getGameImage = async (slug, gameImagesCache, defaultGameImage, setGameImagesCache) => {
+const getGameImage = async (slug, gameImagesCache, defaultGameImage, setGameImagesCache) => {
     if (gameImagesCache[slug] && gameImagesCache[slug] !== defaultGameImage) {
-         gameImagesCache[slug];
+         return gameImagesCache[slug];
      }
 
      try {
@@ -38,3 +38,5 @@ export default getGameImage = async (slug, gameImagesCache, defaultGameImage, se
          return defaultGameImage;
      }
  };
+
+export default getGameImage;

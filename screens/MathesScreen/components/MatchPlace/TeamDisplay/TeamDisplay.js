@@ -4,6 +4,7 @@ import defaultTeamImage from '../../../../../assets/icons/game.png';
 import { loadCache } from './teamImageCache';
 import { fetchTeamImage } from './teamImageService';
 import TeamImage from './TeamImage';
+import PropTypes from 'prop-types';
 const { width: screenWidth } = Dimensions.get('window');
 
 const TeamDisplay = ({
@@ -14,14 +15,13 @@ const TeamDisplay = ({
     isSelected,
     isCalculatorOpen,
     onTeamSelect,
-    showBorder = true,
-
-    containerClassName = '',
-    textClassName = ''
+    showBorder,
+    containerClassName,
+    textClassName
 }) => {
     const [teamImage, setTeamImage] = useState(defaultTeamImage);
     const [isDefaultImage, setIsDefaultImage] = useState(true);
-    const [isCustomImage, setIsCustomImage] = useState(false);
+    const [, setIsCustomImage] = useState(false);
 
     useEffect(() => {
         loadCache();
@@ -107,6 +107,25 @@ const TeamDisplay = ({
             )}
         </View>
     );
+};
+
+TeamDisplay.propTypes = {
+    teamId: PropTypes.number.isRequired,
+    teamName: PropTypes.string.isRequired,
+    hasBet: PropTypes.bool.isRequired,
+    isLeft: PropTypes.bool.isRequired,
+    isSelected: PropTypes.bool.isRequired,
+    isCalculatorOpen: PropTypes.bool.isRequired,
+    onTeamSelect: PropTypes.func.isRequired,
+    showBorder: PropTypes.bool,
+    containerClassName: PropTypes.string,
+    textClassName: PropTypes.string,
+};
+
+TeamDisplay.defaultProps = {
+    showBorder: true,
+    containerClassName: '',
+    textClassName: ''
 };
 
 export default TeamDisplay; 

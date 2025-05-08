@@ -1,5 +1,7 @@
 import { View, Text, TouchableOpacity } from 'react-native';
 import { format } from 'date-fns';
+import React from 'react';
+import PropTypes from 'prop-types';
 
 const getTeamName = (match, teamNumber) => {
     return teamNumber === 1 ? match.teamA : match.teamB;
@@ -80,5 +82,15 @@ const BetItem = ({ item, matches, onMatchPress }) => {
         </TouchableOpacity>
     );
 };
+
+BetItem.propTypes = {
+    item: PropTypes.object.with({
+        matchId: PropTypes.string.isRequired,
+        team: PropTypes.number.isRequired,
+        sum: PropTypes.number.isRequired,
+    }).isRequired,
+    matches: PropTypes.object.isRequired,
+    onMatchPress: PropTypes.func.isRequired,
+}
 
 export default BetItem;

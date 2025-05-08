@@ -18,6 +18,7 @@
     "expo-screen-orientation": "~8.0.4",
     "expo-status-bar": "~2.0.0",
     "nativewind": "^2.0.11",
+    "prop-types": "^15.8.1",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "react-native": "^0.76.7",
@@ -37,11 +38,16 @@
   },
   "devDependencies": {
     "@babel/core": "^7.19.3",
+    "@eslint/js": "^9.26.0",
+    "@react-native-community/eslint-config": "^3.2.0",
+    "eslint": "^8.57.1",
+    "eslint-plugin-react": "^7.37.5",
+    "globals": "^16.0.0",
     "tailwindcss": "^3.3.2",
     "typescript": "^5.3.3"
   },
   "name": "mobile-bet-api",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "scripts": {
     "start": "expo start",

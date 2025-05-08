@@ -1,6 +1,7 @@
 import React from 'react';
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
 import AdaptiveText from '../../../components/AdaptiveText';
+import PropTypes from 'prop-types';
 
 const MatchHeader = ({ match, hasBetOnTeamA, hasBetOnTeamB }) => {
     return (
@@ -20,6 +21,12 @@ const MatchHeader = ({ match, hasBetOnTeamA, hasBetOnTeamB }) => {
             </View>
         </>
     );
+};
+
+MatchHeader.propTypes = {
+    match: PropTypes.object.isRequired,
+    hasBetOnTeamA: PropTypes.bool.isRequired,
+    hasBetOnTeamB: PropTypes.bool.isRequired,
 };
 
 export default MatchHeader; 

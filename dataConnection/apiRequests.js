@@ -1,5 +1,3 @@
-import { useAuth } from './AuthContext';
-import axios from 'axios';
 import { API_URL } from '@env';
 import NetInfo from '@react-native-community/netinfo';
 

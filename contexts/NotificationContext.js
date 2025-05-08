@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useCallback } from 'react';
 import { View } from 'react-native';
+import PropTypes from 'prop-types';
 import Notification from '../screens/components/Notification';
 
 const NotificationContext = createContext();
@@ -39,6 +40,10 @@ export const NotificationProvider = ({ children }) => {
             </View>
         </NotificationContext.Provider>
     );
+};
+
+NotificationProvider.propTypes = {
+    children: PropTypes.node.isRequired
 };
 
 export const showNotification = (params) => {

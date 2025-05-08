@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { View, Image, TouchableOpacity, Modal } from 'react-native';
-import { Icon } from 'react-native-elements';
+import { View, Image, TouchableOpacity} from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { api } from '../../dataConnection/apiRequests';
 import ImagePickerModal from '../AccountScreen/MyAccount/ImagePickerComponent';
+import PropTypes from 'prop-types';
 
 const ImagePickerComponent = ({ userId, onImageChange}) => {
   const [currentImageUri, setCurrentImageUri] = useState(null);
   const [tempImageUri, setTempImageUri] = useState(null);
-  const [imageExists, setImageExists] = useState(false);
+  const [, setImageExists] = useState(false);
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [imageTimestamp, setImageTimestamp] = useState(Date.now());
 
@@ -107,4 +107,11 @@ const ImagePickerComponent = ({ userId, onImageChange}) => {
   );
 };
 
+ImagePickerComponent.propTypes = {
+  userId: PropTypes.number.isRequired,
+  onImageChange: PropTypes.func.isRequired
+};
+
 export default ImagePickerComponent;
+
+

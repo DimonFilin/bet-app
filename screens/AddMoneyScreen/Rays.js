@@ -1,8 +1,9 @@
 import Svg, { Path } from 'react-native-svg';
 import React, { useEffect, useRef } from 'react';
 import { View, StyleSheet, Animated, Easing } from 'react-native';
+import PropTypes from 'prop-types';
 
-const Rays = ({ width = 200, height = 200 }) => {
+const Rays = ({ width, height }) => {
   const spinValue = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
@@ -76,5 +77,15 @@ const styles = StyleSheet.create({
     height: '100%',
   },
 });
+
+Rays.propTypes = {
+  width: PropTypes.number,
+  height: PropTypes.number,
+}
+
+Rays.defaultProps = {
+  width: 200,
+  height: 200,
+}
 
 export default Rays;

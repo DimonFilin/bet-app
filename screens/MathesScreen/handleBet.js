@@ -1,7 +1,7 @@
 import { api } from '../../dataConnection/apiRequests';
 import { showNotification } from '../../contexts/NotificationContext';
 
-export const handleBet = async (betAmount, selectedTeam, user, token, matchId, updateUser, setShowModalError, showModalSuccess, match) => {
+export const handleBet = async (betAmount, selectedTeam, user, token, matchId, updateUser) => {
     const amount = parseFloat(betAmount);   
     if (!selectedTeam) {
         showNotification({
@@ -60,8 +60,7 @@ export const handleBet = async (betAmount, selectedTeam, user, token, matchId, u
         const newBalance = user.money - amount;
         updateUser({ money: newBalance });
         
-        const teamName = selectedTeam === 1 ? match.teamA : match.teamB;
-        showNotification({
+         showNotification({
             title: 'Success',
             message: 'Bet placed successfully',
             type: 'success'

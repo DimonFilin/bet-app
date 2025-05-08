@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, Dimensions } from 'react-native';
+import PropTypes from 'prop-types';
 import defaultTeamImage from '../../../assets/icons/game.png';
 import { loadCache } from './teamImageCache';
 import { fetchTeamImage } from './teamImageService';
@@ -19,7 +20,7 @@ const TeamDisplay = ({
 }) => {
     const [teamImage, setTeamImage] = useState(defaultTeamImage);
     const [isDefaultImage, setIsDefaultImage] = useState(true);
-    const [isCustomImage, setIsCustomImage] = useState(false);
+    const [, setIsCustomImage] = useState(false);
 
     useEffect(() => {
         loadCache();
@@ -94,7 +95,7 @@ const TeamDisplay = ({
                         width={screenWidth * 0.08}
                         className={`aspect-square object-contain`} 
                     />
-                     <Text className={`ml-2  text-theme-primary text-right ${textClassName} ttext-xs sm:text-base md:text-xl`}
+                     <Text className={`ml-2  text-theme-primary text-right ${textClassName} text-xs sm:text-base md:text-xl`}
                         style={{
                             width: screenWidth * 0.16,
                         }}
@@ -105,6 +106,30 @@ const TeamDisplay = ({
             )}
         </View>
     );
+};
+
+TeamDisplay.propTypes = {
+    teamId: PropTypes.string.isRequired,
+    teamName: PropTypes.string.isRequired,
+    hasBet: PropTypes.bool,
+    isLeft: PropTypes.bool,
+    isSelected: PropTypes.bool,
+    isCalculatorOpen: PropTypes.bool,
+    onTeamSelect: PropTypes.func,
+    showBorder: PropTypes.bool,
+    containerClassName: PropTypes.string,
+    textClassName: PropTypes.string
+};
+
+TeamDisplay.defaultProps = {
+    hasBet: false,
+    isLeft: true,
+    isSelected: false,
+    isCalculatorOpen: false,
+    onTeamSelect: () => {},
+    showBorder: true,
+    containerClassName: '',
+    textClassName: ''
 };
 
 export default TeamDisplay; 

@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { View, Text, Image } from 'react-native';
+import { View } from 'react-native';
+import PropTypes from 'prop-types';
 import Animated, {
     useAnimatedStyle,
     useSharedValue, withTiming,
@@ -98,4 +99,19 @@ const Notification = ({
         </Animated.View>
     );
 };
+
+Notification.propTypes = {
+    title: PropTypes.string.isRequired,
+    message: PropTypes.string,
+    type: PropTypes.oneOf(['success', 'error', 'info']),
+    onClose: PropTypes.func.isRequired,
+    duration: PropTypes.number
+};
+
+Notification.defaultProps = {
+    type: 'success',
+    duration: 3000,
+    message: ""
+};
+
 export default Notification;

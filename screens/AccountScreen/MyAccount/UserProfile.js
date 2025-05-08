@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, Image, TouchableOpacity, Dimensions } from 'react-native';
+import { View, Image, TouchableOpacity, Dimensions } from 'react-native';
 import { useAuth } from '../../../dataConnection/AuthContext';
 import { apiImage } from '../../../dataConnection/apiImageRequests';
 import AdaptiveText from '../../components/AdaptiveText';
+import PropTypes from 'prop-types';
 
-const { width: screenWidth } = Dimensions.get('window');
 const UserProfile = ({ onImagePress, imageTimestamp }) => {
   const { user } = useAuth();
   const [imageUrl, setImageUrl] = useState(false);
+  const { width: screenWidth } = Dimensions.get('window');
   useEffect(() => {
     async function fetchImage() {
       
@@ -56,5 +57,14 @@ const UserProfile = ({ onImagePress, imageTimestamp }) => {
     </View>
   );
 };
+
+UserProfile.propTypes = {
+  onImagePress: PropTypes.func.isRequired,
+  imageTimestamp: PropTypes.number,
+}
+
+UserProfile.defaultProps = {
+  imageTimestamp: 0,
+}
 
 export default UserProfile; 

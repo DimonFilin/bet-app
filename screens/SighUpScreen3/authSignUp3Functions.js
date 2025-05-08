@@ -45,7 +45,7 @@ export const checkForUserAndImage = async (email, password, name, id, token, set
         api.init(token);
 
         try {
-            const userData = await api.updateName(id, name);
+            await api.updateName(id, name);
             await api.updateUserData({email,password},updateUser);
         } catch (error) {
             console.error('Error:', error);

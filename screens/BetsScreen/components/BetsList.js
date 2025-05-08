@@ -3,19 +3,22 @@ import { FlatList, View, Text, ActivityIndicator, RefreshControl } from 'react-n
 import BetPlace from './BetPlace/BetPlace';
 import { memo } from 'react';
 import renderPageControls from './renderPageControls';
+import PropTypes from 'prop-types';
 
 const MemoizedBetItem = memo(({ bet }) => {
     return <BetPlace bet={bet} />;
 });
 
+MemoizedBetItem.displayName = 'MemoizedBetItem';
+MemoizedBetItem.propTypes = {
+    bet: PropTypes.object.isRequired,
+}
+
 const BetsList = ({
-    bets,
-    isLoading,
-    isRefreshing,
-    currentPage,
-    totalPages,
-    onRefresh,
-    onPageChange
+    bets, isLoading, isRefreshing,
+    currentPage, totalPages,
+    onRefresh, onPageChange,
+    setIsLoading, loadPage
 }) => {
     const renderItem = React.useCallback(({ item }) => {
         return <MemoizedBetItem bet={item} />;
@@ -54,7 +57,7 @@ const BetsList = ({
                 />
             }
             ListHeaderComponent={
-                currentPage > 1 ? renderPageControls('top', currentPage, totalPages, onPageChange) : null
+                currentPage > 1 ? renderPageControls('top', currentPage, totalPages, onPageChange, setIsLoading, loadPage) : null
             }
             ListFooterComponent={
                 currentPage < totalPages ? renderPageControls('bottom', currentPage, totalPages, onPageChange) : null
@@ -67,5 +70,17 @@ const BetsList = ({
         />
     );
 };
+
+BetsList.propTypes = {
+    bets: PropTypes.array.isRequired,
+    isLoading: PropTypes.bool.isRequired,
+    isRefreshing: PropTypes.bool.isRequired,
+    currentPage: PropTypes.number.isRequired,
+    totalPages: PropTypes.number.isRequired,
+    onRefresh: PropTypes.func.isRequired,
+    onPageChange: PropTypes.func.isRequired,
+    setIsLoading: PropTypes.func.isRequired,
+    loadPage: PropTypes.func.isRequired,
+}
 
 export default BetsList;

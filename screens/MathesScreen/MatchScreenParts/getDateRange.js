@@ -23,7 +23,7 @@ export const getDateRange = (period) => {
             };
         default:
             return {
-                from: format(yesterday, 'yyyy-MM-dd'),
+                from: format(addDays(today, -1), 'yyyy-MM-dd'),
                 to: format(today, 'yyyy-MM-dd')
             };
     }

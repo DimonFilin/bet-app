@@ -1,8 +1,9 @@
 import React from 'react';
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
 import BlueButton from '../../components/BlueButton';
 import { useNavigation } from '@react-navigation/native';
 import AdaptiveText from '../../components/AdaptiveText';
+import PropTypes from 'prop-types';
 
 const AccountButtons = () => {
   const navigation = useNavigation();
@@ -40,5 +41,14 @@ const AccountButtons = () => {
     </View>
   );
 };
+
+AccountButtons.propTypes = {
+  buttons: PropTypes.array.isRequired,
+}
+
+AccountButtons.defaultProps = {
+  buttons: [],
+}
+
 
 export default AccountButtons; 

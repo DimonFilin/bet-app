@@ -26,7 +26,7 @@ export const handleSignup = async (formData, confirmPassword, setError, login, n
     if (validateForm(formData, confirmPassword, setError, setError)) {
         setIsLoading(true);
         try {
-            const response = await createUser(formData.email, formData.password);
+            await createUser(formData.email, formData.password);
             const response2 = await checkForUser(formData.email, formData.password);
             const data = await response2.json();
 

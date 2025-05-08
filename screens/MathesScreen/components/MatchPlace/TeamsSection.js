@@ -1,8 +1,8 @@
 import React from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
 import TeamDisplay from './TeamDisplay/TeamDisplay';
 import AdaptiveText from '../../../components/AdaptiveText';
-
+import PropTypes from 'prop-types';
 const TeamsSection = ({ 
     match, 
     hasBetOnTeamA, 
@@ -48,5 +48,15 @@ const TeamsSection = ({
         </View>
     );
 };
+
+TeamsSection.propTypes = {
+    match: PropTypes.object.isRequired,
+    hasBetOnTeamA: PropTypes.bool.isRequired,
+    hasBetOnTeamB: PropTypes.bool.isRequired,
+    selectedTeam: PropTypes.number.isRequired,
+    isCalculatorOpen: PropTypes.bool.isRequired,
+    isSelected: PropTypes.bool.isRequired,
+    onTeamSelect: PropTypes.func.isRequired,
+};   
 
 export default TeamsSection; 

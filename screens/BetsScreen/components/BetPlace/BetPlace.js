@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
-import { View} from 'react-native';
+import React from 'react';
+import { View } from 'react-native';
 import BetFooter from './BetTimeStatus';
 import BetHeader from './BetHeader';
 import TeamsSection from './TeamsSection';
+import PropTypes from 'prop-types';
 
 const BetPlace = ({ bet }) => {
     const hasBetOnTeamA = bet.team == 1;
@@ -23,5 +24,14 @@ const BetPlace = ({ bet }) => {
         </View>
     );
 };
+
+BetPlace.propTypes = {
+    bet: PropTypes.object.with({
+        match: PropTypes.object.isRequired,
+        team: PropTypes.number.isRequired,
+        sum: PropTypes.number.isRequired,
+        status: PropTypes.string.isRequired,
+    }).isRequired,
+}
 
 export default BetPlace;

@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
+import PropTypes from 'prop-types';
 import BlueButton from '../components/BlueButton';
 import { handleConfirmFocus, handleConfirmBlur } from './handlers';
 import { handleFocus, handleBlur } from '../SignUpScreen1/handlers';
@@ -7,7 +8,7 @@ import { AnimatedTextInput } from '../components/AnimatedTextInput';
 import AdaptiveText from '../components/AdaptiveText';
 
 export const SignUpForm = ({
-    value, setValue, formData, setFormData, error, setError, isFocused, setIsFocused, isConfirmFocused, setIsConfirmFocused, placeholderText,
+    value, setValue, formData, setFormData, error, setError, setIsFocused, setIsConfirmFocused, placeholderText,
     setPlaceholderText, confirmPlaceholderText, setConfirmPlaceholderText, labelAnim, confirmLabelAnim,
     showPassword, setShowPassword, showConfirmPassword, setShowConfirmPassword, confirmPassword,
     setConfirmPassword, confirmPasswordError, setConfirmPasswordError, handleSignup, message
@@ -59,4 +60,41 @@ export const SignUpForm = ({
             </View>
         </View>
     );
-}; 
+};
+
+SignUpForm.propTypes = {
+    value: PropTypes.string.isRequired,
+    formData: PropTypes.shape({
+        password: PropTypes.string
+    }).isRequired,
+    error: PropTypes.string,
+    placeholderText: PropTypes.string.isRequired,
+    confirmPlaceholderText: PropTypes.string.isRequired,
+    confirmPassword: PropTypes.string.isRequired,
+    confirmPasswordError: PropTypes.string,
+    message: PropTypes.string,
+    setIsFocused: PropTypes.func.isRequired,
+    setIsConfirmFocused: PropTypes.func.isRequired,
+    showPassword: PropTypes.bool.isRequired,
+    showConfirmPassword: PropTypes.bool.isRequired,
+    labelAnim: PropTypes.object.isRequired,
+    confirmLabelAnim: PropTypes.object.isRequired,
+    setValue: PropTypes.func.isRequired,
+    setFormData: PropTypes.func.isRequired,
+    setError: PropTypes.func.isRequired,
+    setPlaceholderText: PropTypes.func.isRequired,
+    setConfirmPlaceholderText: PropTypes.func.isRequired,
+    setShowPassword: PropTypes.func.isRequired,
+    setShowConfirmPassword: PropTypes.func.isRequired,
+    setConfirmPassword: PropTypes.func.isRequired,
+    setConfirmPasswordError: PropTypes.func.isRequired,
+    handleSignup: PropTypes.func.isRequired
+};
+
+SignUpForm.defaultProps = {
+    error: '',
+    confirmPasswordError: '',
+    message: ''
+};
+
+export default SignUpForm; 

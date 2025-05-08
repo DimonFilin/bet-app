@@ -1,6 +1,7 @@
 import React from 'react';
-import { TouchableOpacity, Image, StyleSheet, Dimensions } from 'react-native';
+import { TouchableOpacity, Image, Dimensions } from 'react-native';
 import AdaptiveText from './AdaptiveText';
+import PropTypes from 'prop-types';
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
@@ -23,6 +24,18 @@ const BlueButton = ({ icon, text, onPress, classname = ''}) => {
       <AdaptiveText size="base" className2="text-theme-primary">{text}</AdaptiveText>
     </TouchableOpacity>
   );
+};
+
+BlueButton.propTypes = {
+  icon: PropTypes.string,
+  text: PropTypes.string.isRequired,
+  onPress: PropTypes.func.isRequired,
+  classname: PropTypes.string,
+};
+
+BlueButton.defaultProps = {
+  icon: null,
+  classname: '',
 };
 
 export default BlueButton; 

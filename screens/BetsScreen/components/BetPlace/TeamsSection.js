@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Dimensions } from 'react-native';
 import BetPlaceTeamDisplay from '../../../components/TeamDisplay/TeamDisplay';
+import PropTypes from 'prop-types';
 
 const TeamsSection = ({
     match, hasBetOnTeamA,
@@ -30,5 +31,11 @@ const TeamsSection = ({
         </View>
     );
 };
+
+TeamsSection.propTypes = {
+    match: PropTypes.object.isRequired,
+    hasBetOnTeamA: PropTypes.bool.isRequired,
+    hasBetOnTeamB: PropTypes.bool.isRequired,
+}
 
 export default TeamsSection; 
