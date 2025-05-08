@@ -4,7 +4,7 @@ import { NumberButton, CalculatorButton } from './CalculatorButton';
 import AdaptiveText from '../../../../components/AdaptiveText';
 import PropTypes from 'prop-types';
 
-const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam }) => {
+const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam = null }) => {
     const { width: screenWidth } = Dimensions.get('window');
     const singleButtonWidthNumber = screenWidth * 0.088;
     const [betAmount, setBetAmount] = useState(10);
@@ -155,8 +155,5 @@ BetCalculator.propTypes = {
     selectedTeam: PropTypes.number,
 };
 
-BetCalculator.defaultProps = {
-    selectedTeam: null,
-};
 
 export default BetCalculator; 

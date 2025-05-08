@@ -57,7 +57,7 @@ const BetFooter = ({ bet }) => {
 };
 
 BetFooter.propTypes = {
-    bet: PropTypes.object.with({
+    bet: PropTypes.shape({
         match: PropTypes.object.isRequired,
         sum: PropTypes.number.isRequired,
         status: PropTypes.string.isRequired,

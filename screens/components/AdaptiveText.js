@@ -20,9 +20,9 @@ const sizeMap = {
 
 const AdaptiveText = ({ 
   children, 
-  className2, 
-  size, 
-  responsive,
+  className2 = '', 
+  size = 'base', 
+  responsive = true,
 }) => {
   const sizeClasses = responsive ? sizeMap[size] : `text-${size}`;
   return (
@@ -37,12 +37,6 @@ AdaptiveText.propTypes = {
   className2: PropTypes.string,
   size: PropTypes.string,
   responsive: PropTypes.bool,
-};
-
-AdaptiveText.defaultProps = {
-  className2: '',
-  size: 'base',
-  responsive: true,
 };
 
 export default AdaptiveText;

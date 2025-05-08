@@ -9,10 +9,10 @@ const { width: screenWidth } = Dimensions.get('window');
 const TeamDisplay = ({ 
     teamId, 
     teamName, 
-    hasBet, 
-    isLeft, 
-    isSelected, 
-    isCalculatorOpen,
+    hasBet= false, 
+    isLeft = true, 
+    isSelected = false, 
+    isCalculatorOpen = false,
     onTeamSelect,
     showBorder = true,
     containerClassName = '',
@@ -119,17 +119,6 @@ TeamDisplay.propTypes = {
     showBorder: PropTypes.bool,
     containerClassName: PropTypes.string,
     textClassName: PropTypes.string
-};
-
-TeamDisplay.defaultProps = {
-    hasBet: false,
-    isLeft: true,
-    isSelected: false,
-    isCalculatorOpen: false,
-    onTeamSelect: () => {},
-    showBorder: true,
-    containerClassName: '',
-    textClassName: ''
 };
 
 export default TeamDisplay; 

@@ -18,8 +18,8 @@ export const AnimatedTextInput = ({
     secureTextEntry = false,
     autoCapitalize = 'none',
     showPassword = false,
-    setShowPassword,
-    className2,
+    setShowPassword = () => {},
+    className2 = '',
 }) => {
     const inputRef = useRef(null);
 
@@ -129,14 +129,4 @@ AnimatedTextInput.propTypes = {
     showPassword: PropTypes.bool,
     setShowPassword: PropTypes.func,
     className2: PropTypes.string,
-};
-
-AnimatedTextInput.defaultProps = {
-    error: null,
-    keyboardType: 'default',
-    secureTextEntry: false,
-    autoCapitalize: 'none',
-    className2: '',
-    setShowPassword: () => {},
-    showPassword: false,
 };

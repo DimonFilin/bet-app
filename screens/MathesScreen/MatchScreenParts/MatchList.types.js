@@ -17,7 +17,7 @@ export const MatchListPropTypes = {
     matches: PropTypes.array.isRequired,
     userBets: PropTypes.array.isRequired,
     isCalculatorOpen: PropTypes.bool.isRequired,
-    selectedMatchIndex: PropTypes.number.isRequired,    
+    selectedMatchIndex: PropTypes.number,    
     setIsCalculatorOpen: PropTypes.func.isRequired,
     setSelectedMatchIndex: PropTypes.func.isRequired,
     flatListRef: PropTypes.object.isRequired,

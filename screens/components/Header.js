@@ -9,7 +9,7 @@ import PropTypes from 'prop-types';
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
-export default function Header({ title, showBackButton }) {
+export default function Header({ title = '', showBackButton = false}) {
     const statusBarHeight = Platform.OS === 'android' ? StatusBar.currentHeight : 0;
     const navigation = useNavigation();
     const { user, updateUser } = useAuth();
@@ -95,9 +95,4 @@ export default function Header({ title, showBackButton }) {
 Header.propTypes = {
     title: PropTypes.string,
     showBackButton: PropTypes.bool,
-};
-
-Header.defaultProps = {
-    title: '',
-    showBackButton: false,
 };

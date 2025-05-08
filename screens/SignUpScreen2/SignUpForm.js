@@ -8,10 +8,10 @@ import { AnimatedTextInput } from '../components/AnimatedTextInput';
 import AdaptiveText from '../components/AdaptiveText';
 
 export const SignUpForm = ({
-    value, setValue, formData, setFormData, error, setError, setIsFocused, setIsConfirmFocused, placeholderText,
+    value, setValue, formData, setFormData, setError, setIsFocused, setIsConfirmFocused, placeholderText,
     setPlaceholderText, confirmPlaceholderText, setConfirmPlaceholderText, labelAnim, confirmLabelAnim,
     showPassword, setShowPassword, showConfirmPassword, setShowConfirmPassword, confirmPassword,
-    setConfirmPassword, confirmPasswordError, setConfirmPasswordError, handleSignup, message
+    setConfirmPassword, setConfirmPasswordError, handleSignup, error = '', confirmPasswordError = '', message = ''
 }) => {
     return (
         <View className="justify-between flex-1 w-full mx-4">
@@ -91,10 +91,5 @@ SignUpForm.propTypes = {
     handleSignup: PropTypes.func.isRequired
 };
 
-SignUpForm.defaultProps = {
-    error: '',
-    confirmPasswordError: '',
-    message: ''
-};
 
 export default SignUpForm; 

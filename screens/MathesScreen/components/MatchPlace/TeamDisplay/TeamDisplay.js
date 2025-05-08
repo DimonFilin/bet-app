@@ -10,15 +10,16 @@ const { width: screenWidth } = Dimensions.get('window');
 const TeamDisplay = ({
     teamId,
     teamName,
-    hasBet,
-    isLeft,
-    isSelected,
-    isCalculatorOpen,
+    hasBet = false,
+    isLeft = true,
+    isSelected = false,
+    isCalculatorOpen = false,
     onTeamSelect,
-    showBorder,
-    containerClassName,
-    textClassName
+    showBorder = true,
+    containerClassName = '',
+    textClassName = ''
 }) => {
+    console.log("teamId", teamId);
     const [teamImage, setTeamImage] = useState(defaultTeamImage);
     const [isDefaultImage, setIsDefaultImage] = useState(true);
     const [, setIsCustomImage] = useState(false);
@@ -29,6 +30,11 @@ const TeamDisplay = ({
 
     useEffect(() => {
         const loadTeamImage = async () => {
+            if (!teamId) {
+                console.warn('TeamDisplay: teamId is undefined or null');
+                return;
+            }
+            
             const imageUrl = await fetchTeamImage(teamId, teamName);
             if (imageUrl) {
                 setTeamImage(imageUrl);
@@ -110,22 +116,16 @@ const TeamDisplay = ({
 };
 
 TeamDisplay.propTypes = {
-    teamId: PropTypes.number.isRequired,
+    teamId: PropTypes.string.isRequired,
     teamName: PropTypes.string.isRequired,
-    hasBet: PropTypes.bool.isRequired,
-    isLeft: PropTypes.bool.isRequired,
-    isSelected: PropTypes.bool.isRequired,
-    isCalculatorOpen: PropTypes.bool.isRequired,
-    onTeamSelect: PropTypes.func.isRequired,
+    hasBet: PropTypes.bool,
+    isLeft: PropTypes.bool,
+    isSelected: PropTypes.bool,
+    isCalculatorOpen: PropTypes.bool,
+    onTeamSelect: PropTypes.func,
     showBorder: PropTypes.bool,
     containerClassName: PropTypes.string,
     textClassName: PropTypes.string,
-};
-
-TeamDisplay.defaultProps = {
-    showBorder: true,
-    containerClassName: '',
-    textClassName: ''
 };
 
 export default TeamDisplay; 

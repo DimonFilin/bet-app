@@ -4,7 +4,7 @@ import { handleGameSelect } from './selectionHandlers';
 import GameItem from '../components/GameItem/GameItem';
 import PropTypes from 'prop-types';
 
-const MemoizedGameItem = React.memo(({ item, isSelected, onSelect, gameImagesCache, setGameImagesCache }) => {
+const MemoizedGameItem = React.memo(({ item, isSelected, onSelect, gameImagesCache = {}, setGameImagesCache = () => {} }) => {
     return (
         <GameItem
             item={item}
@@ -67,9 +67,5 @@ GameList.propTypes = {
     setGameImagesCache: PropTypes.func.isRequired,
 };
 
-GameList.defaultProps = {
-    gameImagesCache: {},
-    setGameImagesCache: () => {},
-};
 
 export default GameList;

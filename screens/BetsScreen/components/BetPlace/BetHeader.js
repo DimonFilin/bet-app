@@ -19,7 +19,7 @@ const BetHeader = ({ bet, status }) => {
 };
 
 BetHeader.propTypes = {
-    bet: PropTypes.object.with({
+    bet: PropTypes.shape({
         match: PropTypes.object.isRequired,
     }).isRequired,
     status: PropTypes.string.isRequired,

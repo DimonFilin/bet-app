@@ -26,7 +26,7 @@ const BetPlace = ({ bet }) => {
 };
 
 BetPlace.propTypes = {
-    bet: PropTypes.object.with({
+    bet: PropTypes.shape({
         match: PropTypes.object.isRequired,
         team: PropTypes.number.isRequired,
         sum: PropTypes.number.isRequired,

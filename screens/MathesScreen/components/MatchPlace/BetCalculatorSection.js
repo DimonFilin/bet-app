@@ -6,13 +6,13 @@ import PropTypes from 'prop-types';
 const BetCalculatorSection = ({ 
     isExpanded, 
     match, 
-    selectedTeam, 
+    selectedTeam = null, 
     onCancel, 
     onPlaceBet,
     calculatorOpacity,
     calculatorTranslateY,
     calculatorScale,
-    shouldReset
+    shouldReset = false
 }) => {
     useEffect(() => {
         if (shouldReset && isExpanded) {
@@ -63,9 +63,6 @@ BetCalculatorSection.propTypes = {
     shouldReset: PropTypes.bool,
 };
 
-BetCalculatorSection.defaultProps = {
-    shouldReset: false,
-    selectedTeam: null,
-};
+
 
 export default BetCalculatorSection;

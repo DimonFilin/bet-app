@@ -60,10 +60,16 @@ export default function MatchesScreen() {
             return;
         }
 
+        console.log("Starting initial load with token:", token ? "token exists" : "no token");
         initialLoad(token, user, setGames, setUserBets, selectedPeriod, setMatches,
             setSelectedGame, preloadGameImages, setIsInitialLoading, setIsLoading,
             setError, setGameImagesCache
-        );
+        ).catch(error => {
+            console.error("Error during initial load:", error);
+            setError("Failed to load initial data. Please try again.");
+            setIsInitialLoading(false);
+            setIsLoading(false);
+        });
     }, [isAuthenticated, token]);
 
     useEffect(() => {

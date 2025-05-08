@@ -84,7 +84,7 @@ const BetItem = ({ item, matches, onMatchPress }) => {
 };
 
 BetItem.propTypes = {
-    item: PropTypes.object.with({
+    item: PropTypes.shape({
         matchId: PropTypes.string.isRequired,
         team: PropTypes.number.isRequired,
         sum: PropTypes.number.isRequired,

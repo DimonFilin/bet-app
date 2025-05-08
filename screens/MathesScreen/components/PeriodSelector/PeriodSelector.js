@@ -46,7 +46,7 @@ const PeriodSelector = ({ selectedPeriod, onSelectPeriod }) => {
 };
 
 PeriodSelector.propTypes = {
-    selectedPeriod: PropTypes.number.isRequired,
+    selectedPeriod: PropTypes.string.isRequired,
     onSelectPeriod: PropTypes.func.isRequired
 }
 export default PeriodSelector; 

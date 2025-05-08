@@ -5,7 +5,7 @@ import PropTypes from 'prop-types';
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
-const BlueButton = ({ icon, text, onPress, classname = ''}) => {
+const BlueButton = ({ icon = null, text, onPress, classname = ''}) => {
   return (
     <TouchableOpacity
       onPress={onPress}
@@ -33,9 +33,5 @@ BlueButton.propTypes = {
   classname: PropTypes.string,
 };
 
-BlueButton.defaultProps = {
-  icon: null,
-  classname: '',
-};
 
 export default BlueButton; 

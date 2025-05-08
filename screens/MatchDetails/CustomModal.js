@@ -58,8 +58,5 @@ CustomModal.propTypes = {
     successBet: PropTypes.object.isRequired,
 };
 
-CustomModal.defaultProps = {
-    successBet: {},
-};
 
 export default CustomModal;

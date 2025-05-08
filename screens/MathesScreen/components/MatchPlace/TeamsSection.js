@@ -19,7 +19,7 @@ const TeamsSection = ({
                 disabled={!isCalculatorOpen || !isSelected}
             >
                 <TeamDisplay
-                    teamId={match.teamAId}
+                    teamId={String(match.teamAId)}
                     teamName={match.teamA}
                     hasBet={hasBetOnTeamA}
                     isLeft={true}
@@ -37,7 +37,7 @@ const TeamsSection = ({
                 disabled={!isCalculatorOpen || !isSelected}
             >
                 <TeamDisplay
-                    teamId={match.teamBId}
+                    teamId={String(match.teamBId)}
                     teamName={match.teamB}
                     hasBet={hasBetOnTeamB}
                     isLeft={false}

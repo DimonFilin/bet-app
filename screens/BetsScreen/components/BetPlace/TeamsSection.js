@@ -12,7 +12,7 @@ const TeamsSection = ({
         <View className="flex-row items-center justify-between w-full mb-3">
             <View className="flex-1">
                 <BetPlaceTeamDisplay
-                    teamId={match.teamAId}
+                    teamId={String(match.teamAId)}
                     teamName={match.teamA}
                     hasBet={hasBetOnTeamA}
                     isLeft={true}
@@ -22,7 +22,7 @@ const TeamsSection = ({
             </View>
             <View className="flex-1">
                 <BetPlaceTeamDisplay
-                    teamId={match.teamBId}
+                    teamId={String(match.teamBId)}
                     teamName={match.teamB}
                     hasBet={hasBetOnTeamB}
                     isLeft={false}

@@ -6,7 +6,7 @@ import AdaptiveText from './AdaptiveText';
 import PropTypes from 'prop-types';
 
 
-export default function BottomNav({ currentRoute }) {
+export default function BottomNav({ currentRoute = 'Matches' }) {
     const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
     const navigation = useNavigation();
 
@@ -50,6 +50,3 @@ BottomNav.propTypes = {
     currentRoute: PropTypes.string.isRequired,
 };
 
-BottomNav.defaultProps = {
-    currentRoute: 'Matches',
-};

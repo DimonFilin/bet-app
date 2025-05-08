@@ -5,9 +5,9 @@ import { handleFocus, handleBlur } from './handlers';
 import { AnimatedTextInput } from '../components/AnimatedTextInput';
 import PropTypes from 'prop-types';
 export const SignUpForm = ({
-    value, setValue, formData, setFormData, error, setError,
+    value, setValue, formData, setFormData, error = '', setError,
     setIsFocused, placeholderText, setPlaceholderText, labelAnim,
-    handleSignup, message, isLoading
+    handleSignup, message = '', isLoading
 }) => {
     return (
         <View className="justify-between flex-1 w-full mx-4">
@@ -55,9 +55,4 @@ SignUpForm.propTypes = {
     handleSignup: PropTypes.func.isRequired,
     message: PropTypes.string,
     isLoading: PropTypes.bool.isRequired,
-};
-
-SignUpForm.defaultProps = {
-    error: '',
-    message: '',
 };

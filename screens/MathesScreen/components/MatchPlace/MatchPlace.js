@@ -7,7 +7,7 @@ import TeamsSection from './TeamsSection';
 import { useMatchAnimation } from './useMatchAnimation';
 import PropTypes from 'prop-types';
 
-const MatchPlace = ({ match, userBets, onMatchPress, index, isCalculatorOpen, isSelected, onCalculatorClose, totalMatches, onPlaceBet }) => {
+const MatchPlace = ({ match, userBets = [], onMatchPress, index, isCalculatorOpen, isSelected, onCalculatorClose, totalMatches, onPlaceBet }) => {
 const { height: screenHeight } = Dimensions.get('window');
 
     const [selectedTeam, setSelectedTeam] = useState(null);
@@ -102,9 +102,7 @@ MatchPlace.propTypes = {
     onPlaceBet: PropTypes.func.isRequired,
 };
 
-MatchPlace.defaultProps = {
-    userBets: [],
-};
+
 
 
 export default MatchPlace;
