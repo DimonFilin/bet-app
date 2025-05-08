@@ -4,68 +4,71 @@ import { Video } from 'expo-av';
 import PropTypes from 'prop-types';
 
 const AdPlayer = forwardRef((props, ref) => {
-  const videoRef = useRef(null);
-  const [showAd, setShowAd] = useState(false);
-  const [isMuted, setIsMuted] = useState(true);
+    const videoRef = useRef(null);
+    const [showAd, setShowAd] = useState(false);
+    const [isMuted, setIsMuted] = useState(true);
 
-  const handleAdFinished = () => {
-    setShowAd(false);
-    props.onAdFinished?.();
-  };
+    const handleAdFinished = () => {
+        setShowAd(false);
+        props.onAdFinished?.();
+    };
 
-  const toggleMute = () => {
-    setIsMuted(!isMuted);
-    console.log(!isMuted);
-    if (videoRef.current) {
-      videoRef.current.setIsMutedAsync(!isMuted);
-    }
-  };
+    const toggleMute = () => {
+        setIsMuted(!isMuted);
+        if (videoRef.current) {
+            videoRef.current.setIsMutedAsync(!isMuted);
+        }
+    };
 
-  useImperativeHandle(ref, () => ({
-    playAd: () => setShowAd(true),
-  }));
+    useImperativeHandle(ref, () => ({
+        playAd: () => setShowAd(true),
+    }));
 
-  return (
-    <Modal visible={showAd} animationType="slide" presentationStyle="fullScreen">
-      <View className="flex-1">
-        <Video
-          ref={videoRef}
-          source={props.source}
-          style={StyleSheet.absoluteFill}
-          resizeMode="cover"
-          shouldPlay
-          isLooping={false}
-          useNativeControls={false}
-          isMuted={isMuted}
-          onPlaybackStatusUpdate={(status) => {
-            if (status.didJustFinish) {
-              handleAdFinished();
-            }
-          }}
-        />
-        <TouchableOpacity 
-          className="absolute bottom-5 left-5 p-[10px] bg-[rgba(0,0,0,0.5)] rounded-full"
-          onPress={toggleMute}
-        >
-          <Image
-            source={isMuted ? require('../../assets/icons/unmute.png') : require('../../assets/icons/mute.png')}
-            className="w-6 h-6"
-          />
-        </TouchableOpacity>
-      </View>
-    </Modal>
-  );
+    return (
+        <Modal visible={showAd} animationType="slide" presentationStyle="fullScreen">
+            <View className="flex-1">
+                <Video
+                    ref={videoRef}
+                    source={props.source}
+                    style={StyleSheet.absoluteFill}
+                    resizeMode="cover"
+                    shouldPlay
+                    isLooping={false}
+                    useNativeControls={false}
+                    isMuted={isMuted}
+                    onPlaybackStatusUpdate={status => {
+                        if (status.didJustFinish) {
+                            handleAdFinished();
+                        }
+                    }}
+                />
+                <TouchableOpacity
+                    className="absolute bottom-5 left-5 p-[10px] bg-[rgba(0,0,0,0.5)] rounded-full"
+                    onPress={toggleMute}
+                >
+                    <Image
+                        source={
+                            isMuted
+                                ? require('../../assets/icons/unmute.png')
+                                : require('../../assets/icons/mute.png')
+                        }
+                        className="w-6 h-6"
+                    />
+                </TouchableOpacity>
+            </View>
+        </Modal>
+    );
 });
 
 AdPlayer.displayName = 'AdPlayer';
 
 AdPlayer.propTypes = {
-  source: PropTypes.string.isRequired,
-  onAdFinished: PropTypes.func,
-}
+    source: PropTypes.string.isRequired,
+    onAdFinished: PropTypes.func,
+};
 
 AdPlayer.defaultProps = {
-  onAdFinished: () => {},
-}
+    onAdFinished: () => {},
+};
 
 export default AdPlayer;

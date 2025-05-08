@@ -29,7 +29,7 @@ export const saveCache = async () => {
     try {
         const cacheData = {
             data: Object.fromEntries(memoryCache),
-            timestamp: Date.now()
+            timestamp: Date.now(),
         };
         await AsyncStorage.setItem(CACHE_KEY, JSON.stringify(cacheData));
     } catch (error) {
@@ -46,7 +46,7 @@ export const cleanupCache = () => {
     }
 };
 
-export const getCachedImage = (teamId) => {
+export const getCachedImage = teamId => {
     return memoryCache.get(teamId);
 };
 
@@ -54,4 +54,4 @@ export const setCachedImage = (teamId, imageUrl) => {
     memoryCache.set(teamId, imageUrl);
     cleanupCache();
     saveCache();
-}; 
+};

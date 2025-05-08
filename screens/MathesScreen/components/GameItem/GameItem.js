@@ -4,7 +4,7 @@ import defaultGameImage from '../../../../assets/icons/game.png';
 import { gameDisplayNames } from './gameDisplayNames';
 import getGameImage from './getGameImage';
 import AdaptiveText from '../../../components/AdaptiveText';
-import PropTypes from 'prop-types'; 
+import PropTypes from 'prop-types';
 const GameItem = ({ item, isSelected, onSelect, gameImagesCache, setGameImagesCache }) => {
     const { width: SCREEN_WIDTH } = Dimensions.get('window');
     const IMAGE_SIZE = Math.min(SCREEN_WIDTH * 0.07, SCREEN_WIDTH * 0.07);
@@ -14,7 +14,12 @@ const GameItem = ({ item, isSelected, onSelect, gameImagesCache, setGameImagesCa
         let isMounted = true;
 
         const loadImage = async () => {
-            const url = await getGameImage(item, gameImagesCache, defaultGameImage, setGameImagesCache);
+            const url = await getGameImage(
+                item,
+                gameImagesCache,
+                defaultGameImage,
+                setGameImagesCache
+            );
             if (isMounted) {
                 setImageSource(url);
             }
@@ -38,11 +43,7 @@ const GameItem = ({ item, isSelected, onSelect, gameImagesCache, setGameImagesCa
                 className="mr-2"
                 resizeMode="contain"
             />
-            <AdaptiveText
-                size="sm"
-                className2="text-center text-white md:ml-2"
-                numberOfLines={1}
-            >
+            <AdaptiveText size="sm" className2="text-center text-white md:ml-2" numberOfLines={1}>
                 {gameDisplayNames[item] || item}
             </AdaptiveText>
         </TouchableOpacity>
@@ -57,4 +58,4 @@ GameItem.propTypes = {
     setGameImagesCache: PropTypes.func.isRequired,
 };
 
-export default React.memo(GameItem); 
+export default React.memo(GameItem);

@@ -3,14 +3,14 @@ import { View, TouchableOpacity, Modal } from 'react-native';
 import AdaptiveText from './AdaptiveText';
 import PropTypes from 'prop-types';
 
-const InfoModal = ({ 
-    showModal, 
-    setShowModal, 
+const InfoModal = ({
+    showModal,
+    setShowModal,
     type = 'success', // success, error, info
     title,
     message,
     details,
-    buttonText = 'OK'
+    buttonText = 'OK',
 }) => {
     const getModalStyles = () => {
         switch (type) {
@@ -18,19 +18,19 @@ const InfoModal = ({
                 return {
                     button: 'bg-red-500',
                     title: 'text-red-500',
-                    container: 'bg-gray-800'
+                    container: 'bg-gray-800',
                 };
             case 'success':
                 return {
                     button: 'bg-blue-500',
                     title: 'text-white',
-                    container: 'bg-gray-800'
+                    container: 'bg-gray-800',
                 };
             default:
                 return {
                     button: 'bg-blue-500',
                     title: 'text-white',
-                    container: 'bg-gray-800'
+                    container: 'bg-gray-800',
                 };
         }
     };
@@ -57,7 +57,11 @@ const InfoModal = ({
                     {details && (
                         <View className="mb-4">
                             {Object.entries(details).map(([key, value]) => (
-                                <AdaptiveText key={key} size="base" className2="text-center text-theme-primary">
+                                <AdaptiveText
+                                    key={key}
+                                    size="base"
+                                    className2="text-center text-theme-primary"
+                                >
                                     {key}: {value}
                                 </AdaptiveText>
                             ))}
@@ -67,7 +71,9 @@ const InfoModal = ({
                         className={`p-3 ${styles.button} rounded-lg`}
                         onPress={() => setShowModal(false)}
                     >
-                        <AdaptiveText size="base" className2="text-center text-theme-primary">{buttonText}</AdaptiveText>
+                        <AdaptiveText size="base" className2="text-center text-theme-primary">
+                            {buttonText}
+                        </AdaptiveText>
                     </TouchableOpacity>
                 </View>
             </View>
@@ -82,13 +88,12 @@ InfoModal.propTypes = {
     title: PropTypes.string.isRequired,
     message: PropTypes.string.isRequired,
     details: PropTypes.object.isRequired,
-    buttonText: PropTypes.string
+    buttonText: PropTypes.string,
 };
 
 InfoModal.defaultProps = {
     type: 'success',
-    buttonText: 'OK'
+    buttonText: 'OK',
 };
 
-
-export default InfoModal; 
+export default InfoModal;

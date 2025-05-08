@@ -10,7 +10,7 @@ export const checkForUser = async (user, updateUser) => {
             body: JSON.stringify({
                 email: user.email,
                 password: user.password,
-            })
+            }),
         });
         const data = await response.json();
         updateUser({ money: data.user.money });
@@ -19,16 +19,24 @@ export const checkForUser = async (user, updateUser) => {
     }
 };
 
-export const seamlessUpdateBets = async (token, setBets, setHasMore, setTotalPages, page, perPage, user) => {
+export const seamlessUpdateBets = async (
+    token,
+    setBets,
+    setHasMore,
+    setTotalPages,
+    page,
+    perPage,
+    user
+) => {
     try {
-        console.log("update");
         api.init(token);
-        const response = await api.get(`/bet/betByUserId/${user.id}?page=${page}&perPage=${perPage}&filter={}`);
-        console.log(response.data);
+        const response = await api.get(
+            `/bet/betByUserId/${user.id}?page=${page}&perPage=${perPage}&filter={}`
+        );
         setBets(response.data);
         setTotalPages(response.totalPages);
         setHasMore(response.totalPages > page);
     } catch (error) {
         console.error('Error updating bets data:', error);
     }
-}; 
+};

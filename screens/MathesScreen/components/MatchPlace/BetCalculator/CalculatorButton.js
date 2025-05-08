@@ -7,14 +7,20 @@ export const CalculatorButton = ({ text, onPress, className, width, height, isVo
     <TouchableOpacity
         onPress={onPress}
         style={{ width: width, height: height }}
-        className={`m-0.5 rounded-lg border border-gray-300 items-center justify-center ${className} ${isVoteButton ? 'absolute right-0 top-0 m-[2px] rounded-[8px] bg-theme-danger' : ''
-            }`}
+        className={`m-0.5 rounded-lg border border-gray-300 items-center justify-center ${className} ${
+            isVoteButton ? 'absolute right-0 top-0 m-[2px] rounded-[8px] bg-theme-danger' : ''
+        }`}
     >
-        <AdaptiveText size={isVoteButton ? ' base' : 'sm'} className2={`text-center text-white ${isVoteButton ? 'font-semibold' : ''}`}>
+        <AdaptiveText
+            size={isVoteButton ? ' base' : 'sm'}
+            className2={`text-center text-white ${isVoteButton ? 'font-semibold' : ''}`}
+        >
             {text}
         </AdaptiveText>
         {isVoteButton && (
-            <AdaptiveText size="xs" className2="text-center text-white">win 2gg +   bonus</AdaptiveText>
+            <AdaptiveText size="xs" className2="text-center text-white">
+                win 2gg + bonus
+            </AdaptiveText>
         )}
     </TouchableOpacity>
 );

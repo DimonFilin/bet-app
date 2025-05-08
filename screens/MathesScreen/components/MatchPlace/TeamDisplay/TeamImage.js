@@ -2,12 +2,7 @@ import React from 'react';
 import { View, Image } from 'react-native';
 import PropTypes from 'prop-types';
 
-const TeamImage = ({
-    imageUrl,
-    isDefaultImage,
-    isRight,
-    width
-}) => {
+const TeamImage = ({ imageUrl, isDefaultImage, isRight, width }) => {
     if (isDefaultImage) {
         return (
             <Image
@@ -23,7 +18,9 @@ const TeamImage = ({
     }
 
     return (
-        <View className={`p-2 overflow-hidden rounded-full bg-theme-subtle ${isRight ? 'mr-0' : 'ml-1'}`}>
+        <View
+            className={`p-2 overflow-hidden rounded-full bg-theme-subtle ${isRight ? 'mr-0' : 'ml-1'}`}
+        >
             <Image
                 source={{ uri: imageUrl }}
                 style={{
@@ -43,4 +40,4 @@ TeamImage.propTypes = {
     width: PropTypes.number.isRequired,
 };
 
-export default TeamImage; 
+export default TeamImage;

@@ -1,14 +1,16 @@
 import js from "@eslint/js";
 import globals from "globals";
 import pluginReact from "eslint-plugin-react";
+import prettier from "eslint-plugin-prettier";
 
 export default [
   js.configs.recommended,
   {
     files: ["**/*.{js,mjs,cjs,jsx}"],
-    plugins: { 
+    plugins: {
       js,
-      react: pluginReact
+      react: pluginReact,
+      prettier
     },
     languageOptions: {
       globals: {
@@ -35,7 +37,7 @@ export default [
       }
     },
     rules: {
-      "no-unused-vars": ["error", { 
+      "no-unused-vars": ["error", {
         "vars": "all",
         "args": "after-used",
         "ignoreRestSiblings": false,
@@ -47,7 +49,13 @@ export default [
       "react/react-in-jsx-scope": "off",
       "react/jsx-uses-vars": "error",
       "react/prop-types": "warn",
-      "react/require-default-props": "warn"
+      "react/require-default-props": "off",
+      "prettier/prettier": ["error", {}, { "usePrettierrc": true }],
+      "arrow-body-style": "off",
+      "prefer-arrow-callback": "off",
+      "no-console": ["error", { 
+        "allow": ["error", "warn", "info"] 
+      }]
     }
   },
   pluginReact.configs.flat.recommended

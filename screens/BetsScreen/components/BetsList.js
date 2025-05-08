@@ -12,19 +12,24 @@ const MemoizedBetItem = memo(({ bet }) => {
 MemoizedBetItem.displayName = 'MemoizedBetItem';
 MemoizedBetItem.propTypes = {
     bet: PropTypes.object.isRequired,
-}
+};
 
 const BetsList = ({
-    bets, isLoading, isRefreshing,
-    currentPage, totalPages,
-    onRefresh, onPageChange,
-    setIsLoading, loadPage
+    bets,
+    isLoading,
+    isRefreshing,
+    currentPage,
+    totalPages,
+    onRefresh,
+    onPageChange,
+    setIsLoading,
+    loadPage,
 }) => {
     const renderItem = React.useCallback(({ item }) => {
         return <MemoizedBetItem bet={item} />;
     }, []);
 
-    const keyExtractor = React.useCallback((item) => {
+    const keyExtractor = React.useCallback(item => {
         return `bet-${item.id}-${item.matchId}-${item.team}`;
     }, []);
 
@@ -43,7 +48,7 @@ const BetsList = ({
             keyExtractor={keyExtractor}
             contentContainerStyle={{
                 paddingHorizontal: 16,
-                paddingVertical: 8
+                paddingVertical: 8,
             }}
             initialNumToRender={10}
             maxToRenderPerBatch={10}
@@ -57,10 +62,21 @@ const BetsList = ({
                 />
             }
             ListHeaderComponent={
-                currentPage > 1 ? renderPageControls('top', currentPage, totalPages, onPageChange, setIsLoading, loadPage) : null
+                currentPage > 1
+                    ? renderPageControls(
+                          'top',
+                          currentPage,
+                          totalPages,
+                          onPageChange,
+                          setIsLoading,
+                          loadPage
+                      )
+                    : null
             }
             ListFooterComponent={
-                currentPage < totalPages ? renderPageControls('bottom', currentPage, totalPages, onPageChange) : null
+                currentPage < totalPages
+                    ? renderPageControls('bottom', currentPage, totalPages, onPageChange)
+                    : null
             }
             ListEmptyComponent={
                 <View className="items-center justify-center flex-1 p-4">
@@ -81,6 +97,6 @@ BetsList.propTypes = {
     onPageChange: PropTypes.func.isRequired,
     setIsLoading: PropTypes.func.isRequired,
     loadPage: PropTypes.func.isRequired,
-}
+};
 
 export default BetsList;

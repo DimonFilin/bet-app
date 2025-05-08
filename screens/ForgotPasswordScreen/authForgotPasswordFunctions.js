@@ -12,7 +12,13 @@ export const validateEmail = (email, setError) => {
     return true;
 };
 
-export const handleResetPassword = async (email, setError, setSuccessMessage, setIsLoading, navigation) => {
+export const handleResetPassword = async (
+    email,
+    setError,
+    setSuccessMessage,
+    setIsLoading,
+    navigation
+) => {
     if (!validateEmail(email, setError)) return;
 
     try {
@@ -23,13 +29,12 @@ export const handleResetPassword = async (email, setError, setSuccessMessage, se
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify({ email })
+            body: JSON.stringify({ email }),
         });
 
         const data = await response.json();
 
         if (response.ok) {
-            console.log('response.ok');
             setIsLoading(false);
             setSuccessMessage('Check your email to reset password');
             setTimeout(() => {
@@ -38,10 +43,9 @@ export const handleResetPassword = async (email, setError, setSuccessMessage, se
         } else {
             setError(data.message || 'Something went wrong');
         }
-
     } catch (error) {
         setError('Network error');
     } finally {
         setIsLoading(false);
     }
-}; 
+};

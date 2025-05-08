@@ -7,8 +7,14 @@ import { useNavigation } from '@react-navigation/native';
 import BottomNav from '../components/BottomNav';
 import PeriodSelector from './components/PeriodSelector/PeriodSelector';
 import {
-    checkForUser, fetchUserBets, preloadGameImages, initialLoad,
-    fetchMatches, seamlessUpdateMatches, GameList, MatchList
+    checkForUser,
+    fetchUserBets,
+    preloadGameImages,
+    initialLoad,
+    fetchMatches,
+    seamlessUpdateMatches,
+    GameList,
+    MatchList,
 } from './MatchScreenParts';
 import AdaptiveText from '../components/AdaptiveText';
 
@@ -37,10 +43,7 @@ export default function MatchesScreen() {
         checkForUser(user, updateUser);
         fetchUserBets(user, token, setUserBets);
         refreshIntervalRef.current = setInterval(() => {
-            seamlessUpdateMatches(
-                selectedGame, selectedPeriod,
-                token, setMatches, setHasMore
-            );
+            seamlessUpdateMatches(selectedGame, selectedPeriod, token, setMatches, setHasMore);
 
             fetchUserBets(user, token, setUserBets);
             checkForUser(user, updateUser);
@@ -55,18 +58,26 @@ export default function MatchesScreen() {
 
     useEffect(() => {
         if (!isAuthenticated || !token) {
-            console.log("User not authenticated, redirecting to login");
             navigation.replace('Login');
             return;
         }
 
-        console.log("Starting initial load with token:", token ? "token exists" : "no token");
-        initialLoad(token, user, setGames, setUserBets, selectedPeriod, setMatches,
-            setSelectedGame, preloadGameImages, setIsInitialLoading, setIsLoading,
-            setError, setGameImagesCache
+        initialLoad(
+            token,
+            user,
+            setGames,
+            setUserBets,
+            selectedPeriod,
+            setMatches,
+            setSelectedGame,
+            preloadGameImages,
+            setIsInitialLoading,
+            setIsLoading,
+            setError,
+            setGameImagesCache
         ).catch(error => {
-            console.error("Error during initial load:", error);
-            setError("Failed to load initial data. Please try again.");
+            console.error('Error during initial load:', error);
+            setError('Failed to load initial data. Please try again.');
             setIsInitialLoading(false);
             setIsLoading(false);
         });
@@ -78,9 +89,20 @@ export default function MatchesScreen() {
             setIsCalculatorOpen(false);
             setSelectedMatchIndex(null);
             fetchMatches(
-                1, true, selectedGame, selectedPeriod, token, setMatches, setHasMore,
-                setPage, setIsLoading, setIsLoadingMore, setIsRefreshing, setError,
-                logout, navigation
+                1,
+                true,
+                selectedGame,
+                selectedPeriod,
+                token,
+                setMatches,
+                setHasMore,
+                setPage,
+                setIsLoading,
+                setIsLoadingMore,
+                setIsRefreshing,
+                setError,
+                logout,
+                navigation
             );
         }
     }, [selectedGame]);
@@ -90,9 +112,20 @@ export default function MatchesScreen() {
         setIsCalculatorOpen(false);
         setSelectedMatchIndex(null);
         fetchMatches(
-            1, true, selectedGame, selectedPeriod, token, setMatches,
-            setHasMore, setPage, setIsLoading, setIsLoadingMore, setIsRefreshing,
-            setError, logout, navigation
+            1,
+            true,
+            selectedGame,
+            selectedPeriod,
+            token,
+            setMatches,
+            setHasMore,
+            setPage,
+            setIsLoading,
+            setIsLoadingMore,
+            setIsRefreshing,
+            setError,
+            logout,
+            navigation
         );
     }, [selectedPeriod]);
 
@@ -122,24 +155,41 @@ export default function MatchesScreen() {
                     {isLoading ? (
                         <View className="items-center justify-center flex-1">
                             <ActivityIndicator size="large" color="#FFFFFF" />
-                            <AdaptiveText size='lg' className2="mt-4 text-theme-primary">Loading matches...</AdaptiveText>
+                            <AdaptiveText size="lg" className2="mt-4 text-theme-primary">
+                                Loading matches...
+                            </AdaptiveText>
                         </View>
                     ) : error ? (
                         <View className="items-center justify-center flex-1 p-4">
-                            <AdaptiveText size='base' className2="mb-4 text-center text-red-500">{error}</AdaptiveText>
+                            <AdaptiveText size="base" className2="mb-4 text-center text-red-500">
+                                {error}
+                            </AdaptiveText>
                             <TouchableOpacity
                                 className="px-4 py-2 rounded-lg bg-primary"
                                 onPress={() => {
                                     setIsLoading(true);
                                     setError(null);
                                     fetchMatches(
-                                        1, true, selectedGame, selectedPeriod, token, setMatches,
-                                        setHasMore, setPage, setIsLoading, setIsLoadingMore,
-                                        setIsRefreshing, setError, logout, navigation
+                                        1,
+                                        true,
+                                        selectedGame,
+                                        selectedPeriod,
+                                        token,
+                                        setMatches,
+                                        setHasMore,
+                                        setPage,
+                                        setIsLoading,
+                                        setIsLoadingMore,
+                                        setIsRefreshing,
+                                        setError,
+                                        logout,
+                                        navigation
                                     );
                                 }}
                             >
-                                <AdaptiveText size='base' className2="text-white">Try Again</AdaptiveText>
+                                <AdaptiveText size="base" className2="text-white">
+                                    Try Again
+                                </AdaptiveText>
                             </TouchableOpacity>
                         </View>
                     ) : (

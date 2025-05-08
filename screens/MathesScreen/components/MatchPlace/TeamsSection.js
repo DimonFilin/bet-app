@@ -3,17 +3,17 @@ import { View, TouchableOpacity } from 'react-native';
 import TeamDisplay from './TeamDisplay/TeamDisplay';
 import AdaptiveText from '../../../components/AdaptiveText';
 import PropTypes from 'prop-types';
-const TeamsSection = ({ 
-    match, 
-    hasBetOnTeamA, 
-    hasBetOnTeamB, 
-    selectedTeam, 
-    isCalculatorOpen, 
-    isSelected, 
-    onTeamSelect 
+const TeamsSection = ({
+    match,
+    hasBetOnTeamA,
+    hasBetOnTeamB,
+    selectedTeam,
+    isCalculatorOpen,
+    isSelected,
+    onTeamSelect,
 }) => {
     return (
-            <View className="flex-row items-center justify-between mb-3 sm:mb-6">
+        <View className="flex-row items-center justify-between mb-3 sm:mb-6">
             <TouchableOpacity
                 onPress={() => onTeamSelect(1)}
                 disabled={!isCalculatorOpen || !isSelected}
@@ -29,7 +29,9 @@ const TeamsSection = ({
             </TouchableOpacity>
 
             <View className="mx-2 sm:mx-4">
-                <AdaptiveText size="xl" className2="text-theme-subtle">VS</AdaptiveText>
+                <AdaptiveText size="xl" className2="text-theme-subtle">
+                    VS
+                </AdaptiveText>
             </View>
 
             <TouchableOpacity
@@ -57,6 +59,6 @@ TeamsSection.propTypes = {
     isCalculatorOpen: PropTypes.bool.isRequired,
     isSelected: PropTypes.bool.isRequired,
     onTeamSelect: PropTypes.func.isRequired,
-};   
+};
 
-export default TeamsSection; 
+export default TeamsSection;

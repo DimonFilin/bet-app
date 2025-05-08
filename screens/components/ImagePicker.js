@@ -1,10 +1,9 @@
-import { View, Image, TouchableOpacity } from 'react-native'
-import React, { useState, useEffect } from 'react'
+import { View, Image, TouchableOpacity } from 'react-native';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../dataConnection/AuthContext.js';
 import * as ImagePicker from 'expo-image-picker';
 import Spinner from 'react-native-loading-spinner-overlay';
 import { apiImage } from '../../dataConnection/apiImageRequests.js';
-
 
 export default function ImagePickerNew() {
     const [userId, setUserId] = useState(0);
@@ -19,9 +18,7 @@ export default function ImagePickerNew() {
                 const userData = user;
                 setUserId(userData.id);
 
-                const serverAvailable = await apiImage.checkServerAvailability();
-                console.log('Сервер доступен:', serverAvailable);
-
+                await apiImage.checkServerAvailability();
                 if (userData.id) {
                     await refreshImage(userData.id);
                 }
@@ -52,24 +49,20 @@ export default function ImagePickerNew() {
                 allowsEditing: true,
                 aspect: [1, 1],
                 quality: 0.5,
-
             });
 
             if (!result.canceled) {
                 await uploadImage(result.assets[0]);
-
             }
         } catch (error) {
             console.error('Error picking image:', error);
-
-        };
-    }
-    const uploadImage = async (image) => {
+        }
+    };
+    const uploadImage = async image => {
         try {
             setLoading(true);
             await apiImage.uploadImage(userId, image);
             await refreshImage(userId);
-
         } catch (error) {
             console.error('Error uploading image:', error);
         } finally {
@@ -77,7 +70,7 @@ export default function ImagePickerNew() {
         }
     };
 
-    const refreshImage = async (id) => {
+    const refreshImage = async id => {
         try {
             const exists = await apiImage.checkImageExists(id);
             setImageExists(exists);
@@ -107,15 +100,9 @@ export default function ImagePickerNew() {
                             resizeMode="cover"
                         />
                     )}
-
                 </View>
             </TouchableOpacity>
-            <Spinner
-                visible={loading}
-                textContent={'Загрузка...'}
-                textStyle={{ color: '#FFF' }}
-            />
-
+            <Spinner visible={loading} textContent={'Загрузка...'} textStyle={{ color: '#FFF' }} />
         </View>
     );
 }

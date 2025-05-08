@@ -11,7 +11,7 @@ export const checkForUser = async (user, updateUser) => {
             body: JSON.stringify({
                 email: user.email,
                 password: user.password,
-            })
+            }),
         });
         const data = await response.json();
         updateUser({ money: data.user.money });
@@ -28,18 +28,20 @@ export const fetchUserBets = async (user, token, setUserBets) => {
 
     try {
         api.init(token);
-        
-        const response = await api.get(`/bet/betByUserId/${user.id}?skipPagination=true&statusFilter=not_started,running`);
+
+        const response = await api.get(
+            `/bet/betByUserId/${user.id}?skipPagination=true&statusFilter=not_started,running`
+        );
         if (response && Array.isArray(response)) {
             setUserBets(response);
         } else if (response && response.data && Array.isArray(response.data)) {
             setUserBets(response.data);
         } else {
-            console.log('No bets or wrong format', response);
+            console.error('No bets or wrong format', response);
             setUserBets([]);
         }
     } catch (error) {
         console.error('Error in bets:', error);
         setUserBets([]);
     }
-}; 
+};

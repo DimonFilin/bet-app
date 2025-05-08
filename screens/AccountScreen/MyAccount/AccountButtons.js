@@ -6,49 +6,56 @@ import AdaptiveText from '../../components/AdaptiveText';
 import PropTypes from 'prop-types';
 
 const AccountButtons = () => {
-  const navigation = useNavigation();
-  const buttons = [
-    {
-      icon: require('../../../assets/icons/settings.png'),
-      text: 'Settings',
-      onPress: () => { navigation.push('InProgress'); }
-    },
-    {
-      icon: require('../../../assets/icons/edit.png'),
-      text: 'Edit profile',
-      onPress: () => { navigation.push('EditAccount'); }
-    },
-    {
-      icon: require('../../../assets/icons/link.png'),
-      text: 'Link other accounts',
-      onPress: () => { navigation.push('InProgress'); }
-    },
-  ];
+    const navigation = useNavigation();
+    const buttons = [
+        {
+            icon: require('../../../assets/icons/settings.png'),
+            text: 'Settings',
+            onPress: () => {
+                navigation.push('InProgress');
+            },
+        },
+        {
+            icon: require('../../../assets/icons/edit.png'),
+            text: 'Edit profile',
+            onPress: () => {
+                navigation.push('EditAccount');
+            },
+        },
+        {
+            icon: require('../../../assets/icons/link.png'),
+            text: 'Link other accounts',
+            onPress: () => {
+                navigation.push('InProgress');
+            },
+        },
+    ];
 
-  return (
-    <View className="space-y-2">
-      {buttons.map((button, index) => (
-        <BlueButton
-          key={index}
-          icon={button.icon}
-          text={button.text}
-          onPress={button.onPress}
-          classname="bg-transparent border border-theme-secondary"
-        >
-          <AdaptiveText size="base" className2="text-theme-primary">{button.text}</AdaptiveText>
-        </BlueButton>
-      ))}
-    </View>
-  );
+    return (
+        <View className="space-y-2">
+            {buttons.map((button, index) => (
+                <BlueButton
+                    key={index}
+                    icon={button.icon}
+                    text={button.text}
+                    onPress={button.onPress}
+                    classname="bg-transparent border border-theme-secondary"
+                >
+                    <AdaptiveText size="base" className2="text-theme-primary">
+                        {button.text}
+                    </AdaptiveText>
+                </BlueButton>
+            ))}
+        </View>
+    );
 };
 
 AccountButtons.propTypes = {
-  buttons: PropTypes.array.isRequired,
-}
+    buttons: PropTypes.array.isRequired,
+};
 
 AccountButtons.defaultProps = {
-  buttons: [],
-}
+    buttons: [],
+};
 
-
-export default AccountButtons; 
+export default AccountButtons;

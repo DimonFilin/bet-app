@@ -6,17 +6,17 @@ import { loadCache } from './teamImageCache';
 import { fetchTeamImage } from './teamImageService';
 import TeamImage from './TeamImage';
 const { width: screenWidth } = Dimensions.get('window');
-const TeamDisplay = ({ 
-    teamId, 
-    teamName, 
-    hasBet= false, 
-    isLeft = true, 
-    isSelected = false, 
+const TeamDisplay = ({
+    teamId,
+    teamName,
+    hasBet = false,
+    isLeft = true,
+    isSelected = false,
     isCalculatorOpen = false,
     onTeamSelect,
     showBorder = true,
     containerClassName = '',
-    textClassName = ''
+    textClassName = '',
 }) => {
     const [teamImage, setTeamImage] = useState(defaultTeamImage);
     const [isDefaultImage, setIsDefaultImage] = useState(true);
@@ -44,7 +44,7 @@ const TeamDisplay = ({
 
     const getBorderStyle = () => {
         if (!showBorder) return '';
-        
+
         if (isCalculatorOpen) {
             if (isSelected) {
                 return 'border-2 border-blue-500';
@@ -65,37 +65,39 @@ const TeamDisplay = ({
     };
 
     return (
-        <View 
+        <View
             className={`flex-1 flex-row justify-between items-center p-3 rounded-lg ${getBorderStyle()} ${containerClassName}`}
             onTouchEnd={handlePress}
         >
             {isLeft ? (
-                <View className='flex-row items-center justify-between flex-1'>
-                    <Text className={`mr-1 text-theme-primary text-left ${textClassName} text-xs sm:text-base md:text-xl`}
+                <View className="flex-row items-center justify-between flex-1">
+                    <Text
+                        className={`mr-1 text-theme-primary text-left ${textClassName} text-xs sm:text-base md:text-xl`}
                         style={{
                             width: screenWidth * 0.16,
                         }}
                     >
                         {teamName}
                     </Text>
-                    <TeamImage 
+                    <TeamImage
                         imageUrl={teamImage}
                         isDefaultImage={isDefaultImage}
                         isRight={false}
                         width={screenWidth * 0.08}
-                        className={`aspect-square object-contain`} 
+                        className={`aspect-square object-contain`}
                     />
                 </View>
             ) : (
-                <View className='flex-row items-center justify-between flex-1'>
-                    <TeamImage 
+                <View className="flex-row items-center justify-between flex-1">
+                    <TeamImage
                         imageUrl={teamImage}
                         isDefaultImage={isDefaultImage}
                         isRight={true}
                         width={screenWidth * 0.08}
-                        className={`aspect-square object-contain`} 
+                        className={`aspect-square object-contain`}
                     />
-                     <Text className={`ml-2  text-theme-primary text-right ${textClassName} text-xs sm:text-base md:text-xl`}
+                    <Text
+                        className={`ml-2  text-theme-primary text-right ${textClassName} text-xs sm:text-base md:text-xl`}
                         style={{
                             width: screenWidth * 0.16,
                         }}
@@ -118,7 +120,7 @@ TeamDisplay.propTypes = {
     onTeamSelect: PropTypes.func,
     showBorder: PropTypes.bool,
     containerClassName: PropTypes.string,
-    textClassName: PropTypes.string
+    textClassName: PropTypes.string,
 };
 
-export default TeamDisplay; 
+export default TeamDisplay;

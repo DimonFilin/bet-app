@@ -3,12 +3,11 @@ import NetInfo from '@react-native-community/netinfo';
 
 export const api = {
     token: null,
-    init: (tokenn) => {
+    init: tokenn => {
         api.token = tokenn;
     },
-    get: async (endpoint) => {
+    get: async endpoint => {
         try {
-            
             const state = await NetInfo.fetch();
             if (!state.isConnected) {
                 throw new Error('No internet connection');
@@ -16,9 +15,9 @@ export const api = {
 
             const response = await fetch(`${API_URL}${endpoint}`, {
                 headers: {
-                    'Authorization': `Bearer ${api.token}`,
+                    Authorization: `Bearer ${api.token}`,
                     'Content-Type': 'application/json',
-                }
+                },
             });
 
             if (!response.ok) {
@@ -42,10 +41,10 @@ export const api = {
             const response = await fetch(`${API_URL}${endpoint}`, {
                 method: 'POST',
                 headers: {
-                    'Authorization': `Bearer ${api.token}`,
+                    Authorization: `Bearer ${api.token}`,
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify(data)
+                body: JSON.stringify(data),
             });
 
             // if (!response.ok) {
@@ -68,10 +67,10 @@ export const api = {
             const response = await fetch(`${API_URL}${endpoint}`, {
                 method: 'PUT',
                 headers: {
-                    'Authorization': `Bearer ${api.token}`,
+                    Authorization: `Bearer ${api.token}`,
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify(data)
+                body: JSON.stringify(data),
             });
 
             if (!response.ok) {
@@ -94,13 +93,13 @@ export const api = {
             const response = await fetch(`${API_URL}/user/user/${userId}/change-name`, {
                 method: 'PUT',
                 headers: {
-                    'Authorization': `Bearer ${api.token}`,
+                    Authorization: `Bearer ${api.token}`,
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    "id": userId,
-                    "name": newName
-                })
+                    id: userId,
+                    name: newName,
+                }),
             });
 
             if (!response.ok) {
@@ -127,8 +126,8 @@ export const api = {
                 },
                 body: JSON.stringify({
                     email: user.email,
-                    password: user.password
-                })
+                    password: user.password,
+                }),
             });
 
             if (!response.ok) {

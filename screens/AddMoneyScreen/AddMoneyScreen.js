@@ -29,8 +29,6 @@ const AddMoneyScreen = () => {
         try {
             const coinCount = Math.floor(Math.random() * 50) + 10;
             const response = await api.put(`/user/user/${user.id}/add-money`, { sum: 1000 });
-            console.log(response);
-
             if (response) {
                 updateUser(response);
             }
@@ -53,12 +51,19 @@ const AddMoneyScreen = () => {
 
     return (
         <SafeAreaView className="flex-1 bg-theme-base">
-            <AdPlayer ref={adRef} onAdFinished={handleAfterAd} source={require('../../assets/advert_video.mp4')} />
+            <AdPlayer
+                ref={adRef}
+                onAdFinished={handleAfterAd}
+                source={require('../../assets/advert_video.mp4')}
+            />
             <Header title="Add Money" showBackButton={true} />
 
             <View className="items-center justify-center flex-1 px-4">
                 <View className="w-full p-8 bg-theme-accent rounded-2xl">
-                    <AdaptiveText size="3xl" className2="mb-4 font-bold text-center text-theme-primary">
+                    <AdaptiveText
+                        size="3xl"
+                        className2="mb-4 font-bold text-center text-theme-primary"
+                    >
                         Not enough coins. Get coins for free
                     </AdaptiveText>
                     <View className="relative items-center my-8">
@@ -67,7 +72,8 @@ const AddMoneyScreen = () => {
                             <Image
                                 source={require('../../assets/icons/coins-lg.png')}
                                 className="w-32 h-32"
-                                resizeMode="contain" />
+                                resizeMode="contain"
+                            />
                         </View>
                         <AdaptiveText size="3xl" className2="mt-4 font-bold text-theme-primary">
                             1000 gg
@@ -87,15 +93,13 @@ const AddMoneyScreen = () => {
                 </View>
             )}
 
-            <View className='absolute top-0 bottom-0 left-0 right-0 '>
-                {coins.map((coin) => (
+            <View className="absolute top-0 bottom-0 left-0 right-0 ">
+                {coins.map(coin => (
                     <AnimatedCoin
                         key={coin.id}
                         startPosition={coin.startPosition}
                         onAnimationEnd={() => {
-                            setCoins(prevCoins =>
-                                prevCoins.filter(c => c.id !== coin.id)
-                            );
+                            setCoins(prevCoins => prevCoins.filter(c => c.id !== coin.id));
                         }}
                     />
                 ))}

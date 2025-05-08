@@ -1,4 +1,11 @@
-import React, { View, TouchableOpacity, Image, Dimensions, Platform, StatusBar } from 'react-native';
+import React, {
+    View,
+    TouchableOpacity,
+    Image,
+    Dimensions,
+    Platform,
+    StatusBar,
+} from 'react-native';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { useAuth } from '../../dataConnection/AuthContext';
 import { useEffect, useState, useCallback } from 'react';
@@ -9,7 +16,7 @@ import PropTypes from 'prop-types';
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
-export default function Header({ title = '', showBackButton = false}) {
+export default function Header({ title = '', showBackButton = false }) {
     const statusBarHeight = Platform.OS === 'android' ? StatusBar.currentHeight : 0;
     const navigation = useNavigation();
     const { user, updateUser } = useAuth();
@@ -33,7 +40,7 @@ export default function Header({ title = '', showBackButton = false}) {
                 body: JSON.stringify({
                     email: user.email,
                     password: user.password,
-                })
+                }),
             });
             const data = await response.json();
             updateUser({ money: data.user.money });
@@ -43,7 +50,7 @@ export default function Header({ title = '', showBackButton = false}) {
         }
     };
 
-    const handleAddMoney =  () => {
+    const handleAddMoney = () => {
         navigation.navigate('AddMoney');
     };
 
@@ -60,30 +67,44 @@ export default function Header({ title = '', showBackButton = false}) {
     }, [user?.money]);
 
     return (
-        <View style={{ marginTop: statusBarHeight * -0.6 }} className="flex-row items-center justify-between px-4 pt-3 bg-theme-base min-h-[9%]">
+        <View
+            style={{ marginTop: statusBarHeight * -0.6 }}
+            className="flex-row items-center justify-between px-4 pt-3 bg-theme-base min-h-[9%]"
+        >
             {showBackButton ? (
                 <>
-                    <TouchableOpacity onPress={handleGoBack} className='w-[25%]'>
+                    <TouchableOpacity onPress={handleGoBack} className="w-[25%]">
                         <Image
                             source={require('../../assets/icons/back.png')}
-                            className='mt-1 ml-1'
+                            className="mt-1 ml-1"
                             style={{ width: screenWidth * 0.03, height: screenHeight * 0.024 }}
                         />
                     </TouchableOpacity>
-                    <AdaptiveText size="base" className2="flex-1 mx-2 ml-2 font-bold text-center text-theme-primary">
+                    <AdaptiveText
+                        size="base"
+                        className2="flex-1 mx-2 ml-2 font-bold text-center text-theme-primary"
+                    >
                         {title}
                     </AdaptiveText>
                 </>
             ) : (
-                <AdaptiveText size="xl" className2="font-bold text-theme-primary">{title}</AdaptiveText>
+                <AdaptiveText size="xl" className2="font-bold text-theme-primary">
+                    {title}
+                </AdaptiveText>
             )}
-            
+
             <View className="flex-row items-end">
-                <AdaptiveText size="base" className2="mr-2 text-theme-primary">{money}gg</AdaptiveText>
+                <AdaptiveText size="base" className2="mr-2 text-theme-primary">
+                    {money}gg
+                </AdaptiveText>
                 <TouchableOpacity onPress={handleAddMoney}>
                     <Image
                         source={moneyImage}
-                        style={{ width: screenWidth * 0.090, height: screenHeight * 0.041, marginRight: 8 }}
+                        style={{
+                            width: screenWidth * 0.09,
+                            height: screenHeight * 0.041,
+                            marginRight: 8,
+                        }}
                         resizeMode="contain"
                     />
                 </TouchableOpacity>

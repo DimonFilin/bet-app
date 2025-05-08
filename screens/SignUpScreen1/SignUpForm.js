@@ -5,16 +5,26 @@ import { handleFocus, handleBlur } from './handlers';
 import { AnimatedTextInput } from '../components/AnimatedTextInput';
 import PropTypes from 'prop-types';
 export const SignUpForm = ({
-    value, setValue, formData, setFormData, error = '', setError,
-    setIsFocused, placeholderText, setPlaceholderText, labelAnim,
-    handleSignup, message = '', isLoading
+    value,
+    setValue,
+    formData,
+    setFormData,
+    error = '',
+    setError,
+    setIsFocused,
+    placeholderText,
+    setPlaceholderText,
+    labelAnim,
+    handleSignup,
+    message = '',
+    isLoading,
 }) => {
     return (
         <View className="justify-between flex-1 w-full mx-4">
             <View className="flex items-center w-full">
                 <AnimatedTextInput
                     value={value}
-                    onChangeText={(text) => {
+                    onChangeText={text => {
                         const lowerCaseText = text.toLowerCase();
                         setValue(text);
                         setFormData({ ...formData, email: lowerCaseText });
@@ -23,23 +33,27 @@ export const SignUpForm = ({
                     placeholder={placeholderText}
                     error={error}
                     labelAnim={labelAnim}
-                    onFocus={() => handleFocus(setIsFocused, setPlaceholderText, labelAnim, "Email")}
-                    onBlur={() => handleBlur(value, setIsFocused, setPlaceholderText, labelAnim, "Your email")}
+                    onFocus={() =>
+                        handleFocus(setIsFocused, setPlaceholderText, labelAnim, 'Email')
+                    }
+                    onBlur={() =>
+                        handleBlur(value, setIsFocused, setPlaceholderText, labelAnim, 'Your email')
+                    }
                     keyboardType="email-address"
                 />
                 <BlueButton
                     text="Enter"
                     onPress={handleSignup}
                     disabled={isLoading}
-                    classname='w-[80%]'
+                    classname="w-[80%]"
                 />
             </View>
-            <View className='mx-auto w-[80%] text-center justify-center items-center'>
+            <View className="mx-auto w-[80%] text-center justify-center items-center">
                 <Text className="mb-1 text-sm text-center b-8 text-theme-primary">{message}</Text>
             </View>
         </View>
     );
-}; 
+};
 
 SignUpForm.propTypes = {
     value: PropTypes.string.isRequired,

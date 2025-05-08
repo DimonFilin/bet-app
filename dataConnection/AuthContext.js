@@ -14,10 +14,10 @@ export function AuthProvider({ children }) {
             await AsyncStorage.setItem('token', accessToken);
             setUser(userData);
             setToken(accessToken);
-            
+
             const storedUser = await AsyncStorage.getItem('user');
             const storedToken = await AsyncStorage.getItem('token');
-            
+
             if (!storedUser || !storedToken) {
                 throw new Error('Failed to save authentication data');
             }
@@ -53,12 +53,12 @@ export function AuthProvider({ children }) {
         loadStoredData();
     }, []);
 
-    const updateUser = async (newUserData) => {
+    const updateUser = async newUserData => {
         try {
             const storedUser = await AsyncStorage.getItem('user');
             const prevUser = storedUser ? JSON.parse(storedUser) : {};
             const updatedUser = { ...prevUser, ...newUserData };
-    
+
             await AsyncStorage.setItem('user', JSON.stringify(updatedUser));
             setUser(updatedUser);
         } catch (error) {
@@ -67,22 +67,24 @@ export function AuthProvider({ children }) {
     };
 
     return (
-        <AuthContext.Provider value={{
-            user,
-            token,
-            login,
-            logout,
-            updateUser,
-            loadStoredData,
-            isAuthenticated: !!token,
-        }}>
+        <AuthContext.Provider
+            value={{
+                user,
+                token,
+                login,
+                logout,
+                updateUser,
+                loadStoredData,
+                isAuthenticated: !!token,
+            }}
+        >
             {children}
         </AuthContext.Provider>
     );
 }
 
 AuthProvider.propTypes = {
-    children: PropTypes.node.isRequired
+    children: PropTypes.node.isRequired,
 };
 
 export function useAuth() {

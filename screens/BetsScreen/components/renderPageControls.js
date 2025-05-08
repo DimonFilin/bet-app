@@ -21,7 +21,9 @@ const renderPageControls = (position, currentPage, totalPages, setIsLoading, loa
     if (position === 'top' && currentPage === 1) return null;
 
     return (
-        <View className={`flex-row items-center justify-center py-2 ${position === 'top' ? 'border-b border-gray-700' : 'border-t border-gray-700'}`}>
+        <View
+            className={`flex-row items-center justify-center py-2 ${position === 'top' ? 'border-b border-gray-700' : 'border-t border-gray-700'}`}
+        >
             <TouchableOpacity
                 onPress={() => handlePrevPage(currentPage, setIsLoading, loadPage)}
                 disabled={currentPage === 1}
@@ -55,10 +57,10 @@ renderPageControls.propTypes = {
     totalPages: PropTypes.number.isRequired,
     setIsLoading: PropTypes.func.isRequired,
     loadPage: PropTypes.func.isRequired,
-}
+};
 
 renderPageControls.defaultProps = {
     position: 'bottom',
-}
+};
 
 export default renderPageControls;

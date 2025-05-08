@@ -4,13 +4,7 @@ import BlueButton from '../components/BlueButton';
 import { AnimatedTextInput } from '../components/AnimatedTextInput';
 import PropTypes from 'prop-types';
 
-const SignUpForm = ({ 
-    formData, 
-    setFormData, 
-    handleSignup, 
-    error, 
-    message 
-}) => {
+const SignUpForm = ({ formData, setFormData, handleSignup, error, message }) => {
     const [value, setValue] = useState('');
     const [, setIsFocused] = useState(false);
     const [placeholderText, setPlaceholderText] = useState('Your name');
@@ -18,7 +12,7 @@ const SignUpForm = ({
 
     const handleFocus = () => {
         setIsFocused(true);
-        setPlaceholderText("Name");
+        setPlaceholderText('Name');
         Animated.timing(labelAnim, {
             toValue: 1,
             duration: 150,
@@ -28,7 +22,7 @@ const SignUpForm = ({
 
     const handleBlur = () => {
         if (!value) {
-            setPlaceholderText("Your Name");
+            setPlaceholderText('Your Name');
             Animated.timing(labelAnim, {
                 toValue: 0,
                 duration: 150,
@@ -43,7 +37,7 @@ const SignUpForm = ({
             <View className="flex items-center w-full">
                 <AnimatedTextInput
                     value={value}
-                    onChangeText={(text) => {
+                    onChangeText={text => {
                         setValue(text);
                         setFormData({ ...formData, name: text });
                     }}
@@ -53,14 +47,12 @@ const SignUpForm = ({
                     onFocus={handleFocus}
                     onBlur={handleBlur}
                 />
-                <BlueButton
-                    text="Create account"
-                    onPress={handleSignup}
-                    classname='w-[80%]'
-                />
+                <BlueButton text="Create account" onPress={handleSignup} classname="w-[80%]" />
             </View>
-            <View className='items-center'>
-                <Text className="text-sm text-center mb-8 text-theme-primary w-[80%]">{message}</Text>
+            <View className="items-center">
+                <Text className="text-sm text-center mb-8 text-theme-primary w-[80%]">
+                    {message}
+                </Text>
             </View>
         </View>
     );
@@ -79,4 +71,4 @@ SignUpForm.defaultProps = {
     message: '',
 };
 
-export default SignUpForm; 
+export default SignUpForm;

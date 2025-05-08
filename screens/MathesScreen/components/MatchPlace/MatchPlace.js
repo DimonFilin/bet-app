@@ -7,11 +7,24 @@ import TeamsSection from './TeamsSection';
 import { useMatchAnimation } from './useMatchAnimation';
 import PropTypes from 'prop-types';
 
-const MatchPlace = ({ match, userBets = [], onMatchPress, index, isCalculatorOpen, isSelected, onCalculatorClose, totalMatches, onPlaceBet }) => {
-const { height: screenHeight } = Dimensions.get('window');
+const MatchPlace = ({
+    match,
+    userBets = [],
+    onMatchPress,
+    index,
+    isCalculatorOpen,
+    isSelected,
+    onCalculatorClose,
+    totalMatches,
+    onPlaceBet,
+}) => {
+    const { height: screenHeight } = Dimensions.get('window');
 
     const [selectedTeam, setSelectedTeam] = useState(null);
-    const { isExpanded, setIsExpanded, getAnimationStyles } = useMatchAnimation(isSelected, isCalculatorOpen);
+    const { isExpanded, setIsExpanded, getAnimationStyles } = useMatchAnimation(
+        isSelected,
+        isCalculatorOpen
+    );
 
     const handlePress = () => {
         if (isCalculatorOpen && !isSelected) return;
@@ -19,13 +32,13 @@ const { height: screenHeight } = Dimensions.get('window');
         onMatchPress(match.id, index);
     };
 
-    const handleTeamSelect = (teamId) => {
+    const handleTeamSelect = teamId => {
         if (isCalculatorOpen && isSelected) {
             setSelectedTeam(teamId);
         }
     };
 
-    const handlePlaceBet = (betData) => {
+    const handlePlaceBet = betData => {
         // setSelectedTeam(null);
         // setIsExpanded(false);
         // onCalculatorClose();
@@ -49,11 +62,13 @@ const { height: screenHeight } = Dimensions.get('window');
     const isSecondLastMatch = index === totalMatches - 2;
 
     const animationStyles = getAnimationStyles(isLastMatch, isSecondLastMatch);
-    
+
     return (
         <Animated.View style={{ transform: [{ translateY: animationStyles.translateY }] }}>
             <TouchableOpacity onPress={handlePress} className="mb-3">
-                <View className={`p-4 pb-0 mb-4 rounded-lg md:rounded-2xl bg-theme-accent border-theme-subtle border`}>
+                <View
+                    className={`p-4 pb-0 mb-4 rounded-lg md:rounded-2xl bg-theme-accent border-theme-subtle border`}
+                >
                     <MatchHeader
                         match={match}
                         hasBetOnTeamA={hasBetOnTeamA}
@@ -82,10 +97,7 @@ const { height: screenHeight } = Dimensions.get('window');
                     <MatchTimeStatus match={match} />
                 </View>
             </TouchableOpacity>
-            {isCalculatorOpen && isSelected && (
-                <View style={{ height: screenHeight * 0.23 }} />
-            )}
-
+            {isCalculatorOpen && isSelected && <View style={{ height: screenHeight * 0.23 }} />}
         </Animated.View>
     );
 };
@@ -101,8 +113,5 @@ MatchPlace.propTypes = {
     totalMatches: PropTypes.number.isRequired,
     onPlaceBet: PropTypes.func.isRequired,
 };
-
-
-
 
 export default MatchPlace;

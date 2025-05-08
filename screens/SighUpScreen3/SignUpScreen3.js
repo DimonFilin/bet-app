@@ -1,5 +1,5 @@
-import { View, Text, StatusBar, KeyboardAvoidingView, Platform } from 'react-native'
-import React, { useState, useEffect } from 'react'
+import { View, Text, StatusBar, KeyboardAvoidingView, Platform } from 'react-native';
+import React, { useState, useEffect } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useAuth } from '../../dataConnection/AuthContext.js';
@@ -17,7 +17,7 @@ export default function SignUpScreen3() {
         id: 0,
     });
     const [userId, setUserId] = useState(0);
-    const { updateUser, user, token} = useAuth();
+    const { updateUser, user, token } = useAuth();
     const [error, setError] = useState('');
     const [message] = useState('');
     const [isLoading, setIsLoading] = useState(false);
@@ -30,7 +30,6 @@ export default function SignUpScreen3() {
                     setUserId(userData.id);
                     setFormData({ ...userData });
                 } else {
-                    console.log("User data not available yet, waiting...");
                     setTimeout(() => {
                         if (user && user.id) {
                             setUserId(user.id);
@@ -63,7 +62,7 @@ export default function SignUpScreen3() {
                 );
             } catch (error) {
                 console.error('Signup error:', error);
-                setError(error.message || "Something went wrong. Please try again");
+                setError(error.message || 'Something went wrong. Please try again');
             } finally {
                 setIsLoading(false);
             }
@@ -86,12 +85,10 @@ export default function SignUpScreen3() {
                 style={{ flex: 1 }}
             >
                 <View className="items-center w-full h-full ">
-                    <Text className="text-theme-primary text-center text-[30px] mt-[20%] mb-[0%] font-semibold">Let&apos;s get started</Text>
-                    <ImagePickerNew
-                        userId={userId}
-                        isSignUp={true}
-                        className="my-[15%]"
-                    />
+                    <Text className="text-theme-primary text-center text-[30px] mt-[20%] mb-[0%] font-semibold">
+                        Let&apos;s get started
+                    </Text>
+                    <ImagePickerNew userId={userId} isSignUp={true} className="my-[15%]" />
 
                     <SignUpForm
                         formData={formData}

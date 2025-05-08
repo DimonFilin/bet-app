@@ -1,7 +1,7 @@
-export const sortMatches = (matches) => {
+export const sortMatches = matches => {
     const statusOrder = {
-        'running': 1,
-        'not_started': 2,
+        running: 1,
+        not_started: 2,
     };
 
     return [...matches].sort((a, b) => {

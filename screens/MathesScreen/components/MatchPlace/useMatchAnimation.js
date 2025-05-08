@@ -21,7 +21,7 @@ export const useMatchAnimation = (isSelected, isCalculatorOpen) => {
         }
     }, [isSelected, isCalculatorOpen]);
 
-    const animateExpand = (expand) => {
+    const animateExpand = expand => {
         Animated.parallel([
             Animated.timing(expandAnimation, {
                 toValue: expand ? 1 : 0,
@@ -38,40 +38,42 @@ export const useMatchAnimation = (isSelected, isCalculatorOpen) => {
                 friction: SPRING_FRICTION,
                 tension: SPRING_TENSION,
                 useNativeDriver: true,
-            })
+            }),
         ]).start();
     };
 
     const getAnimationStyles = (isLastMatch, isSecondLastMatch) => {
         const calculatorHeight = 0;
         const bottomPadding = 0;
-        const additionalOffset = isLastMatch ?
-            (calculatorHeight + bottomPadding) :
-            (isSecondLastMatch ? calculatorHeight / 2 : 0);
+        const additionalOffset = isLastMatch
+            ? calculatorHeight + bottomPadding
+            : isSecondLastMatch
+              ? calculatorHeight / 2
+              : 0;
 
         return {
             translateY: slideAnimation.interpolate({
                 inputRange: [0, 1],
-                outputRange: [0, -additionalOffset]
+                outputRange: [0, -additionalOffset],
             }),
             calculatorTranslateY: expandAnimation.interpolate({
                 inputRange: [0, 1],
-                outputRange: [-50, 0]
+                outputRange: [-50, 0],
             }),
             calculatorScale: scaleAnimation.interpolate({
                 inputRange: [0, 1],
-                outputRange: [0.8, 1]
+                outputRange: [0.8, 1],
             }),
             calculatorOpacity: expandAnimation.interpolate({
                 inputRange: [0, 0.5, 1],
-                outputRange: [0, 0.5, 1]
-            })
+                outputRange: [0, 0.5, 1],
+            }),
         };
     };
 
     return {
         isExpanded,
         setIsExpanded,
-        getAnimationStyles
+        getAnimationStyles,
     };
-}; 
+};

@@ -1,8 +1,12 @@
 import { Animated } from 'react-native';
 
-export const handleConfirmFocus = (setIsConfirmFocused, setConfirmPlaceholderText, confirmLabelAnim) => {
+export const handleConfirmFocus = (
+    setIsConfirmFocused,
+    setConfirmPlaceholderText,
+    confirmLabelAnim
+) => {
     setIsConfirmFocused(true);
-    setConfirmPlaceholderText("Confirm password");
+    setConfirmPlaceholderText('Confirm password');
     Animated.timing(confirmLabelAnim, {
         toValue: 1,
         duration: 150,
@@ -10,9 +14,14 @@ export const handleConfirmFocus = (setIsConfirmFocused, setConfirmPlaceholderTex
     }).start();
 };
 
-export const handleConfirmBlur = (confirmPassword, setIsConfirmFocused, setConfirmPlaceholderText, confirmLabelAnim) => {
+export const handleConfirmBlur = (
+    confirmPassword,
+    setIsConfirmFocused,
+    setConfirmPlaceholderText,
+    confirmLabelAnim
+) => {
     if (!confirmPassword) {
-        setConfirmPlaceholderText("Confirm password");
+        setConfirmPlaceholderText('Confirm password');
         Animated.timing(confirmLabelAnim, {
             toValue: 0,
             duration: 150,
@@ -20,4 +29,4 @@ export const handleConfirmBlur = (confirmPassword, setIsConfirmFocused, setConfi
         }).start();
     }
     setIsConfirmFocused(false);
-}; 
+};

@@ -11,7 +11,7 @@ export const checkForUser = async (email, password) => {
             body: JSON.stringify({
                 email: email,
                 password: password,
-            })
+            }),
         });
         return response;
     } catch (error) {
@@ -20,7 +20,7 @@ export const checkForUser = async (email, password) => {
     }
 };
 
-export const checkEmail = async (email) => {
+export const checkEmail = async email => {
     const lowercaseEmail = email.toString().toLowerCase();
 
     try {
@@ -30,8 +30,8 @@ export const checkEmail = async (email) => {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-                email: lowercaseEmail
-            })
+                email: lowercaseEmail,
+            }),
         });
 
         if (!response.ok) {
@@ -62,7 +62,15 @@ export const validateEmail = (email, setError) => {
     return true;
 };
 
-export const checkAuth = async (isAuthenticated, user, loadStoredData, login, isRegistrationComplete, navigation, setError) => {
+export const checkAuth = async (
+    isAuthenticated,
+    user,
+    loadStoredData,
+    login,
+    isRegistrationComplete,
+    navigation,
+    setError
+) => {
     await loadStoredData();
     setTimeout(async () => {
         if (isAuthenticated && user && user.email && user.password) {
@@ -78,9 +86,9 @@ export const checkAuth = async (isAuthenticated, user, loadStoredData, login, is
                     }
                     return;
                 }
-               
-                login({...data.user, password: user.password}, data.access_token);
-           
+
+                login({ ...data.user, password: user.password }, data.access_token);
+
                 if (isRegistrationComplete) {
                     navigation.replace('Matches');
                 } else {
@@ -101,22 +109,28 @@ export const handleSignup = async (formData, setError, setMessage, setIsLoading,
 
             switch (data.status) {
                 case 'available':
-                    await AsyncStorage.setItem('email', JSON.stringify(formData.email.toLowerCase()));
+                    await AsyncStorage.setItem(
+                        'email',
+                        JSON.stringify(formData.email.toLowerCase())
+                    );
                     navigation.navigate('SignUp2');
                     break;
                 case 'deleted':
-                    setError(data.message || "This account was deleted");
+                    setError(data.message || 'This account was deleted');
                     break;
                 case 'taken':
-                    await AsyncStorage.setItem('email', JSON.stringify(formData.email.toLowerCase()));
+                    await AsyncStorage.setItem(
+                        'email',
+                        JSON.stringify(formData.email.toLowerCase())
+                    );
                     navigation.navigate('Login');
                     break;
                 default:
-                    setError("Unknown status");
+                    setError('Unknown status');
             }
         } catch (error) {
-            setMessage("Something went wrong. Try to input email again");
-            setError("Network error occurred"+API_URL+formData.email);
+            setMessage('Something went wrong. Try to input email again');
+            setError('Network error occurred' + API_URL + formData.email);
         } finally {
             setIsLoading(false);
         }
@@ -133,8 +147,8 @@ export const createUser = async (email, password) => {
             body: JSON.stringify({
                 email,
                 password,
-                name: 'noname'
-            })
+                name: 'noname',
+            }),
         });
         const data = await response.json();
         return data;
@@ -159,7 +173,14 @@ export const validatePassword = (password, confirmPassword, setError, setConfirm
     return true;
 };
 
-export const handleSignup2 = async (formData, confirmPassword, setError, setConfirmPasswordError, login, navigation) => {
+export const handleSignup2 = async (
+    formData,
+    confirmPassword,
+    setError,
+    setConfirmPasswordError,
+    login,
+    navigation
+) => {
     if (!validatePassword(formData.password, confirmPassword, setError, setConfirmPasswordError)) {
         return;
     }
@@ -168,7 +189,7 @@ export const handleSignup2 = async (formData, confirmPassword, setError, setConf
         await createUser(formData.email, formData.password);
         const response2 = await checkForUser(formData.email, formData.password);
         const data = await response2.json();
-        
+
         if (!response2.ok) {
             if (response2.status === 401) {
                 setError(data.message || 'Wrong email or password');
@@ -178,13 +199,13 @@ export const handleSignup2 = async (formData, confirmPassword, setError, setConf
             return;
         }
 
-        login({...data.user, password: formData.password}, data.access_token);
-        
+        login({ ...data.user, password: formData.password }, data.access_token);
+
         setTimeout(() => {
             navigation.navigate('SignUp3');
         }, 100);
     } catch (error) {
         console.error(error.message);
-        setError("Something went wrong. Try to input password again");
+        setError('Something went wrong. Try to input password again');
     }
-}; 
+};

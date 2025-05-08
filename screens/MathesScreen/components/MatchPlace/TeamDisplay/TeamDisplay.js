@@ -17,9 +17,8 @@ const TeamDisplay = ({
     onTeamSelect,
     showBorder = true,
     containerClassName = '',
-    textClassName = ''
+    textClassName = '',
 }) => {
-    console.log("teamId", teamId);
     const [teamImage, setTeamImage] = useState(defaultTeamImage);
     const [isDefaultImage, setIsDefaultImage] = useState(true);
     const [, setIsCustomImage] = useState(false);
@@ -34,7 +33,7 @@ const TeamDisplay = ({
                 console.warn('TeamDisplay: teamId is undefined or null');
                 return;
             }
-            
+
             const imageUrl = await fetchTeamImage(teamId, teamName);
             if (imageUrl) {
                 setTeamImage(imageUrl);
@@ -77,8 +76,9 @@ const TeamDisplay = ({
             onTouchEnd={handlePress}
         >
             {isLeft ? (
-                <View className='flex flex-row items-center justify-between'>
-                    <Text className={` text-theme-primary text-left ${textClassName} text-xs sm:text-base md:text-xl`}
+                <View className="flex flex-row items-center justify-between">
+                    <Text
+                        className={` text-theme-primary text-left ${textClassName} text-xs sm:text-base md:text-xl`}
                         style={{
                             width: screenWidth * 0.16,
                         }}
@@ -102,7 +102,8 @@ const TeamDisplay = ({
                         isRight={true}
                         width={screenWidth * 0.09}
                     />
-                    <Text className={`ml-2  text-theme-primary text-right ${textClassName} text-xs sm:text-base md:text-xl`}
+                    <Text
+                        className={`ml-2  text-theme-primary text-right ${textClassName} text-xs sm:text-base md:text-xl`}
                         style={{
                             width: screenWidth * 0.16,
                         }}
@@ -128,4 +129,4 @@ TeamDisplay.propTypes = {
     textClassName: PropTypes.string,
 };
 
-export default TeamDisplay; 
+export default TeamDisplay;

@@ -10,11 +10,10 @@ const BetPlace = ({ bet }) => {
     const hasBetOnTeamB = bet.team == 2;
 
     return (
-        <View className={`p-4 pb-0 mb-7 rounded-lg bg-theme-accent border-theme-subtle border w-full`}>
-            <BetHeader
-                bet={bet}
-                status={bet.status}
-            />
+        <View
+            className={`p-4 pb-0 mb-7 rounded-lg bg-theme-accent border-theme-subtle border w-full`}
+        >
+            <BetHeader bet={bet} status={bet.status} />
             <TeamsSection
                 match={bet.match}
                 hasBetOnTeamA={hasBetOnTeamA}
@@ -32,6 +31,6 @@ BetPlace.propTypes = {
         sum: PropTypes.number.isRequired,
         status: PropTypes.string.isRequired,
     }).isRequired,
-}
+};
 
 export default BetPlace;

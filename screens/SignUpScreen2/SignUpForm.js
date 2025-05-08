@@ -8,17 +8,37 @@ import { AnimatedTextInput } from '../components/AnimatedTextInput';
 import AdaptiveText from '../components/AdaptiveText';
 
 export const SignUpForm = ({
-    value, setValue, formData, setFormData, setError, setIsFocused, setIsConfirmFocused, placeholderText,
-    setPlaceholderText, confirmPlaceholderText, setConfirmPlaceholderText, labelAnim, confirmLabelAnim,
-    showPassword, setShowPassword, showConfirmPassword, setShowConfirmPassword, confirmPassword,
-    setConfirmPassword, setConfirmPasswordError, handleSignup, error = '', confirmPasswordError = '', message = ''
+    value,
+    setValue,
+    formData,
+    setFormData,
+    setError,
+    setIsFocused,
+    setIsConfirmFocused,
+    placeholderText,
+    setPlaceholderText,
+    confirmPlaceholderText,
+    setConfirmPlaceholderText,
+    labelAnim,
+    confirmLabelAnim,
+    showPassword,
+    setShowPassword,
+    showConfirmPassword,
+    setShowConfirmPassword,
+    confirmPassword,
+    setConfirmPassword,
+    setConfirmPasswordError,
+    handleSignup,
+    error = '',
+    confirmPasswordError = '',
+    message = '',
 }) => {
     return (
         <View className="justify-between flex-1 w-full mx-4">
             <View className="flex items-center w-full">
                 <AnimatedTextInput
                     value={value}
-                    onChangeText={(text) => {
+                    onChangeText={text => {
                         setValue(text);
                         setFormData({ ...formData, password: text });
                         setError('');
@@ -26,8 +46,18 @@ export const SignUpForm = ({
                     placeholder={placeholderText}
                     error={error}
                     labelAnim={labelAnim}
-                    onFocus={() => handleFocus(setIsFocused, setPlaceholderText, labelAnim, "Password")}
-                    onBlur={() => handleBlur(value, setIsFocused, setPlaceholderText, labelAnim, "Your password")}
+                    onFocus={() =>
+                        handleFocus(setIsFocused, setPlaceholderText, labelAnim, 'Password')
+                    }
+                    onBlur={() =>
+                        handleBlur(
+                            value,
+                            setIsFocused,
+                            setPlaceholderText,
+                            labelAnim,
+                            'Your password'
+                        )
+                    }
                     secureTextEntry={true}
                     showPassword={showPassword}
                     setShowPassword={setShowPassword}
@@ -35,28 +65,39 @@ export const SignUpForm = ({
 
                 <AnimatedTextInput
                     value={confirmPassword}
-                    onChangeText={(text) => {
+                    onChangeText={text => {
                         setConfirmPassword(text);
                         setConfirmPasswordError('');
                     }}
                     placeholder={confirmPlaceholderText}
                     error={confirmPasswordError}
                     labelAnim={confirmLabelAnim}
-                    onFocus={() => handleConfirmFocus(setIsConfirmFocused, setConfirmPlaceholderText, confirmLabelAnim)}
-                    onBlur={() => handleConfirmBlur(confirmPassword, setIsConfirmFocused, setConfirmPlaceholderText, confirmLabelAnim)}
+                    onFocus={() =>
+                        handleConfirmFocus(
+                            setIsConfirmFocused,
+                            setConfirmPlaceholderText,
+                            confirmLabelAnim
+                        )
+                    }
+                    onBlur={() =>
+                        handleConfirmBlur(
+                            confirmPassword,
+                            setIsConfirmFocused,
+                            setConfirmPlaceholderText,
+                            confirmLabelAnim
+                        )
+                    }
                     secureTextEntry={true}
                     showPassword={showConfirmPassword}
                     setShowPassword={setShowConfirmPassword}
                 />
 
-                <BlueButton
-                    text="Enter"
-                    onPress={handleSignup}
-                    classname='w-[80%]'
-                />
+                <BlueButton text="Enter" onPress={handleSignup} classname="w-[80%]" />
             </View>
-            <View className='items-center'>
-                <AdaptiveText size="sm" className2="text-center mb-8 text-theme-primary w-[80%]">{message}</AdaptiveText>
+            <View className="items-center">
+                <AdaptiveText size="sm" className2="text-center mb-8 text-theme-primary w-[80%]">
+                    {message}
+                </AdaptiveText>
             </View>
         </View>
     );
@@ -65,7 +106,7 @@ export const SignUpForm = ({
 SignUpForm.propTypes = {
     value: PropTypes.string.isRequired,
     formData: PropTypes.shape({
-        password: PropTypes.string
+        password: PropTypes.string,
     }).isRequired,
     error: PropTypes.string,
     placeholderText: PropTypes.string.isRequired,
@@ -88,8 +129,7 @@ SignUpForm.propTypes = {
     setShowConfirmPassword: PropTypes.func.isRequired,
     setConfirmPassword: PropTypes.func.isRequired,
     setConfirmPasswordError: PropTypes.func.isRequired,
-    handleSignup: PropTypes.func.isRequired
+    handleSignup: PropTypes.func.isRequired,
 };
 
-
-export default SignUpForm; 
+export default SignUpForm;

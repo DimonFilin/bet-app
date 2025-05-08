@@ -1,5 +1,5 @@
-import { View, Image, StatusBar, KeyboardAvoidingView, Platform, Animated } from 'react-native'
-import React, { useState, useEffect, useRef } from 'react'
+import { View, Image, StatusBar, KeyboardAvoidingView, Platform, Animated } from 'react-native';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -13,10 +13,10 @@ export default function SignUpScreen2() {
     const { login, isAuthenticated } = useAuth();
     const [formData, setFormData] = useState({
         email: '',
-        password: ''
+        password: '',
     });
     const [error, setError] = useState('');
-    const [message, ] = useState('');
+    const [message] = useState('');
     const [value, setValue] = useState('');
     const [isFocused, setIsFocused] = useState(false);
     const [isConfirmFocused, setIsConfirmFocused] = useState(false);
@@ -43,7 +43,6 @@ export default function SignUpScreen2() {
                 if (storedEmail) {
                     const email = JSON.parse(storedEmail);
                     setFormData(prev => ({ ...prev, email: email }));
-                    console.log(`Email loaded: ${email}`);
                     await AsyncStorage.removeItem('email');
                 }
             } catch (error) {
@@ -70,9 +69,8 @@ export default function SignUpScreen2() {
                 style={{ flex: 1 }}
             >
                 <View className="items-center w-full h-full ">
-                    <View className="w-full h-[20%] ">
-                    </View>
-                    <View className='h-[20%] w-full flex justify-утв items-center'>
+                    <View className="w-full h-[20%] "></View>
+                    <View className="h-[20%] w-full flex justify-end items-center">
                         <Image
                             source={require('../../assets/logo1.png')}
                             className="w-[80%] h-full "
@@ -105,7 +103,16 @@ export default function SignUpScreen2() {
                         setConfirmPassword={setConfirmPassword}
                         confirmPasswordError={confirmPasswordError}
                         setConfirmPasswordError={setConfirmPasswordError}
-                        handleSignup={() => handleSignup(formData, confirmPassword, setError, login, navigation, setIsLoading)}
+                        handleSignup={() =>
+                            handleSignup(
+                                formData,
+                                confirmPassword,
+                                setError,
+                                login,
+                                navigation,
+                                setIsLoading
+                            )
+                        }
                         message={message}
                     />
                 </View>

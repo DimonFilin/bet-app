@@ -19,9 +19,11 @@ export default function BetsScreen() {
     const [totalPages, setTotalPages] = useState(1);
     const refreshIntervalRef = useRef(null);
 
-    const loadPage = async (pageNumber) => {
+    const loadPage = async pageNumber => {
         try {
-            const response = await api.get(`/bet/betByUserId/${user.id}?page=${pageNumber}&perPage=${PER_PAGE}&filter={}`);
+            const response = await api.get(
+                `/bet/betByUserId/${user.id}?page=${pageNumber}&perPage=${PER_PAGE}&filter={}`
+            );
             setBets(response.data);
             setTotalPages(response.totalPages);
             setCurrentPage(pageNumber);
@@ -36,15 +38,20 @@ export default function BetsScreen() {
 
     const updateCurrentPage = async () => {
         try {
-            const response = await api.get(`/bet/betByUserId/${user.id}?page=${currentPage}&perPage=${PER_PAGE}&filter={}`);
+            const response = await api.get(
+                `/bet/betByUserId/${user.id}?page=${currentPage}&perPage=${PER_PAGE}&filter={}`
+            );
             if (response.data.length > 0) {
                 setBets(prevBets => {
                     const newBets = [...prevBets];
                     response.data.forEach((newBet, index) => {
                         const existingBet = prevBets[index];
-                        if (!existingBet || existingBet.id !== newBet.id || 
-                            existingBet.status !== newBet.status || 
-                            existingBet.sum !== newBet.sum) {
+                        if (
+                            !existingBet ||
+                            existingBet.id !== newBet.id ||
+                            existingBet.status !== newBet.status ||
+                            existingBet.sum !== newBet.sum
+                        ) {
                             newBets[index] = newBet;
                         }
                     });
@@ -61,7 +68,7 @@ export default function BetsScreen() {
         await loadPage(currentPage);
     };
 
-    const handlePageChange = (newPage) => {
+    const handlePageChange = newPage => {
         loadPage(newPage);
     };
 

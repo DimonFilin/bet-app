@@ -18,7 +18,7 @@ export const NotificationProvider = ({ children }) => {
 
     showNotificationGlobal = showNotification;
 
-    const removeNotification = useCallback((id) => {
+    const removeNotification = useCallback(id => {
         setNotifications(prev => {
             const newNotifications = prev.filter(notification => notification.id !== id);
             return newNotifications;
@@ -43,10 +43,10 @@ export const NotificationProvider = ({ children }) => {
 };
 
 NotificationProvider.propTypes = {
-    children: PropTypes.node.isRequired
+    children: PropTypes.node.isRequired,
 };
 
-export const showNotification = (params) => {
+export const showNotification = params => {
     if (showNotificationGlobal) {
         showNotificationGlobal(params);
     } else {
@@ -61,4 +61,4 @@ export const useNotification = () => {
         throw new Error('useNotification must be used within a NotificationProvider');
     }
     return context;
-}; 
+};

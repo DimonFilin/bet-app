@@ -35,21 +35,17 @@ export default function UserBetsScreen() {
         fetchBetsAndMatches();
     }, []);
 
-    const handleMatchPress = (matchId) => {
+    const handleMatchPress = matchId => {
         navigation.navigate('MatchDetails', { matchId });
     };
 
     const renderItem = ({ item }) => (
-        <BetItem 
-            item={item} 
-            matches={matches} 
-            onMatchPress={handleMatchPress}
-        />
+        <BetItem item={item} matches={matches} onMatchPress={handleMatchPress} />
     );
 
     return (
         <View className="flex-1 pt-4 bg-background">
-            <Header title="My Bets"/>
+            <Header title="My Bets" />
             <FlatList
                 data={bets}
                 renderItem={renderItem}
@@ -58,7 +54,9 @@ export default function UserBetsScreen() {
                 contentContainerStyle={{ paddingBottom: 60 }}
                 ListEmptyComponent={
                     <View className="items-center justify-center flex-1 pt-10">
-                        <AdaptiveText size='base' className2="text-gray-500">No votes found</AdaptiveText>
+                        <AdaptiveText size="base" className2="text-gray-500">
+                            No votes found
+                        </AdaptiveText>
                     </View>
                 }
                 refreshing={false}
@@ -67,7 +65,7 @@ export default function UserBetsScreen() {
                         api.init(token);
                         const betsResponse = await api.get('/bet/betByUserId/' + user.id);
                         setBets(betsResponse);
-                        
+
                         const matchesResponse = await api.get('/match/matches');
                         const matchesMap = matchesResponse.reduce((acc, match) => {
                             acc[match.id] = match;

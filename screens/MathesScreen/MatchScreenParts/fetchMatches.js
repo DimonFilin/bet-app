@@ -43,13 +43,13 @@ export const fetchMatches = async (
         setPage(pageNum);
     } catch (error) {
         console.error('Error fetching matches:', error);
-        
+
         if (error.status === 401 || error.status === 403) {
             logout();
             navigation.replace('Login');
             return;
         }
-        
+
         setError('Failed to load matches. Please try again.');
     } finally {
         setIsLoading(false);

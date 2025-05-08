@@ -17,8 +17,8 @@ export const AnimatedCoin = ({ startPosition, onAnimationEnd }) => {
     React.useEffect(() => {
         const angle = getRandomNumber(0, 360);
         const distance = getRandomNumber(SCREEN_WIDTH * 0.1, SCREEN_WIDTH * 0.4);
-        const randomX = Math.cos(angle * Math.PI / 180) * distance;
-        const randomY = Math.sin(angle * Math.PI / 180) * distance;
+        const randomX = Math.cos((angle * Math.PI) / 180) * distance;
+        const randomY = Math.sin((angle * Math.PI) / 180) * distance;
 
         Animated.parallel([
             Animated.timing(translateX, {
@@ -54,43 +54,46 @@ export const AnimatedCoin = ({ startPosition, onAnimationEnd }) => {
     return (
         <Animated.Image
             source={require('../../assets/icons/coins-sm.png')}
-            style={[{
-                width: size,
-                height: size * 0.72,
-                position: 'absolute',
-                ...startPosition,
-                transform: [
-                    { translateX },
-                    { translateY },
-                    {
-                        rotate: rotate.interpolate({
-                            inputRange: [0, 1],
-                            outputRange: ['0deg', '360deg'],
-                        })
-                    },
-                    { scale },
-                ],
-            }]}
+            style={[
+                {
+                    width: size,
+                    height: size * 0.72,
+                    position: 'absolute',
+                    ...startPosition,
+                    transform: [
+                        { translateX },
+                        { translateY },
+                        {
+                            rotate: rotate.interpolate({
+                                inputRange: [0, 1],
+                                outputRange: ['0deg', '360deg'],
+                            }),
+                        },
+                        { scale },
+                    ],
+                },
+            ]}
         />
     );
 };
 
-export const createCoins = (count) => {
+export const createCoins = count => {
     const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
-    return Array(count).fill(0).map((_, index) => ({
-        id: index,
-        startPosition: {
-            left: SCREEN_WIDTH / 2 - 25,
-            top: SCREEN_HEIGHT / 2 - 18,
-        },
-    }));
+    return Array(count)
+        .fill(0)
+        .map((_, index) => ({
+            id: index,
+            startPosition: {
+                left: SCREEN_WIDTH / 2 - 25,
+                top: SCREEN_HEIGHT / 2 - 18,
+            },
+        }));
 };
 
 AnimatedCoin.propTypes = {
     startPosition: PropTypes.object.isRequired,
     onAnimationEnd: PropTypes.func.isRequired,
 };
-
 
 createCoins.propTypes = {
     count: PropTypes.number.isRequired,

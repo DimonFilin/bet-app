@@ -9,73 +9,76 @@ import BlueButton from '../components/BlueButton';
 import Header from '../components/Header';
 
 const MyAccountScreen = () => {
-  const { logout, user } = useAuth();
-  const navigation = useNavigation();
-  const [isImageModalVisible, setIsImageModalVisible] = useState(false);
-  const handleImagePress = () => {
-    setIsImageModalVisible(true);
-  };
-  const [imageTimestamp, setImageTimestamp] = useState(Date.now());
-  useFocusEffect(
-    React.useCallback(() => {
-      setImageTimestamp(Date.now());
-    }, [])
-  );
+    const { logout, user } = useAuth();
+    const navigation = useNavigation();
+    const [isImageModalVisible, setIsImageModalVisible] = useState(false);
+    const handleImagePress = () => {
+        setIsImageModalVisible(true);
+    };
+    const [imageTimestamp, setImageTimestamp] = useState(Date.now());
+    useFocusEffect(
+        React.useCallback(() => {
+            setImageTimestamp(Date.now());
+        }, [])
+    );
 
-  return (
-    <SafeAreaView className="flex-1 bg-theme-base">
-      <View className="flex-1">
-        <Header title="My account" />
-        
-        <View className="flex-1 p-4">
-          <UserProfile
-            onImagePress={handleImagePress}
-            imageTimestamp={imageTimestamp} />
-          <Modal
-            visible={isImageModalVisible}
-            transparent={true}
-            onRequestClose={() => setIsImageModalVisible(false)}
-          >
-            <TouchableOpacity
-              activeOpacity={1}
-              onPress={() => setIsImageModalVisible(false)}
-              className="items-center justify-center flex-1 bg-black/50"
-            >
-              <View className="w-[80%] aspect-square">
-                <Image
-                  source={{
-                    uri: `https://dimaf.edu.andarrr.co.uk/api/upload/${user?.id}.webp?timaspamp=${imageTimestamp}`,
-                  }}
-                  className="w-full h-full rounded-lg"
-                  onError={(e) => console.error('MyAccountScreen: Modal image loading error:', e.nativeEvent.error)}
-                />
-              </View>
-            </TouchableOpacity>
-          </Modal>
-          <View className="mt-4">
-            <AccountButtons />
-          </View>
-        </View>
+    return (
+        <SafeAreaView className="flex-1 bg-theme-base">
+            <View className="flex-1">
+                <Header title="My account" />
 
-        <View className="p-4">
-          <BlueButton
-            text="Log out"
-            onPress={async () => {
-              await logout();
-              navigation.reset({
-                index: 0,
-                routes: [{ name: 'SignUp1' }]
-              });
-            }}
-            classname="bg-transparent border border-theme-secondary"
-          />
-        </View>
-        <View className="w-[100%] g-[10%]"></View>
-      </View>
+                <View className="flex-1 p-4">
+                    <UserProfile onImagePress={handleImagePress} imageTimestamp={imageTimestamp} />
+                    <Modal
+                        visible={isImageModalVisible}
+                        transparent={true}
+                        onRequestClose={() => setIsImageModalVisible(false)}
+                    >
+                        <TouchableOpacity
+                            activeOpacity={1}
+                            onPress={() => setIsImageModalVisible(false)}
+                            className="items-center justify-center flex-1 bg-black/50"
+                        >
+                            <View className="w-[80%] aspect-square">
+                                <Image
+                                    source={{
+                                        uri: `https://dimaf.edu.andarrr.co.uk/api/upload/${user?.id}.webp?timaspamp=${imageTimestamp}`,
+                                    }}
+                                    className="w-full h-full rounded-lg"
+                                    onError={e =>
+                                        console.error(
+                                            'MyAccountScreen: Modal image loading error:',
+                                            e.nativeEvent.error
+                                        )
+                                    }
+                                />
+                            </View>
+                        </TouchableOpacity>
+                    </Modal>
+                    <View className="mt-4">
+                        <AccountButtons />
+                    </View>
+                </View>
 
-      <BottomNav currentRoute="MyAccount" />
-    </SafeAreaView>
-  );
+                <View className="p-4">
+                    <BlueButton
+                        text="Log out"
+                        onPress={async () => {
+                            await logout();
+                            navigation.reset({
+                                index: 0,
+                                routes: [{ name: 'SignUp1' }],
+                            });
+                        }}
+                        classname="bg-transparent border border-theme-secondary"
+                    />
+                </View>
+                <View className="w-[100%] g-[10%]"></View>
+            </View>
+
+            <BottomNav currentRoute="MyAccount" />
+        </SafeAreaView>
+    );
 };
 
 export default MyAccountScreen;

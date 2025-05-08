@@ -1,57 +1,57 @@
 {
-  "expo": {
-    "name": "Filin Bet",
-    "slug": "mobile-bet-api",
-    "icon": "./assets/logoApp.png",
-    "version": "1.0.1",
-    "orientation": "portrait",
-    "newArchEnabled": true,
-    "android": {
-      "package": "com.anonymous.mobilebetapi",
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/logoApp2.png",
-        "backgroundColor": "#191B28"
-      },
-      "permissions": [
-        "INTERNET",
-        "ACCESS_NETWORK_STATE",
-        "ACCESS_WIFI_STATE",
-        "CHANGE_NETWORK_STATE",
-        "CHANGE_WIFI_STATE",
-        "READ_EXTERNAL_STORAGE",
-        "WRITE_EXTERNAL_STORAGE",
-        "MANAGE_EXTERNAL_STORAGE",
-        "READ_PHONE_STATE",
-        "ACCESS_FINE_LOCATION",
-        "ACCESS_COARSE_LOCATION"
-      ],
-      "config": {
-        "usesCleartextTraffic": true
-      }
-    },
-    "plugins": [
-      [
-        "expo-build-properties",
-        {
-          "android": {
-            "gradleProperties": {
-              "expo.android.architecture": "arm64-v8a,armeabi-v7a"
+    "expo": {
+        "name": "Filin Bet",
+        "slug": "mobile-bet-api",
+        "icon": "./assets/logoApp.png",
+        "version": "1.0.1",
+        "orientation": "portrait",
+        "newArchEnabled": true,
+        "android": {
+            "package": "com.anonymous.mobilebetapi",
+            "adaptiveIcon": {
+                "foregroundImage": "./assets/logoApp2.png",
+                "backgroundColor": "#191B28"
+            },
+            "permissions": [
+                "INTERNET",
+                "ACCESS_NETWORK_STATE",
+                "ACCESS_WIFI_STATE",
+                "CHANGE_NETWORK_STATE",
+                "CHANGE_WIFI_STATE",
+                "READ_EXTERNAL_STORAGE",
+                "WRITE_EXTERNAL_STORAGE",
+                "MANAGE_EXTERNAL_STORAGE",
+                "READ_PHONE_STATE",
+                "ACCESS_FINE_LOCATION",
+                "ACCESS_COARSE_LOCATION"
+            ],
+            "config": {
+                "usesCleartextTraffic": true
             }
-          }
-        }
-      ],
-      [
-        "expo-image-picker",
-        {
-          "photosPermission": "The app accesses your photos to let you share them with your friends."
-        }
-      ]
-    ],
-    "extra": {
-      "eas": {
-        "projectId": "4c88ad27-8330-4b07-8238-a8962f844aba"
-      }
-    },
-    "owner": "filin_org"
-  }
+        },
+        "plugins": [
+            [
+                "expo-build-properties",
+                {
+                    "android": {
+                        "gradleProperties": {
+                            "expo.android.architecture": "arm64-v8a,armeabi-v7a"
+                        }
+                    }
+                }
+            ],
+            [
+                "expo-image-picker",
+                {
+                    "photosPermission": "The app accesses your photos to let you share them with your friends."
+                }
+            ]
+        ],
+        "extra": {
+            "eas": {
+                "projectId": "4c88ad27-8330-4b07-8238-a8962f844aba"
+            }
+        },
+        "owner": "filin_org"
+    }
 }

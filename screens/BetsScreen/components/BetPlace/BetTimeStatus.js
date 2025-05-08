@@ -4,17 +4,30 @@ import AdaptiveText from '../../../components/AdaptiveText';
 import PropTypes from 'prop-types';
 
 const BetFooter = ({ bet }) => {
-    const formatDate = (dateString) => {
+    const formatDate = dateString => {
         try {
             const date = new Date(dateString);
-            
+
             const dateGMT3 = new Date(date.getTime() + 3 * 60 * 60 * 1000);
             const day = dateGMT3.getUTCDate();
-            const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const monthNames = [
+                'Jan',
+                'Feb',
+                'Mar',
+                'Apr',
+                'May',
+                'Jun',
+                'Jul',
+                'Aug',
+                'Sep',
+                'Oct',
+                'Nov',
+                'Dec',
+            ];
             const month = monthNames[dateGMT3.getUTCMonth()];
             const hours = dateGMT3.getUTCHours().toString().padStart(2, '0');
             const minutes = dateGMT3.getUTCMinutes().toString().padStart(2, '0');
-            
+
             return `${day} ${month} ${hours}:${minutes}`;
         } catch (error) {
             return 'Invalid date';
@@ -45,12 +58,17 @@ const BetFooter = ({ bet }) => {
         }
     };
 
-
     return (
         <View className="flex-row items-center justify-between px-3 py-2">
-            <AdaptiveText size="sm" className2="text-theme-primary">{timeText}</AdaptiveText>
-            <View className={`p-1 md:p-2 lg:p-3 border-2 border-dashed rounded-full border-theme-subtle`}>
-                <AdaptiveText size="xs" className2={`px-2 ${getAmountStyle()}`}>{getAmountText()}</AdaptiveText>
+            <AdaptiveText size="sm" className2="text-theme-primary">
+                {timeText}
+            </AdaptiveText>
+            <View
+                className={`p-1 md:p-2 lg:p-3 border-2 border-dashed rounded-full border-theme-subtle`}
+            >
+                <AdaptiveText size="xs" className2={`px-2 ${getAmountStyle()}`}>
+                    {getAmountText()}
+                </AdaptiveText>
             </View>
         </View>
     );
@@ -62,6 +80,6 @@ BetFooter.propTypes = {
         sum: PropTypes.number.isRequired,
         status: PropTypes.string.isRequired,
     }).isRequired,
-}
+};
 
-export default BetFooter; 
+export default BetFooter;

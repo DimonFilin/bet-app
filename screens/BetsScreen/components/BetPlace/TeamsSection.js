@@ -3,10 +3,7 @@ import { View, Dimensions } from 'react-native';
 import BetPlaceTeamDisplay from '../../../components/TeamDisplay/TeamDisplay';
 import PropTypes from 'prop-types';
 
-const TeamsSection = ({
-    match, hasBetOnTeamA,
-    hasBetOnTeamB,
-}) => {
+const TeamsSection = ({ match, hasBetOnTeamA, hasBetOnTeamB }) => {
     const { width: screenWidth } = Dimensions.get('window');
     return (
         <View className="flex-row items-center justify-between w-full mb-3">
@@ -18,8 +15,7 @@ const TeamsSection = ({
                     isLeft={true}
                 />
             </View>
-            <View style={{ width: screenWidth * 0.1 }}>
-            </View>
+            <View style={{ width: screenWidth * 0.1 }}></View>
             <View className="flex-1">
                 <BetPlaceTeamDisplay
                     teamId={String(match.teamBId)}
@@ -36,6 +32,6 @@ TeamsSection.propTypes = {
     match: PropTypes.object.isRequired,
     hasBetOnTeamA: PropTypes.bool.isRequired,
     hasBetOnTeamB: PropTypes.bool.isRequired,
-}
+};
 
-export default TeamsSection; 
+export default TeamsSection;

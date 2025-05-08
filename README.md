@@ -11,3 +11,6 @@ npm i - to install the dependencies
 npx expo start - to run the app
 npx expo start --clear - to clear the cache
 eas build --profile preview --platform android - to build armv8 android apk
+npx eslint . - to check code formating using eslint
+npm run format:check - to check code for prettier config
+npm run format - to format code using prettier

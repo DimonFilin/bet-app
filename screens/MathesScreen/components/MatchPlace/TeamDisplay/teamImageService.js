@@ -14,10 +14,10 @@ export const fetchTeamImage = async (teamId, teamName) => {
     try {
         const response = await fetch(`https://api.pandascore.co/teams/${teamId}`, {
             headers: {
-                'Authorization': `Bearer ${PANDASCORE_TOKEN}`
-            }
+                Authorization: `Bearer ${PANDASCORE_TOKEN}`,
+            },
         });
-        
+
         if (response.ok) {
             const data = await response.json();
             if (data.image_url) {
@@ -28,11 +28,13 @@ export const fetchTeamImage = async (teamId, teamName) => {
                 return null;
             }
         } else {
-            console.warn(`Error loading image of team ${teamName} (ID: ${teamId}): ${response.status}`);
+            console.warn(
+                `Error loading image of team ${teamName} (ID: ${teamId}): ${response.status}`
+            );
             return null;
         }
     } catch (error) {
         console.warn(`Error loading image of team ${teamName} (ID: ${teamId}):`, error);
         return null;
     }
-}; 
+};

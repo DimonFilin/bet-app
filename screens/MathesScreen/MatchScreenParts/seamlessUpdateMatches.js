@@ -16,7 +16,7 @@ export const seamlessUpdateMatches = async (
             `/match/matches/${selectedGame ? `${selectedGame}` : ''}?page=1&perPage=20&filter=%7B%7D&order=asc&sort=time&from=${dateRange.from}&to=${dateRange.to}&upcoming=true`
         );
         const newMatches = sortMatches(response.data);
-        
+
         setMatches(prevMatches => {
             const existingMatchesMap = new Map();
             prevMatches.forEach(match => {
@@ -28,7 +28,7 @@ export const seamlessUpdateMatches = async (
                 if (existingMatch) {
                     return {
                         ...newMatch,
-                        userData: existingMatch.userData
+                        userData: existingMatch.userData,
                     };
                 } else {
                     return newMatch;
@@ -39,7 +39,7 @@ export const seamlessUpdateMatches = async (
             const matchesToKeep = prevMatches.filter(match => newMatchesIds.has(match.id));
 
             const finalMatches = [...updatedMatches];
-            
+
             if (newMatches.length > 0) {
                 const lastNewMatchId = newMatches[newMatches.length - 1].id;
                 const additionalMatches = matchesToKeep.filter(match => {
@@ -47,7 +47,7 @@ export const seamlessUpdateMatches = async (
                     const lastNewMatchIndex = prevMatches.findIndex(m => m.id === lastNewMatchId);
                     return matchIndex > lastNewMatchIndex;
                 });
-                
+
                 finalMatches.push(...additionalMatches);
             }
 
@@ -58,4 +58,4 @@ export const seamlessUpdateMatches = async (
     } catch (error) {
         console.error('Error during seamless update:', error);
     }
-}; 
+};

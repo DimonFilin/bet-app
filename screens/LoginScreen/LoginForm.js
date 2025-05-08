@@ -5,11 +5,7 @@ import { AnimatedTextInput } from '../components/AnimatedTextInput';
 import AdaptiveText from '../components/AdaptiveText';
 import PropTypes from 'prop-types';
 
-const LoginForm = ({
-    formData, setFormData,
-    error, setError, isLoading,
-    onSignup, navigation
-}) => {
+const LoginForm = ({ formData, setFormData, error, setError, isLoading, onSignup, navigation }) => {
     const [value, setValue] = useState('');
     const [, setIsFocused] = useState(false);
     const [placeholderText, setPlaceholderText] = useState('Your password');
@@ -18,7 +14,7 @@ const LoginForm = ({
 
     const handleFocus = () => {
         setIsFocused(true);
-        setPlaceholderText("Password");
+        setPlaceholderText('Password');
         Animated.timing(labelAnim, {
             toValue: 1,
             duration: 150,
@@ -28,7 +24,7 @@ const LoginForm = ({
 
     const handleBlur = () => {
         if (!value) {
-            setPlaceholderText("Your password");
+            setPlaceholderText('Your password');
             Animated.timing(labelAnim, {
                 toValue: 0,
                 duration: 150,
@@ -43,7 +39,7 @@ const LoginForm = ({
             <View className="flex items-center w-full">
                 <AnimatedTextInput
                     value={value}
-                    onChangeText={(text) => {
+                    onChangeText={text => {
                         setValue(text);
                         setFormData({ ...formData, password: text });
                         setError('');
@@ -51,21 +47,32 @@ const LoginForm = ({
                     placeholder={placeholderText}
                     error={error}
                     labelAnim={labelAnim}
-                    onFocus={() => handleFocus(setIsFocused, setPlaceholderText, labelAnim, "Password")}
-                    onBlur={() => handleBlur(value, setIsFocused, setPlaceholderText, labelAnim, "Your password")}
+                    onFocus={() =>
+                        handleFocus(setIsFocused, setPlaceholderText, labelAnim, 'Password')
+                    }
+                    onBlur={() =>
+                        handleBlur(
+                            value,
+                            setIsFocused,
+                            setPlaceholderText,
+                            labelAnim,
+                            'Your password'
+                        )
+                    }
                     secureTextEntry={true}
                     showPassword={showPassword}
                     setShowPassword={setShowPassword}
                 />
 
-
                 <BlueButton
                     text="Enter"
                     onPress={onSignup}
                     disabled={isLoading}
-                    classname='w-[80%]'
+                    classname="w-[80%]"
                 >
-                    <AdaptiveText size="base" className2="text-center text-white">Enter</AdaptiveText>
+                    <AdaptiveText size="base" className2="text-center text-white">
+                        Enter
+                    </AdaptiveText>
                 </BlueButton>
                 <TouchableOpacity
                     onPress={() => {
@@ -90,5 +97,5 @@ LoginForm.propTypes = {
     isLoading: PropTypes.bool.isRequired,
     onSignup: PropTypes.func.isRequired,
     navigation: PropTypes.object.isRequired,
-}
-export default LoginForm; 
+};
+export default LoginForm;

@@ -22,7 +22,14 @@ export const validateForm = (formData, confirmPassword, setError, setConfirmPass
     return true;
 };
 
-export const handleSignup = async (formData, confirmPassword, setError, login, navigation, setIsLoading) => {
+export const handleSignup = async (
+    formData,
+    confirmPassword,
+    setError,
+    login,
+    navigation,
+    setIsLoading
+) => {
     if (validateForm(formData, confirmPassword, setError, setError)) {
         setIsLoading(true);
         try {
@@ -42,7 +49,7 @@ export const handleSignup = async (formData, confirmPassword, setError, login, n
             login({ ...data.user, password: formData.password }, data.access_token);
 
             setTimeout(() => {
-                navigation.navigate('SignUp3', {fromSignUp2: true });
+                navigation.navigate('SignUp3', { fromSignUp2: true });
             }, 100);
         } catch (error) {
             setError(error.message || 'Failed to sign up');
@@ -50,4 +57,4 @@ export const handleSignup = async (formData, confirmPassword, setError, login, n
             setIsLoading(false);
         }
     }
-}; 
+};

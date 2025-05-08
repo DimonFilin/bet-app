@@ -6,20 +6,14 @@ export const handleRefresh = async (
 ) => {
     setIsRefreshing(true);
     setPage(1);
-    
+
     await seamlessUpdateMatches();
     await fetchUserBets();
-    
+
     setIsRefreshing(false);
 };
 
-export const handleLoadMore = (
-    isLoadingMore,
-    hasMore,
-    currentPage,
-    fetchMatches,
-    setPage
-) => {
+export const handleLoadMore = (isLoadingMore, hasMore, currentPage, fetchMatches, setPage) => {
     if (!isLoadingMore && hasMore) {
         const nextPage = currentPage + 1;
         fetchMatches(nextPage);
@@ -35,4 +29,4 @@ export const handleLoadMore = (
 //     });
 //     setMatches(sorted);
 //     setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
-// }; 
+// };

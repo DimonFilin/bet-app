@@ -3,8 +3,6 @@ import { API_URL } from '@env';
 export const apiImage = {
     uploadImage: async (userId, image) => {
         try {
-            console.log("id" + userId);
-
             return new Promise((resolve, reject) => {
                 const xhr = new XMLHttpRequest();
                 const formData = new FormData();
@@ -57,7 +55,7 @@ export const apiImage = {
             const response = await fetch(`${API_URL}/upload`, {
                 method: 'POST',
                 headers: {
-                    'Accept': 'application/json',
+                    Accept: 'application/json',
                     'Content-Type': 'multipart/form-data',
                 },
                 body: formData,
@@ -76,7 +74,7 @@ export const apiImage = {
         }
     },
 
-    getImage: async (userId) => {
+    getImage: async userId => {
         try {
             const timestamp = new Date().getTime();
             const imageUrl = `${API_URL}/upload/${userId}.webp?t=${timestamp}`;
@@ -87,7 +85,7 @@ export const apiImage = {
         }
     },
 
-    checkImageExists: async (userId) => {
+    checkImageExists: async userId => {
         try {
             const timestamp = new Date().getTime();
             const imageUrl = `${API_URL}/upload/${userId}.webp?t=${timestamp}`;
@@ -101,17 +99,16 @@ export const apiImage = {
 
     checkServerAvailability: async () => {
         try {
-            console.log(API_URL + '/upload');
             const response = await fetch(API_URL + 'upload', {
                 method: 'OPTIONS',
                 headers: {
-                    'Accept': 'application/json',
-                }
+                    Accept: 'application/json',
+                },
             });
             return response.ok;
         } catch (error) {
             console.error('Error:', error);
             return false;
         }
-    }
+    },
 };

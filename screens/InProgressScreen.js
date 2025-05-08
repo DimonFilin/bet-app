@@ -1,12 +1,12 @@
 import React, { useEffect } from 'react';
-import { View, } from 'react-native';
+import { View } from 'react-native';
 import Animated, {
     useAnimatedStyle,
     useSharedValue,
     withRepeat,
     withSequence,
     withTiming,
-    Easing
+    Easing,
 } from 'react-native-reanimated';
 import Header from './components/Header';
 import BottomNav from './components/BottomNav';
@@ -39,8 +39,8 @@ const InProgressScreen = () => {
             <View className="items-center justify-center flex-1 px-5">
                 <AdaptiveText size="3xl" className2="mb-4 text-theme-primary">
                     In Progress
-                </AdaptiveText>                
-                <AdaptiveText size='lg' className2="mb-8 text-center text-theme-subtle">
+                </AdaptiveText>
+                <AdaptiveText size="lg" className2="mb-8 text-center text-theme-subtle">
                     We are working on this screen right now
                 </AdaptiveText>
 
@@ -54,7 +54,7 @@ const InProgressScreen = () => {
                 </View>
             </View>
 
-            <BottomNav currentRoute={""} />
+            <BottomNav currentRoute={''} />
         </View>
     );
 };

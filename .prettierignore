@@ -1,0 +1,17 @@
+node_modules
+android/build
+ios/build
+.expo
+dist
+coverage
+*.log
+package-lock.json
+yarn.lock 
+eslint.config.mjs
+tailwind.config.js
+tsconfig.json
+README.md
+postcss.config.js
+package.json
+babel.config.js
+app.json

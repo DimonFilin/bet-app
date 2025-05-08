@@ -19,7 +19,7 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam = null }) => 
         }
     }, [match.id, selectedTeam]);
 
-    const handleNumberPress = (number) => {
+    const handleNumberPress = number => {
         if (betAmount.length < 7) {
             const newAmount = betAmount + number;
             setBetAmount(newAmount);
@@ -38,7 +38,7 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam = null }) => 
             await onPlaceBet({
                 matchId: match.id,
                 teamId: teamId,
-                amount: parseInt(betAmount)
+                amount: parseInt(betAmount),
             });
         } finally {
             setIsLoading(false);
@@ -74,15 +74,13 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam = null }) => 
 
     return (
         <View className="rounded-lg">
-            <Modal
-                visible={isLoading}
-                transparent={true}
-                animationType="fade"
-            >
+            <Modal visible={isLoading} transparent={true} animationType="fade">
                 <View className="items-center justify-center flex-1 bg-black/50">
                     <View className="p-4 rounded-lg">
                         <ActivityIndicator size="large" color="#FFFFFF" />
-                        <AdaptiveText className2="mt-2 text-center text-theme-primary">Placing bet...</AdaptiveText>
+                        <AdaptiveText className2="mt-2 text-center text-theme-primary">
+                            Placing bet...
+                        </AdaptiveText>
                     </View>
                 </View>
             </Modal>
@@ -100,53 +98,102 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam = null }) => 
                     <TouchableOpacity
                         onPress={handleDecrement}
                         className="items-center justify-center bg-gray-100 rounded-l-lg "
-                        style={{ width: singleButtonWidthNumber * 1.05, height: singleButtonWidthNumber }}
+                        style={{
+                            width: singleButtonWidthNumber * 1.05,
+                            height: singleButtonWidthNumber,
+                        }}
                     >
-                        <AdaptiveText size="lg" className2="text-black">−</AdaptiveText>
+                        <AdaptiveText size="lg" className2="text-black">
+                            −
+                        </AdaptiveText>
                     </TouchableOpacity>
 
-                    <View className="items-center justify-center bg-white"
-                        style={{ width: singleButtonWidthNumber * 2.2, height: singleButtonWidthNumber }}
+                    <View
+                        className="items-center justify-center bg-white"
+                        style={{
+                            width: singleButtonWidthNumber * 2.2,
+                            height: singleButtonWidthNumber,
+                        }}
                     >
-                        <AdaptiveText size="base" className2="text-black">{betAmount || '10'}</AdaptiveText>
+                        <AdaptiveText size="base" className2="text-black">
+                            {betAmount || '10'}
+                        </AdaptiveText>
                     </View>
 
                     <TouchableOpacity
                         onPress={handleIncrement}
                         className="items-center justify-center bg-gray-100 rounded-r-lg "
-                        style={{ width: singleButtonWidthNumber * 1.1, height: singleButtonWidthNumber }}
+                        style={{
+                            width: singleButtonWidthNumber * 1.1,
+                            height: singleButtonWidthNumber,
+                        }}
                     >
-                        <AdaptiveText size="lg" className2="text-black">+</AdaptiveText>
+                        <AdaptiveText size="lg" className2="text-black">
+                            +
+                        </AdaptiveText>
                     </TouchableOpacity>
                 </View>
 
-                <CalculatorButton text="⌫" onPress={handleDelete} width={singleButtonWidthNumber * 2.22} height={singleButtonWidthNumber} className='w-[36%]' />
-                <CalculatorButton text="Cancel" onPress={onCancel} width={singleButtonWidthNumber * 2.6388} height={singleButtonWidthNumber} />
+                <CalculatorButton
+                    text="⌫"
+                    onPress={handleDelete}
+                    width={singleButtonWidthNumber * 2.22}
+                    height={singleButtonWidthNumber}
+                    className="w-[36%]"
+                />
+                <CalculatorButton
+                    text="Cancel"
+                    onPress={onCancel}
+                    width={singleButtonWidthNumber * 2.6388}
+                    height={singleButtonWidthNumber}
+                />
             </View>
 
             <View className="relative">
                 <View className="flex-row flex-wrap justify-between mb-2">
-                    {[1, 2, 3, 4, 5, 6].map((number) => (
-                        <NumberButton key={number} number={number} onPress={handleNumberPress} width={singleButtonWidthNumber} height={singleButtonWidthNumber} />
+                    {[1, 2, 3, 4, 5, 6].map(number => (
+                        <NumberButton
+                            key={number}
+                            number={number}
+                            onPress={handleNumberPress}
+                            width={singleButtonWidthNumber}
+                            height={singleButtonWidthNumber}
+                        />
                     ))}
-                    <View className='w-[29%] h-10' />
-
+                    <View className="w-[29%] h-10" />
                 </View>
 
                 <View className="flex-row flex-wrap justify-between">
-                    {[7, 8, 9, 0].map((number) => (
-                        <NumberButton key={number} number={number} onPress={handleNumberPress} width={singleButtonWidthNumber} height={singleButtonWidthNumber} />
+                    {[7, 8, 9, 0].map(number => (
+                        <NumberButton
+                            key={number}
+                            number={number}
+                            onPress={handleNumberPress}
+                            width={singleButtonWidthNumber}
+                            height={singleButtonWidthNumber}
+                        />
                     ))}
-                    <CalculatorButton text="00" onPress={() => handleNumberPress('00')} width={singleButtonWidthNumber * 2.2} height={singleButtonWidthNumber} />
+                    <CalculatorButton
+                        text="00"
+                        onPress={() => handleNumberPress('00')}
+                        width={singleButtonWidthNumber * 2.2}
+                        height={singleButtonWidthNumber}
+                    />
 
-                    <View className='w-[29%] h-10' />
+                    <View className="w-[29%] h-10" />
                 </View>
 
-                <CalculatorButton onPress={handlePlaceBet} isVoteButton={true} height={singleButtonWidthNumber * 2.361} width={singleButtonWidthNumber * 2.61} text='Vote' />
+                <CalculatorButton
+                    onPress={handlePlaceBet}
+                    isVoteButton={true}
+                    height={singleButtonWidthNumber * 2.361}
+                    width={singleButtonWidthNumber * 2.61}
+                    text="Vote"
+                />
             </View>
         </View>
     );
-}
+};
 
 BetCalculator.propTypes = {
     match: PropTypes.object.isRequired,
@@ -155,5 +202,4 @@ BetCalculator.propTypes = {
     selectedTeam: PropTypes.number,
 };
 
-
-export default BetCalculator; 
+export default BetCalculator;

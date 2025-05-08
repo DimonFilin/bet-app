@@ -12,131 +12,134 @@ import { AnimatedTextInput } from '../components/AnimatedTextInput';
 import { Animated } from 'react-native';
 
 const EditAccountScreen = () => {
-  const { user, updateUser } = useAuth();
-  const navigation = useNavigation();
-  const [name, setName] = useState(user?.name || '');
-  const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [tempImageUri, setTempImageUri] = useState(null);
-  const [isImageModalVisible, setIsImageModalVisible] = useState(false);
-  const [, setIsFocused] = useState(false);
-  const [placeholderText, setPlaceholderText] = useState('');
-  const labelAnim = useRef(new Animated.Value(0)).current;
+    const { user, updateUser } = useAuth();
+    const navigation = useNavigation();
+    const [name, setName] = useState(user?.name || '');
+    const [error, setError] = useState('');
+    const [loading, setLoading] = useState(false);
+    const [tempImageUri, setTempImageUri] = useState(null);
+    const [isImageModalVisible, setIsImageModalVisible] = useState(false);
+    const [, setIsFocused] = useState(false);
+    const [placeholderText, setPlaceholderText] = useState('');
+    const labelAnim = useRef(new Animated.Value(0)).current;
 
-  useEffect(() => {
-    if (user?.id) {
-      const timestamp = new Date().getTime();
-      setTempImageUri(`https://dimaf.edu.andarrr.co.uk/api/upload/${user.id}.webp?t=${timestamp}`);
-    }
-  }, [user]);
+    useEffect(() => {
+        if (user?.id) {
+            const timestamp = new Date().getTime();
+            setTempImageUri(
+                `https://dimaf.edu.andarrr.co.uk/api/upload/${user.id}.webp?t=${timestamp}`
+            );
+        }
+    }, [user]);
 
-  const handleImageChange = (uri) => {
-    setTempImageUri(uri);
-  };
+    const handleImageChange = uri => {
+        setTempImageUri(uri);
+    };
 
-  const handleImagePress = () => {
-    setIsImageModalVisible(true);
-  };
+    const handleImagePress = () => {
+        setIsImageModalVisible(true);
+    };
 
-  const handleFocus = () => {
-    setIsFocused(true);
-    setPlaceholderText("Name");
-    Animated.timing(labelAnim, {
-      toValue: 1,
-      duration: 150,
-      useNativeDriver: false,
-    }).start();
-  };
+    const handleFocus = () => {
+        setIsFocused(true);
+        setPlaceholderText('Name');
+        Animated.timing(labelAnim, {
+            toValue: 1,
+            duration: 150,
+            useNativeDriver: false,
+        }).start();
+    };
 
-  const handleBlur = () => {
-    if (!name) {
-      setPlaceholderText("");
-      Animated.timing(labelAnim, {
-        toValue: 0,
-        duration: 150,
-        useNativeDriver: false,
-      }).start();
-    }
-    setIsFocused(false);
-  };
+    const handleBlur = () => {
+        if (!name) {
+            setPlaceholderText('');
+            Animated.timing(labelAnim, {
+                toValue: 0,
+                duration: 150,
+                useNativeDriver: false,
+            }).start();
+        }
+        setIsFocused(false);
+    };
 
-  const handleSave = async () => {
-    try {
-      setLoading(true);
-      if (name.length < 3) {
-        setError('Name must be at least 3 characters long');
-        setLoading(false);
-        return;
-      }
-      await handleSaveChanges(setLoading, name, user, updateUser, tempImageUri, setError, navigation);
-    } catch (error) {
-      console.error('Error saving changes:', error);
-      setError(error.message || 'Failed to save changes');
-    } finally {
-      setLoading(false);
-    }
-  };
+    const handleSave = async () => {
+        try {
+            setLoading(true);
+            if (name.length < 3) {
+                setError('Name must be at least 3 characters long');
+                setLoading(false);
+                return;
+            }
+            await handleSaveChanges(
+                setLoading,
+                name,
+                user,
+                updateUser,
+                tempImageUri,
+                setError,
+                navigation
+            );
+        } catch (error) {
+            console.error('Error saving changes:', error);
+            setError(error.message || 'Failed to save changes');
+        } finally {
+            setLoading(false);
+        }
+    };
 
+    return (
+        <SafeAreaView className="flex-1 bg-theme-base">
+            <View className="flex-1">
+                <Header title="Edit account" showBackButton={true} />
 
-  return (
-    <SafeAreaView className="flex-1 bg-theme-base">
-      <View className="flex-1">
-        <Header 
-          title="Edit account" 
-          showBackButton={true}
-        />
+                <View className="items-center flex-1 p-4">
+                    <ImagePickerComponent
+                        userId={user?.id}
+                        onImageChange={handleImageChange}
+                        onImagePress={handleImagePress}
+                        className2="mt-5 mb-10"
+                    />
 
-        <View className="items-center flex-1 p-4">
-          <ImagePickerComponent
-            userId={user?.id}
-            onImageChange={handleImageChange}
-            onImagePress={handleImagePress}
-            className2="mt-5 mb-10"
-          />
+                    <Modal
+                        visible={isImageModalVisible}
+                        transparent={true}
+                        onRequestClose={() => setIsImageModalVisible(false)}
+                    >
+                        <TouchableOpacity
+                            activeOpacity={1}
+                            onPress={() => setIsImageModalVisible(false)}
+                            className="items-center justify-center flex-1 bg-black/50"
+                        >
+                            <View className="w-[80%] aspect-square">
+                                <Image
+                                    source={{ uri: tempImageUri }}
+                                    className="w-full h-full rounded-lg"
+                                />
+                            </View>
+                        </TouchableOpacity>
+                    </Modal>
 
-          <Modal
-            visible={isImageModalVisible}
-            transparent={true}
-            onRequestClose={() => setIsImageModalVisible(false)}
-          >
-            <TouchableOpacity
-              activeOpacity={1}
-              onPress={() => setIsImageModalVisible(false)}
-              className="items-center justify-center flex-1 bg-black/50"
-            >
-              <View className="w-[80%] aspect-square">
-                <Image
-                  source={{ uri: tempImageUri }}
-                  className="w-full h-full rounded-lg"
-                />
-              </View>
-            </TouchableOpacity>
-          </Modal>
+                    <AnimatedTextInput
+                        value={name}
+                        onChangeText={setName}
+                        placeholder={placeholderText}
+                        error={error}
+                        labelAnim={labelAnim}
+                        onFocus={handleFocus}
+                        onBlur={handleBlur}
+                        className2="w-[85%] mb-0"
+                    />
 
-          <AnimatedTextInput
-            value={name}
-            onChangeText={setName}
-            placeholder={placeholderText}
-            error={error}
-            labelAnim={labelAnim}
-            onFocus={handleFocus}
-            onBlur={handleBlur}
-            className2="w-[85%] mb-0"
-          />
+                    <View className=" w-[85%]">
+                        <BlueButton text="Save changes" onPress={handleSave} />
+                    </View>
+                </View>
+            </View>
 
-          <View className=" w-[85%]">
-            <BlueButton
-              text="Save changes"
-              onPress={handleSave}
-            />
-          </View>
-        </View>
-      </View>
-
-      <BottomNav currentRoute="MyAccount" />
-      <Spinner visible={loading} textContent={'Loading...'} textStyle={{ color: '#FFF' }} />
-    </SafeAreaView>
-  );
+            <BottomNav currentRoute="MyAccount" />
+            <Spinner visible={loading} textContent={'Loading...'} textStyle={{ color: '#FFF' }} />
+        </SafeAreaView>
+    );
 };
 
 export default EditAccountScreen;

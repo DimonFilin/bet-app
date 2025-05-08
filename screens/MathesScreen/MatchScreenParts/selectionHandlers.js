@@ -1,4 +1,4 @@
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import AsyncStorage from '@react-native-async-storage/async-storage';
 export const handleGameSelect = (game, setSelectedGame) => {
     setSelectedGame(game);
 };
@@ -21,12 +21,12 @@ export const handleMatchPress = (
     if (!isCalculatorOpen) {
         setSelectedMatchIndex(index);
         setIsCalculatorOpen(true);
-        
+
         if (flatListRef.current) {
             flatListRef.current.scrollToIndex({
                 index,
                 animated: true,
-                viewPosition: 0
+                viewPosition: 0,
             });
         }
     }
@@ -40,9 +40,9 @@ export const handleCalculatorClose = (
 ) => {
     setIsCalculatorOpen(false);
     setSelectedMatchIndex(null);
-    
+
     if (selectedMatchIndex !== null && matches[selectedMatchIndex]) {
         const matchId = matches[selectedMatchIndex].id;
         AsyncStorage.removeItem(`bet_calculator_${matchId}`);
     }
-}; 
+};

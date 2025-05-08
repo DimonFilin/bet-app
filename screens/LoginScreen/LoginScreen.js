@@ -1,4 +1,4 @@
-import { View, Image, StatusBar, KeyboardAvoidingView, Platform} from 'react-native';
+import { View, Image, StatusBar, KeyboardAvoidingView, Platform } from 'react-native';
 import React, { useState, useEffect } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -12,7 +12,7 @@ export default function LoginScreen() {
     const navigation = useNavigation();
     const [formData, setFormData] = useState({
         email: '',
-        password: ''
+        password: '',
     });
     const { login } = useAuth();
     const [error, setError] = useState('');
@@ -60,7 +60,7 @@ export default function LoginScreen() {
             >
                 <View className="items-center w-full h-full ">
                     <View className="w-full h-[20%] " />
-                    <View className='h-[20%] w-full flex justify-утв items-center'>
+                    <View className="h-[20%] w-full flex justify-утв items-center">
                         <Image
                             source={require('../../assets/logo1.png')}
                             className="w-[80%] h-full "

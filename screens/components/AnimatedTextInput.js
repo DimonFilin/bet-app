@@ -40,17 +40,19 @@ export const AnimatedTextInput = ({
     };
 
     return (
-        <View className={`w-[80%] mb-4 ${className2}`}
+        <View
+            className={`w-[80%] mb-4 ${className2}`}
             style={{
                 width: screenWidth * 0.8,
                 marginBottom: screenHeight * 0.023,
             }}
         >
             <View style={{ position: 'relative' }}>
-                <View className={`px-0 py-0 border ${error ? 'border-red-500' : 'border-white/30'} w-full bg-black/10`}
+                <View
+                    className={`px-0 py-0 border ${error ? 'border-red-500' : 'border-white/30'} w-full bg-black/10`}
                     style={{
-                        borderRadius: screenHeight * 0.069 / 2,
-                        overflow: 'hidden'
+                        borderRadius: (screenHeight * 0.069) / 2,
+                        overflow: 'hidden',
                     }}
                 >
                     <View className="flex-row items-center">
@@ -69,7 +71,7 @@ export const AnimatedTextInput = ({
                             style={{
                                 marginLeft: screenWidth * 0.022,
                                 height: screenHeight * 0.069,
-                                borderRadius: screenHeight * 0.069 / 2,
+                                borderRadius: (screenHeight * 0.069) / 2,
                                 paddingHorizontal: screenWidth * 0.039,
                                 fontSize: screenWidth * 0.039,
                             }}
@@ -96,20 +98,22 @@ export const AnimatedTextInput = ({
                         style={{
                             position: 'absolute',
                             right: screenWidth * 0.039,
-                            top: screenHeight * 0.069 / 2 - screenWidth * 0.029,
+                            top: (screenHeight * 0.069) / 2 - screenWidth * 0.029,
                             zIndex: 3,
                         }}
                     >
-                        <Ionicons 
-                            name={showPassword ? "eye-off" : "eye"} 
+                        <Ionicons
+                            name={showPassword ? 'eye-off' : 'eye'}
                             size={screenWidth * 0.058}
-                            color="white" 
+                            color="white"
                         />
                     </Pressable>
                 )}
             </View>
             {error && (
-                <AdaptiveText size="sm" className2="mb-2 ml-3 text-red-500">{error}</AdaptiveText>
+                <AdaptiveText size="sm" className2="mb-2 ml-3 text-red-500">
+                    {error}
+                </AdaptiveText>
             )}
         </View>
     );

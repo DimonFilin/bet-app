@@ -7,4 +7,4 @@ export * from './seamlessUpdateMatches';
 export * from './getDateRange';
 export * from './betHandlers';
 export { default as GameList } from './GameList';
-export { default as MatchList } from './MatchList'; 
+export { default as MatchList } from './MatchList';

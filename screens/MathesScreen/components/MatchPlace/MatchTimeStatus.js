@@ -20,7 +20,7 @@ const MatchTimeStatus = ({ match }) => {
 
     const formatTime = () => {
         if (isBefore) return '';
-        
+
         if (diffMinutes >= 1) {
             const hours = Math.floor(diffMinutes / 60);
             const minutes = diffMinutes % 60;
@@ -30,7 +30,6 @@ const MatchTimeStatus = ({ match }) => {
         }
     };
 
-    
     let statusText = '';
     let statusColor = 'text-white';
 
@@ -59,7 +58,10 @@ const MatchTimeStatus = ({ match }) => {
                 </View>
                 <View className="textSize-base sm:textSize-lg">
                     {!isBefore && match.status == 'not_started' ? (
-                        <AdaptiveText size="sm" className2="text-theme-primary">{`${formatTime()}`}</AdaptiveText>
+                        <AdaptiveText
+                            size="sm"
+                            className2="text-theme-primary"
+                        >{`${formatTime()}`}</AdaptiveText>
                     ) : (
                         <AdaptiveText size="sm" className2={`mt-1 font-bold ${statusColor}`}>
                             {statusText}
@@ -75,4 +77,4 @@ MatchTimeStatus.propTypes = {
     match: PropTypes.object.isRequired,
 };
 
-export default MatchTimeStatus; 
+export default MatchTimeStatus;

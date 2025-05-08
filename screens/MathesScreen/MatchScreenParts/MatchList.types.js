@@ -10,14 +10,14 @@ export const MemoizedMatchPlacePropTypes = {
     onCalculatorClose: PropTypes.func.isRequired,
     totalMatches: PropTypes.number.isRequired,
     onPlaceBet: PropTypes.func.isRequired,
-    shouldReset: PropTypes.bool.isRequired
+    shouldReset: PropTypes.bool.isRequired,
 };
 
 export const MatchListPropTypes = {
     matches: PropTypes.array.isRequired,
     userBets: PropTypes.array.isRequired,
     isCalculatorOpen: PropTypes.bool.isRequired,
-    selectedMatchIndex: PropTypes.number,    
+    selectedMatchIndex: PropTypes.number,
     setIsCalculatorOpen: PropTypes.func.isRequired,
     setSelectedMatchIndex: PropTypes.func.isRequired,
     flatListRef: PropTypes.object.isRequired,
@@ -38,4 +38,4 @@ export const MatchListPropTypes = {
     updateUser: PropTypes.func.isRequired,
     navigation: PropTypes.object.isRequired,
     setUserBets: PropTypes.func.isRequired,
-}; 
+};

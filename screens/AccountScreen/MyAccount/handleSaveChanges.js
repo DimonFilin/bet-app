@@ -1,32 +1,41 @@
 import { api } from '../../../dataConnection/apiRequests';
 import { apiImage } from '../../../dataConnection/apiImageRequests';
 
-export default async function handleSaveChanges(setLoading, name, user, updateUser, tempImageUri, setError, navigation) {
-  setLoading(true);
-  try {
-    let hasChanges = false;
+export default async function handleSaveChanges(
+    setLoading,
+    name,
+    user,
+    updateUser,
+    tempImageUri,
+    setError,
+    navigation
+) {
+    setLoading(true);
+    try {
+        let hasChanges = false;
 
+        if (name !== user?.name) {
+            await api.updateName(user.id, name);
+            await api.updateUserData(user, updateUser);
+            hasChanges = true;
+        }
 
-    if (name !== user?.name) {
-      await api.updateName(user.id, name);
-      await api.updateUserData(user, updateUser);
-      hasChanges = true;
+        if (
+            tempImageUri &&
+            tempImageUri !== `https://dimaf.edu.andarrr.co.uk/api/upload/${user.id}.webp`
+        ) {
+            await apiImage.uploadImage(user.id, { uri: tempImageUri });
+            hasChanges = true;
+        }
+        if (hasChanges) {
+            navigation.navigate('MyAccount');
+        } else {
+            navigation.navigate('MyAccount');
+        }
+    } catch (error) {
+        console.error('Error saving changes:', error);
+        setError('Failed to save changes', error.message);
+    } finally {
+        setLoading(false);
     }
-
-    if (tempImageUri && tempImageUri !== `https://dimaf.edu.andarrr.co.uk/api/upload/${user.id}.webp`) {
-      await apiImage.uploadImage(user.id, { uri: tempImageUri });
-      hasChanges = true;
-    }
-    if (hasChanges) {
-      navigation.navigate('MyAccount');
-    } else {
-      navigation.navigate('MyAccount');
-    }
-
-  } catch (error) {
-    console.error('Error saving changes:', error);
-    setError('Failed to save changes', error.message);
-  } finally {
-    setLoading(false);
-  }
-};
+}
