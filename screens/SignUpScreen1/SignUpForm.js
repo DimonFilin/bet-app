@@ -1,9 +1,10 @@
 import React from 'react';
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
 import BlueButton from '../components/BlueButton';
 import { handleFocus, handleBlur } from './handlers';
 import { AnimatedTextInput } from '../components/AnimatedTextInput';
 import PropTypes from 'prop-types';
+import AdaptiveText from '../components/AdaptiveText';
 export const SignUpForm = ({
     value,
     setValue,
@@ -49,7 +50,9 @@ export const SignUpForm = ({
                 />
             </View>
             <View className="mx-auto w-[80%] text-center justify-center items-center">
-                <Text className="mb-1 text-sm text-center b-8 text-theme-primary">{message}</Text>
+                <AdaptiveText size="sm" className="mb-1 text-center b-8 text-theme-primary">
+                    {message}
+                </AdaptiveText>
             </View>
         </View>
     );

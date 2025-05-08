@@ -1,8 +1,9 @@
 import React, { useState, useRef } from 'react';
-import { View, Text, Animated } from 'react-native';
+import { View, Animated } from 'react-native';
 import BlueButton from '../components/BlueButton';
 import { AnimatedTextInput } from '../components/AnimatedTextInput';
 import PropTypes from 'prop-types';
+import AdaptiveText from '../components/AdaptiveText';
 
 const SignUpForm = ({ formData, setFormData, handleSignup, error, message }) => {
     const [value, setValue] = useState('');
@@ -50,9 +51,9 @@ const SignUpForm = ({ formData, setFormData, handleSignup, error, message }) => 
                 <BlueButton text="Create account" onPress={handleSignup} classname="w-[80%]" />
             </View>
             <View className="items-center">
-                <Text className="text-sm text-center mb-8 text-theme-primary w-[80%]">
+                <AdaptiveText size="sm" className="text-center mb-8 text-theme-primary w-[80%]">
                     {message}
-                </Text>
+                </AdaptiveText>
             </View>
         </View>
     );

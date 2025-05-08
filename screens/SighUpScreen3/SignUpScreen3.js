@@ -1,4 +1,4 @@
-import { View, Text, StatusBar, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, StatusBar, KeyboardAvoidingView, Platform } from 'react-native';
 import React, { useState, useEffect } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -7,6 +7,7 @@ import ImagePickerNew from './ImagePicker/ImagePicker.js';
 import SignUpForm from './SignUpForm';
 import { validateForm, checkForUserAndImage } from './authSignUp3Functions.js';
 import { LoadingOverlay } from '../components/LoadingOverlay.js';
+import AdaptiveText from '../components/AdaptiveText.js';
 
 export default function SignUpScreen3() {
     const navigation = useNavigation();
@@ -85,9 +86,12 @@ export default function SignUpScreen3() {
                 style={{ flex: 1 }}
             >
                 <View className="items-center w-full h-full ">
-                    <Text className="text-theme-primary text-center text-[30px] mt-[20%] mb-[0%] font-semibold">
+                    <AdaptiveText
+                        size="3xl"
+                        className2="text-theme-primary text-center mt-[20%] mb-[0%] font-semibold"
+                    >
                         Let&apos;s get started
-                    </Text>
+                    </AdaptiveText>
                     <ImagePickerNew userId={userId} isSignUp={true} className="my-[15%]" />
 
                     <SignUpForm
