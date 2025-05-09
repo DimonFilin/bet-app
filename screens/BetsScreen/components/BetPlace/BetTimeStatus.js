@@ -43,7 +43,7 @@ const BetFooter = ({ bet }) => {
             case 'lost':
                 return 'text-red-500';
             default:
-                return 'text-green-500';
+                return 'text-theme-primary';
         }
     };
 
@@ -64,7 +64,7 @@ const BetFooter = ({ bet }) => {
                 {timeText}
             </AdaptiveText>
             <View
-                className={`p-1 md:p-2 lg:p-3 border-2 border-dashed rounded-full border-theme-subtle`}
+                className={`p-1 md:p-2 lg:p-3 border-[1px] border-dashed rounded-full border-theme-subtle/50`}
             >
                 <AdaptiveText size="xs" className2={`px-2 ${getAmountStyle()}`}>
                     {getAmountText()}

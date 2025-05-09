@@ -11,6 +11,7 @@ import Animated, {
 import Header from './components/Header';
 import BottomNav from './components/BottomNav';
 import AdaptiveText from './components/AdaptiveText';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const InProgressScreen = () => {
     const progress = useSharedValue(0.4);
@@ -33,7 +34,7 @@ const InProgressScreen = () => {
     });
 
     return (
-        <View className="flex-1 bg-theme-base">
+        <SafeAreaView className="flex-1 w-full bg-theme-base">
             <Header title="In Progress" showBackButton={true} />
 
             <View className="items-center justify-center flex-1 px-5">
@@ -55,7 +56,7 @@ const InProgressScreen = () => {
             </View>
 
             <BottomNav currentRoute={''} />
-        </View>
+        </SafeAreaView>
     );
 };
 

@@ -16,7 +16,7 @@ const MatchHeader = ({ match, hasBetOnTeamA, hasBetOnTeamB }) => {
                 </View>
             )}
 
-            <View className="items-center mb-3">
+            <View className="items-center mb-5 xs:mb-3">
                 <AdaptiveText size="sm" className2="mx-[60px] text-center text-theme-subtle">
                     {match.name || `${match.teamA} vs ${match.teamB}`}
                 </AdaptiveText>

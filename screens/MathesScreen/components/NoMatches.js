@@ -6,10 +6,10 @@ export default function NoMatches() {
     const { width: screenWidth } = Dimensions.get('window');
 
     return (
-        <View className="items-center justify-center flex-1 mt-[50%]">
+        <View className="items-center justify-center flex-1 h-fit mt-[30%] 2xs:mt-[35%] xs:mt-[50%]">
             <Image
                 source={require('../../../assets/icons/swords.png')}
-                className="w-[66px] h-[66px] opacity-50 mb-2"
+                className="mb-2 opacity-50"
                 style={{
                     width: screenWidth * 0.175,
                     height: screenWidth * 0.175,

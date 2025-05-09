@@ -16,6 +16,13 @@ import PropTypes from 'prop-types';
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
+const getMarginTop = statusBarHeight => {
+    if (screenWidth >= 375) {
+        return statusBarHeight * -0.6;
+    }
+    return statusBarHeight * -1.5;
+};
+
 export default function Header({ title = '', showBackButton = false }) {
     const statusBarHeight = Platform.OS === 'android' ? StatusBar.currentHeight : 0;
     const navigation = useNavigation();
@@ -68,7 +75,7 @@ export default function Header({ title = '', showBackButton = false }) {
 
     return (
         <View
-            style={{ marginTop: statusBarHeight * -0.6 }}
+            style={{ marginTop: getMarginTop(statusBarHeight) }}
             className="flex-row items-center justify-between px-4 pt-3 bg-theme-base min-h-[9%]"
         >
             {showBackButton ? (

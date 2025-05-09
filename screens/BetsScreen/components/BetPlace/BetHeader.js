@@ -23,7 +23,7 @@ const BetHeader = ({ bet, status }) => {
             </View>
             <AdaptiveText
                 size="sm"
-                className2="mx-1 text-center text-theme-subtle max-w-[70%] truncate"
+                className2="mx-1 text-right text-theme-subtle max-w-[70%] truncate"
             >
                 {`${bet.match.sportType}   ${bet.match.name}`}
             </AdaptiveText>

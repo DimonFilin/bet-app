@@ -53,7 +53,7 @@ const GameList = ({
     );
 
     return (
-        <View className="py-2">
+        <View className="py-1">
             <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}

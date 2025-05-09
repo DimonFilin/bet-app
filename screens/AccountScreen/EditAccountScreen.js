@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { View, SafeAreaView, Image, TouchableOpacity, Modal } from 'react-native';
+import { View, Image, TouchableOpacity, Modal } from 'react-native';
 import { useAuth } from '../../dataConnection/AuthContext';
 import { useNavigation } from '@react-navigation/native';
 import Header from '../components/Header';
@@ -10,6 +10,7 @@ import handleSaveChanges from './MyAccount/handleSaveChanges';
 import ImagePickerComponent from './MyAccount/ImagePickerComponent';
 import { AnimatedTextInput } from '../components/AnimatedTextInput';
 import { Animated } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const EditAccountScreen = () => {
     const { user, updateUser } = useAuth();
@@ -88,7 +89,7 @@ const EditAccountScreen = () => {
     };
 
     return (
-        <SafeAreaView className="flex-1 bg-theme-base">
+        <SafeAreaView className="flex-1 w-full bg-theme-base">
             <View className="flex-1">
                 <Header title="Edit account" showBackButton={true} />
 

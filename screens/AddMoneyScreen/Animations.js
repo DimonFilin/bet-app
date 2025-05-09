@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef, useLayoutEffect } from 'react';
 import { Animated, Dimensions } from 'react-native';
 import PropTypes from 'prop-types';
 
@@ -8,13 +8,13 @@ const getRandomNumber = (min, max) => {
 
 export const AnimatedCoin = ({ startPosition, onAnimationEnd }) => {
     const { width: SCREEN_WIDTH } = Dimensions.get('window');
-    const translateX = new Animated.Value(0);
-    const translateY = new Animated.Value(0);
-    const rotate = new Animated.Value(0);
-    const scale = new Animated.Value(1);
+    const translateX = useRef(new Animated.Value(0)).current;
+    const translateY = useRef(new Animated.Value(0)).current;
+    const rotate = useRef(new Animated.Value(0)).current;
+    const scale = useRef(new Animated.Value(1)).current;
     const size = getRandomNumber(30, 50);
 
-    React.useEffect(() => {
+    useLayoutEffect(() => {
         const angle = getRandomNumber(0, 360);
         const distance = getRandomNumber(SCREEN_WIDTH * 0.1, SCREEN_WIDTH * 0.4);
         const randomX = Math.cos((angle * Math.PI) / 180) * distance;

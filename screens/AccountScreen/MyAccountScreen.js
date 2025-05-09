@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, SafeAreaView, Modal, TouchableOpacity, Image } from 'react-native';
+import { View, Modal, TouchableOpacity, Image } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useAuth } from '../../dataConnection/AuthContext';
 import UserProfile from './MyAccount/UserProfile';
@@ -7,6 +7,7 @@ import AccountButtons from './MyAccount/AccountButtons';
 import BottomNav from '../components/BottomNav';
 import BlueButton from '../components/BlueButton';
 import Header from '../components/Header';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const MyAccountScreen = () => {
     const { logout, user } = useAuth();
@@ -23,7 +24,7 @@ const MyAccountScreen = () => {
     );
 
     return (
-        <SafeAreaView className="flex-1 bg-theme-base">
+        <SafeAreaView className="flex-1 w-full bg-theme-base">
             <View className="flex-1">
                 <Header title="My account" />
 

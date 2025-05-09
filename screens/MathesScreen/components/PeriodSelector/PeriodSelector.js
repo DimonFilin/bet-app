@@ -13,7 +13,7 @@ const PeriodSelector = ({ selectedPeriod, onSelectPeriod }) => {
     ];
 
     return (
-        <View className="flex-row justify-center w-full mb-4 sm:mt-2 md:mt-4">
+        <View className="flex-row justify-center w-full mb-2 ">
             <View className="flex-row w-[80%] overflow-hidden bg-black border border-blue-500 rounded-full">
                 {periods.map(period => (
                     <TouchableOpacity

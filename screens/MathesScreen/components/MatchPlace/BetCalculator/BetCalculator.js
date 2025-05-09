@@ -148,9 +148,8 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam = null }) => 
                     height={singleButtonWidthNumber}
                 />
             </View>
-
             <View className="relative">
-                <View className="flex-row flex-wrap justify-between mb-2">
+                <View className="flex-row flex-wrap justify-between mb-[3px] xs:mb-2">
                     {[1, 2, 3, 4, 5, 6].map(number => (
                         <NumberButton
                             key={number}
