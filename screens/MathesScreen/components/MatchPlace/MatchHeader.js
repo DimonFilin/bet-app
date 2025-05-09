@@ -8,7 +8,7 @@ const MatchHeader = ({ match, hasBetOnTeamA, hasBetOnTeamB }) => {
         <>
             {(hasBetOnTeamA || hasBetOnTeamB) && (
                 <View className="absolute z-10 top-2 left-2">
-                    <View className="p-1 border-2 border-dashed rounded-full sm:p-3 border-theme-secondary">
+                    <View className="p-[2px] xs:p-1 border-2 border-dashed rounded-full sm:p-3 border-theme-secondary">
                         <AdaptiveText size="xs" className2="text-theme-primary px-2">
                             Voted
                         </AdaptiveText>
@@ -16,7 +16,7 @@ const MatchHeader = ({ match, hasBetOnTeamA, hasBetOnTeamB }) => {
                 </View>
             )}
 
-            <View className="items-center mb-5 xs:mb-3">
+            <View className="items-center pt-2 mb-4 xs:pt-0 xs:mb-3">
                 <AdaptiveText size="sm" className2="mx-[60px] text-center text-theme-subtle">
                     {match.name || `${match.teamA} vs ${match.teamB}`}
                 </AdaptiveText>

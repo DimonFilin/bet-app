@@ -43,10 +43,11 @@ export default function MatchesScreen() {
         checkForUser(user, updateUser);
         fetchUserBets(user, token, setUserBets);
         refreshIntervalRef.current = setInterval(() => {
-            seamlessUpdateMatches(selectedGame, selectedPeriod, token, setMatches, setHasMore);
-
-            fetchUserBets(user, token, setUserBets);
-            checkForUser(user, updateUser);
+            if (selectedGame) {
+                seamlessUpdateMatches(selectedGame, selectedPeriod, token, setMatches, setHasMore);
+                fetchUserBets(user, token, setUserBets);
+                checkForUser(user, updateUser);
+            }
         }, 60000);
 
         return () => {

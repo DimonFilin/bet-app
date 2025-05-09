@@ -15,12 +15,18 @@ const PeriodSelector = ({ selectedPeriod, onSelectPeriod }) => {
     return (
         <View className="flex-row justify-center w-full mb-2 ">
             <View className="flex-row w-[80%] overflow-hidden bg-black border border-blue-500 rounded-full">
-                {periods.map(period => (
+                {periods.map((period, index) => (
                     <TouchableOpacity
                         key={period.id}
                         onPress={() => onSelectPeriod(period.id)}
-                        className={`flex-1 items-center justify-center border-blue-500 ${
+                        className={`flex-1 items-center justify-center ${
                             selectedPeriod === period.id ? 'bg-blue-500' : 'bg-black'
+                        } ${
+                            index === 0
+                                ? 'border-r border-blue-500'
+                                : index === periods.length - 1
+                                  ? 'border-l border-blue-500'
+                                  : 'border-x border-blue-500'
                         }`}
                         style={{
                             padding: screenHeight * 0.008,
@@ -28,7 +34,7 @@ const PeriodSelector = ({ selectedPeriod, onSelectPeriod }) => {
                     >
                         <AdaptiveText
                             size="sm"
-                            className2={`${
+                            className2={` ${
                                 selectedPeriod === period.id ? 'text-white font-bold' : 'text-white'
                             }`}
                         >
