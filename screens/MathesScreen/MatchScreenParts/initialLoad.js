@@ -48,7 +48,7 @@ export const initialLoad = async (
             `/match/matches/${gamesResponse[0] ? `${gamesResponse[0]}` : ''}?page=1&perPage=20&filter=%7B%7D&order=asc&sort=time&from=${dateRange.from}&to=${dateRange.to}&upcoming=true`
         );
 
-        const sortedMatches = sortMatches(matchesResponse.data);
+        const sortedMatches = sortMatches(matchesResponse.data, selectedPeriod);
         setMatches(sortedMatches);
         setSelectedGame(gamesResponse[0]);
         await preloadGameImages(gamesResponse, setGameImagesCache);

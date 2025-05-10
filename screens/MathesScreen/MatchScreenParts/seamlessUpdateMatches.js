@@ -17,7 +17,7 @@ export const seamlessUpdateMatches = async (
         const response = await api.get(
             `/match/matches/${selectedGame}?page=1&perPage=20&filter=%7B%7D&order=asc&sort=time&from=${dateRange.from}&to=${dateRange.to}&upcoming=true`
         );
-        const newMatches = sortMatches(response.data);
+        const newMatches = sortMatches(response.data, selectedPeriod);
 
         setMatches(prevMatches => {
             const existingMatchesMap = new Map(prevMatches.map(match => [match.id, match]));

@@ -1,29 +1,33 @@
-import { format, addDays, startOfWeek, endOfWeek } from 'date-fns';
+import { format, addDays, startOfWeek, endOfWeek, subDays } from 'date-fns';
 
 export const getDateRange = period => {
     const today = new Date();
     const tomorrow = addDays(today, 1);
     const aftertomorrow = addDays(today, 2);
+    const yesterday = subDays(today, 1);
+
+    const weekStart = startOfWeek(today, { weekStartsOn: 1 });
+    const weekEnd = endOfWeek(today, { weekStartsOn: 1 });
 
     switch (period) {
         case 'today':
             return {
-                from: format(today, 'yyyy-MM-dd'),
-                to: format(tomorrow, 'yyyy-MM-dd'),
+                from: yesterday,
+                to: tomorrow,
             };
         case 'tomorrow':
             return {
-                from: format(tomorrow, 'yyyy-MM-dd'),
-                to: format(aftertomorrow, 'yyyy-MM-dd'),
+                from: today,
+                to: aftertomorrow,
             };
         case 'week':
             return {
-                from: format(startOfWeek(today), 'yyyy-MM-dd'),
-                to: format(endOfWeek(today), 'yyyy-MM-dd'),
+                from: weekStart,
+                to: weekEnd,
             };
         default:
             return {
-                from: format(addDays(today, -1), 'yyyy-MM-dd'),
+                from: format(yesterday, 'yyyy-MM-dd'),
                 to: format(today, 'yyyy-MM-dd'),
             };
     }
