@@ -33,7 +33,6 @@ const TeamDisplay = ({
                 console.warn('TeamDisplay: teamId is undefined or null');
                 return;
             }
-
             const imageUrl = await fetchTeamImage(teamId, teamName);
             if (imageUrl) {
                 setTeamImage(imageUrl);

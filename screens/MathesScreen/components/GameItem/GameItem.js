@@ -5,7 +5,7 @@ import { gameDisplayNames } from './gameDisplayNames';
 import getGameImage from './getGameImage';
 import AdaptiveText from '../../../components/AdaptiveText';
 import PropTypes from 'prop-types';
-const GameItem = ({ item, isSelected, onSelect, gameImagesCache, setGameImagesCache }) => {
+const GameItem = ({ item, isSelected, onSelect, gameImagesCache = {}, setGameImagesCache = () => {} }) => {
     const { width: SCREEN_WIDTH } = Dimensions.get('window');
     const IMAGE_SIZE = Math.min(SCREEN_WIDTH * 0.07, SCREEN_WIDTH * 0.07);
     const [imageSource, setImageSource] = useState(defaultGameImage);

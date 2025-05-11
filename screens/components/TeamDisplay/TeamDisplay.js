@@ -6,6 +6,7 @@ import { loadCache } from './teamImageCache';
 import { fetchTeamImage } from './teamImageService';
 import TeamImage from './TeamImage';
 const { width: screenWidth } = Dimensions.get('window');
+
 const TeamDisplay = ({
     teamId,
     teamName,
