@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { View } from 'react-native';
+import { View, SafeAreaView as RNSafeAreaView } from 'react-native';
 import Animated, {
     useAnimatedStyle,
     useSharedValue,
@@ -11,9 +11,10 @@ import Animated, {
 import Header from './components/Header';
 import BottomNav from './components/BottomNav';
 import AdaptiveText from './components/AdaptiveText';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const InProgressScreen = () => {
+    const insets = useSafeAreaInsets();
     const progress = useSharedValue(0.4);
 
     useEffect(() => {
@@ -34,7 +35,7 @@ const InProgressScreen = () => {
     });
 
     return (
-        <SafeAreaView className="flex-1 w-full bg-theme-base">
+        <RNSafeAreaView style={{ flex: 1, paddingTop: insets.top, paddingBottom: insets.bottom }} className="w-full bg-theme-base">
             <Header title="In Progress" showBackButton={true} />
 
             <View className="items-center justify-center flex-1 px-5">
@@ -56,7 +57,7 @@ const InProgressScreen = () => {
             </View>
 
             <BottomNav currentRoute={''} />
-        </SafeAreaView>
+        </RNSafeAreaView>
     );
 };
 
