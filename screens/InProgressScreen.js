@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { View, SafeAreaView as RNSafeAreaView } from 'react-native';
+import { View, SafeAreaView } from 'react-native';
 import Animated, {
     useAnimatedStyle,
     useSharedValue,
@@ -11,10 +11,8 @@ import Animated, {
 import Header from './components/Header';
 import BottomNav from './components/BottomNav';
 import AdaptiveText from './components/AdaptiveText';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const InProgressScreen = () => {
-    const insets = useSafeAreaInsets();
     const progress = useSharedValue(0.4);
 
     useEffect(() => {
@@ -35,29 +33,33 @@ const InProgressScreen = () => {
     });
 
     return (
-        <RNSafeAreaView style={{ flex: 1, paddingTop: insets.top, paddingBottom: insets.bottom }} className="w-full bg-theme-base">
-            <Header title="In Progress" showBackButton={true} />
+        <View className="flex-1 bg-theme-base">
+            <SafeAreaView style={{ backgroundColor: '#fff' }}>
+                <Header title="In Progress" showBackButton={true} />
+            </SafeAreaView>
 
-            <View className="items-center justify-center flex-1 px-5">
-                <AdaptiveText size="3xl" className2="mb-4 text-theme-primary">
-                    In Progress
-                </AdaptiveText>
-                <AdaptiveText size="lg" className2="mb-8 text-center text-theme-subtle">
-                    We are working on this screen right now
-                </AdaptiveText>
+            <View className="flex-1">
+                <View className="items-center justify-center flex-1 px-5">
+                    <AdaptiveText size="3xl" className2="mb-4 text-theme-primary">
+                        In Progress
+                    </AdaptiveText>
+                    <AdaptiveText size="lg" className2="mb-8 text-center text-theme-subtle">
+                        We are working on this screen right now
+                    </AdaptiveText>
 
-                <View className="w-4/5">
-                    <View className="w-full h-2 overflow-hidden rounded-full bg-theme-muted">
-                        <Animated.View
-                            className="h-full rounded-full bg-theme-secondary"
-                            style={animatedStyle}
-                        />
+                    <View className="w-4/5">
+                        <View className="w-full h-2 overflow-hidden rounded-full bg-theme-muted">
+                            <Animated.View
+                                className="h-full rounded-full bg-theme-secondary"
+                                style={animatedStyle}
+                            />
+                        </View>
                     </View>
                 </View>
-            </View>
 
-            <BottomNav currentRoute={''} />
-        </RNSafeAreaView>
+                <BottomNav currentRoute={''} />
+            </View>
+        </View>
     );
 };
 

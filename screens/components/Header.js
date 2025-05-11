@@ -17,10 +17,13 @@ import PropTypes from 'prop-types';
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
 const getMarginTop = statusBarHeight => {
-    if (screenWidth >= 375) {
-        return statusBarHeight * -0.6;
+    if (Platform.OS === 'ios') {
+        return 0;
     }
-    return statusBarHeight * -1.5;
+    if (screenWidth >= 375) {
+        return statusBarHeight * -0.3;
+    }
+    return statusBarHeight * -0;
 };
 
 export default function Header({ title = '', showBackButton = false }) {
@@ -75,7 +78,10 @@ export default function Header({ title = '', showBackButton = false }) {
 
     return (
         <View
-            style={{ marginTop: getMarginTop(statusBarHeight) }}
+            style={{ 
+                marginTop: getMarginTop(statusBarHeight),
+                paddingTop: Platform.OS === 'ios' ? 10 : 0
+            }}
             className="flex-row items-center justify-between px-4 pt-3 bg-theme-base min-h-[9%]"
         >
             {showBackButton ? (
