@@ -1,5 +1,13 @@
 import { api } from '../../dataConnection/apiRequests';
 
+export const sortBetsByMatchTime = (bets) => {
+    return [...bets].sort((a, b) => {
+        const timeA = new Date(a.match.time).getTime();
+        const timeB = new Date(b.match.time).getTime();
+        return timeB - timeA;
+    });
+};
+
 export const checkForUser = async (user, updateUser) => {
     try {
         const response = await fetch(`${process.env.API_URL}/auth/login`, {
@@ -33,7 +41,8 @@ export const seamlessUpdateBets = async (
         const response = await api.get(
             `/bet/betByUserId/${user.id}?page=${page}&perPage=${perPage}&filter={}`
         );
-        setBets(response.data);
+        const sortedBets = sortBetsByMatchTime(response.data);
+        setBets(sortedBets);
         setTotalPages(response.totalPages);
         setHasMore(response.totalPages > page);
     } catch (error) {

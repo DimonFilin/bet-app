@@ -5,7 +5,7 @@ import { api } from '../../dataConnection/apiRequests';
 import Header from '../components/Header';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import BottomNav from '../components/BottomNav';
-import { checkForUser } from './BetsScreenParts';
+import { checkForUser, sortBetsByMatchTime } from './BetsScreenParts';
 import BetsList from './components/BetsList';
 
 const PER_PAGE = 100;
@@ -24,7 +24,8 @@ export default function BetsScreen() {
             const response = await api.get(
                 `/bet/betByUserId/${user.id}?page=${pageNumber}&perPage=${PER_PAGE}&filter={}`
             );
-            setBets(response.data);
+            const sortedBets = sortBetsByMatchTime(response.data);
+            setBets(sortedBets);
             setTotalPages(response.totalPages);
             setCurrentPage(pageNumber);
             setIsLoading(false);
@@ -42,9 +43,10 @@ export default function BetsScreen() {
                 `/bet/betByUserId/${user.id}?page=${currentPage}&perPage=${PER_PAGE}&filter={}`
             );
             if (response.data.length > 0) {
+                const sortedNewBets = sortBetsByMatchTime(response.data);
                 setBets(prevBets => {
                     const newBets = [...prevBets];
-                    response.data.forEach((newBet, index) => {
+                    sortedNewBets.forEach((newBet, index) => {
                         const existingBet = prevBets[index];
                         if (
                             !existingBet ||
@@ -55,7 +57,7 @@ export default function BetsScreen() {
                             newBets[index] = newBet;
                         }
                     });
-                    return newBets;
+                    return sortBetsByMatchTime(newBets);
                 });
             }
         } catch (error) {
@@ -88,6 +90,7 @@ export default function BetsScreen() {
             }
         };
     }, [token, user.id]);
+
     return (
         <SafeAreaView className="flex-1 w-full bg-theme-base">
             <Header title="My votes" />

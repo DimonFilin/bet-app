@@ -94,12 +94,14 @@ const AddMoneyScreen = () => {
             )}
 
             <View className="absolute top-0 bottom-0 left-0 right-0 ">
-                {coins.map(coin => (
+                {coins.map((coin, index) => (
                     <AnimatedCoin
                         key={coin.id}
                         startPosition={coin.startPosition}
+                        index={index}
+                        totalCoins={coins.length}
                         onAnimationEnd={() => {
-                            setCoins(prevCoins => prevCoins.filter(c => c.id !== coin.id));
+                            setCoins([]);
                         }}
                     />
                 ))}

@@ -6,12 +6,13 @@ const getRandomNumber = (min, max) => {
     return Math.random() * (max - min) + min;
 };
 
-export const AnimatedCoin = ({ startPosition, onAnimationEnd }) => {
+export const AnimatedCoin = ({ startPosition, onAnimationEnd, index, totalCoins }) => {
     const { width: SCREEN_WIDTH } = Dimensions.get('window');
     const translateX = useRef(new Animated.Value(0)).current;
     const translateY = useRef(new Animated.Value(0)).current;
     const rotate = useRef(new Animated.Value(0)).current;
     const scale = useRef(new Animated.Value(1)).current;
+    const opacity = useRef(new Animated.Value(1)).current;
     const size = getRandomNumber(30, 50);
 
     useLayoutEffect(() => {
@@ -48,7 +49,15 @@ export const AnimatedCoin = ({ startPosition, onAnimationEnd }) => {
                     useNativeDriver: true,
                 }),
             ]),
-        ]).start(onAnimationEnd);
+        ]).start(() => {
+            if (index === totalCoins - 1) {
+                Animated.timing(opacity, {
+                    toValue: 0,
+                    duration: 500,
+                    useNativeDriver: true,
+                }).start(onAnimationEnd);
+            }
+        });
     }, []);
 
     return (
@@ -60,6 +69,7 @@ export const AnimatedCoin = ({ startPosition, onAnimationEnd }) => {
                     height: size * 0.72,
                     position: 'absolute',
                     ...startPosition,
+                    opacity,
                     transform: [
                         { translateX },
                         { translateY },
@@ -93,6 +103,8 @@ export const createCoins = count => {
 AnimatedCoin.propTypes = {
     startPosition: PropTypes.object.isRequired,
     onAnimationEnd: PropTypes.func.isRequired,
+    index: PropTypes.number.isRequired,
+    totalCoins: PropTypes.number.isRequired,
 };
 
 createCoins.propTypes = {

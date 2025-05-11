@@ -7,8 +7,8 @@ const MatchHeader = ({ match, hasBetOnTeamA, hasBetOnTeamB }) => {
     return (
         <>
             {(hasBetOnTeamA || hasBetOnTeamB) && (
-                <View className="absolute z-10 top-2 left-2">
-                    <View className="p-[2px] xs:p-1 border-2 border-dashed rounded-full sm:p-3 border-theme-secondary">
+                <View className="absolute z-[10] top-3 left-2">
+                    <View className="p-[2px] border-2 border-dashed rounded-full sm:p-3 border-theme-secondary">
                         <AdaptiveText size="xs" className2="text-theme-primary px-2">
                             Voted
                         </AdaptiveText>
