@@ -21,7 +21,7 @@ const getMarginTop = statusBarHeight => {
     if (screenWidth >= 375) {
         return statusBarHeight * -0.6;
     }
-    return statusBarHeight * -1.5;
+    return statusBarHeight * 0;
 };
 
 export default function Header({ title = '', showBackButton = false }) {

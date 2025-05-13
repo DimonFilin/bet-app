@@ -106,7 +106,7 @@ const EditAccountScreen = () => {
                         userId={user?.id}
                         onImageChange={handleImageChange}
                         onImagePress={handleImagePress}
-                        className2="mt-5 mb-10"
+                        className2="md:mt-5 mt-1 md:mb-10 mb-3"
                     />
 
                     <Modal

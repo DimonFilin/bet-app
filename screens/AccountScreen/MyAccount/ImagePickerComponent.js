@@ -6,6 +6,8 @@ import PropTypes from 'prop-types';
 
 const ImagePickerComponent = ({ userId, onImageChange, className2 = '' }) => {
     const { width: screenWidth } = Dimensions.get('window');
+    const isSmallScreen = screenWidth <= 375;
+    const imageSize = isSmallScreen ? screenWidth * 0.35 : screenWidth * 0.4;
     const [currentImageUri, setCurrentImageUri] = useState(null);
     const [tempImageUri, setTempImageUri] = useState(null);
     const [, setImageExists] = useState(false);
@@ -66,14 +68,15 @@ const ImagePickerComponent = ({ userId, onImageChange, className2 = '' }) => {
     const getImageUrl = () => {
         return tempImageUri || currentImageUri;
     };
+
     return (
         <View className={`relative mb-10 ${className2}`}>
             <TouchableOpacity
                 onPress={handleImagePick}
                 className="items-center justify-center overflow-hidden rounded-full  border-2 border-[#0166FE] "
                 style={{
-                    height: screenWidth * 0.4,
-                    width: screenWidth * 0.4,
+                    height: imageSize,
+                    width: imageSize,
                 }}
             >
                 {getImageUrl() ? (
