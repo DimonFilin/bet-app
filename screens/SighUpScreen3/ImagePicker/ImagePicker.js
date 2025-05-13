@@ -100,7 +100,7 @@ export default function ImagePickerNew() {
             className="items-center justify-center"
             style={{ marginVertical: SCREEN_HEIGHT * 0.03 }}
         >
-            <Spinner visible={loading} textContent={'Loading...'} textStyle={{ color: '#FFF' }} />
+            <Spinner visible={loading} textStyle={{ color: '#FFF' }} />
 
             <TouchableOpacity
                 onPress={handleImagePick}

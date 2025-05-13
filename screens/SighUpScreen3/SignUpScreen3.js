@@ -8,7 +8,7 @@ import SignUpForm from './SignUpForm';
 import { validateForm, checkForUserAndImage } from './authSignUp3Functions.js';
 import { LoadingOverlay } from '../components/LoadingOverlay.js';
 import AdaptiveText from '../components/AdaptiveText.js';
-
+import { checkInternetConnection } from '../../hooks/useNetworkStatus';
 export default function SignUpScreen3() {
     const navigation = useNavigation();
     const [formData, setFormData] = useState({
@@ -49,6 +49,13 @@ export default function SignUpScreen3() {
 
     const handleSignup = async () => {
         if (validateForm(formData, setError)) {
+            const hasInternet = await checkInternetConnection();
+            if (!hasInternet) {
+                setError(
+                    'No internet connection. Please, check your internet connection and try again'
+                );
+                return;
+            }
             setIsLoading(true);
             try {
                 await checkForUserAndImage(

@@ -1,4 +1,5 @@
 import { createUser, checkForUser } from '../../dataConnection/authFunctions';
+import { checkInternetConnection } from '../../hooks/useNetworkStatus';
 
 export const validateForm = (formData, confirmPassword, setError, setConfirmPasswordError) => {
     if (!formData.password) {
@@ -31,6 +32,13 @@ export const handleSignup = async (
     setIsLoading
 ) => {
     if (validateForm(formData, confirmPassword, setError, setError)) {
+        const hasInternet = await checkInternetConnection();
+        if (!hasInternet) {
+            setError(
+                'No internet connection. Please, check your internet connection and try again'
+            );
+            return;
+        }
         setIsLoading(true);
         try {
             await createUser(formData.email, formData.password);

@@ -1,9 +1,10 @@
 import React from 'react';
-import { FlatList, View, Text, ActivityIndicator, RefreshControl } from 'react-native';
+import { FlatList, View, Text, ActivityIndicator, RefreshControl, TouchableOpacity } from 'react-native';
 import BetPlace from './BetPlace/BetPlace';
 import { memo } from 'react';
 import renderPageControls from './renderPageControls';
 import PropTypes from 'prop-types';
+import AdaptiveText from '../../components/AdaptiveText';
 
 const MemoizedBetItem = memo(({ bet }) => {
     return <BetPlace bet={bet} />;
@@ -24,6 +25,7 @@ const BetsList = ({
     onPageChange,
     setIsLoading,
     loadPage,
+    error,
 }) => {
     const renderItem = React.useCallback(({ item }) => {
         return <MemoizedBetItem bet={item} />;
@@ -32,6 +34,27 @@ const BetsList = ({
     const keyExtractor = React.useCallback(item => {
         return `bet-${item.id}-${item.matchId}-${item.team}`;
     }, []);
+
+    if (error) {
+        return (
+            <View className="items-center justify-center flex-1 p-4">
+                <AdaptiveText size="base" className2="mb-4 text-center text-red-500">
+                    {'No internet connection. Please, check your internet connection and try again'}
+                </AdaptiveText>
+                <TouchableOpacity
+                    className="px-4 py-2 rounded-lg bg-primary"
+                    onPress={() => {
+                        setIsLoading(true);
+                        loadPage(currentPage);
+                    }}
+                >
+                    <AdaptiveText size="base" className2="text-white">
+                        Try Again
+                    </AdaptiveText>
+                </TouchableOpacity>
+            </View>
+        );
+    }
 
     if (isLoading) {
         return (
@@ -97,6 +120,7 @@ BetsList.propTypes = {
     onPageChange: PropTypes.func.isRequired,
     setIsLoading: PropTypes.func.isRequired,
     loadPage: PropTypes.func.isRequired,
+    error: PropTypes.string,
 };
 
 export default BetsList;

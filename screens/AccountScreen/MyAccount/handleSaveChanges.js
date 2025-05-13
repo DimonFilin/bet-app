@@ -1,5 +1,6 @@
 import { api } from '../../../dataConnection/apiRequests';
 import { apiImage } from '../../../dataConnection/apiImageRequests';
+import { checkInternetConnection } from '../../../hooks/useNetworkStatus';
 
 export default async function handleSaveChanges(
     setLoading,
@@ -12,6 +13,11 @@ export default async function handleSaveChanges(
 ) {
     setLoading(true);
     try {
+        const hasInternet = await checkInternetConnection();
+        if (!hasInternet) {
+            setError('No internet connection. Please, check your internet connection and try again');
+            return;
+        }
         let hasChanges = false;
 
         if (name !== user?.name) {

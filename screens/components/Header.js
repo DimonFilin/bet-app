@@ -13,17 +13,15 @@ import { API_URL } from '@env';
 import moneyImage from '../../assets/icons/money.png';
 import AdaptiveText from './AdaptiveText';
 import PropTypes from 'prop-types';
+import { checkInternetConnection } from '../../hooks/useNetworkStatus';
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
 const getMarginTop = statusBarHeight => {
-    if (Platform.OS === 'ios') {
-        return 0;
-    }
     if (screenWidth >= 375) {
-        return statusBarHeight * -0.3;
+        return statusBarHeight * -0.6;
     }
-    return statusBarHeight * -0;
+    return statusBarHeight * -1.5;
 };
 
 export default function Header({ title = '', showBackButton = false }) {
@@ -42,6 +40,11 @@ export default function Header({ title = '', showBackButton = false }) {
 
     const checkForUser = async () => {
         try {
+            const hasInternet = await checkInternetConnection();
+            if (!hasInternet) {
+                updateUser({ money: '--' });
+                return;
+            }
             const response = await fetch(`${API_URL}/auth/login`, {
                 method: 'POST',
                 headers: {
@@ -78,10 +81,7 @@ export default function Header({ title = '', showBackButton = false }) {
 
     return (
         <View
-            style={{ 
-                marginTop: getMarginTop(statusBarHeight),
-                paddingTop: Platform.OS === 'ios' ? 10 : 0
-            }}
+            style={{ marginTop: getMarginTop(statusBarHeight) }}
             className="flex-row items-center justify-between px-4 pt-3 bg-theme-base min-h-[9%]"
         >
             {showBackButton ? (

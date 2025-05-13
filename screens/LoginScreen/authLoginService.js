@@ -1,5 +1,5 @@
 import { API_URL } from '@env';
-
+import { checkInternetConnection } from '../../hooks/useNetworkStatus';
 export const validateForm = password => {
     if (!password) {
         return { isValid: false, error: 'Password is required field' };
@@ -27,12 +27,16 @@ export const checkForUser = async (email, password) => {
 };
 
 export const handleSignup = async (formData, login, navigation, setError, setIsLoading) => {
+    const hasInternet = await checkInternetConnection();
+    if (!hasInternet) {
+        setError('No internet connection. Please, check your internet connection and try again');
+        return;
+    }
     const { isValid, error } = validateForm(formData.password);
     if (!isValid) {
         setError(error);
         return;
     }
-
     try {
         setIsLoading(true);
         const response = await checkForUser(formData.email, formData.password);

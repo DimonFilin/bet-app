@@ -136,7 +136,6 @@ export default function MatchesScreen() {
             {isInitialLoading ? (
                 <View className="items-center justify-center flex-1">
                     <ActivityIndicator size="large" color="#FFFFFF" />
-                    <Text className="mt-4 text-theme-primary">Loading data...</Text>
                 </View>
             ) : (
                 <>

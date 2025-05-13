@@ -11,6 +11,7 @@ import ImagePickerComponent from './MyAccount/ImagePickerComponent';
 import { AnimatedTextInput } from '../components/AnimatedTextInput';
 import { Animated } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { checkInternetConnection } from '../../hooks/useNetworkStatus';
 
 const EditAccountScreen = () => {
     const { user, updateUser } = useAuth();
@@ -64,6 +65,11 @@ const EditAccountScreen = () => {
     };
 
     const handleSave = async () => {
+        const hasInternet = await checkInternetConnection();
+        if (!hasInternet) {
+            setError('No internet connection. Please, check your internet connection and try again');
+            return;
+        }
         try {
             setLoading(true);
             if (name.length < 3) {
@@ -138,7 +144,7 @@ const EditAccountScreen = () => {
             </View>
 
             <BottomNav currentRoute="MyAccount" />
-            <Spinner visible={loading} textContent={'Loading...'} textStyle={{ color: '#FFF' }} />
+            <Spinner visible={loading} textStyle={{ color: '#FFF' }} />
         </SafeAreaView>
     );
 };

@@ -1,5 +1,5 @@
 import { API_URL } from '@env';
-import NetInfo from '@react-native-community/netinfo';
+import { checkInternetConnection } from '../hooks/useNetworkStatus';
 
 export const api = {
     token: null,
@@ -8,9 +8,10 @@ export const api = {
     },
     get: async endpoint => {
         try {
-            const state = await NetInfo.fetch();
-            if (!state.isConnected) {
-                throw new Error('No internet connection');
+            const hasInternet = await checkInternetConnection();
+            if (!hasInternet) {
+                return 'No internet connection';
+                //throw new Error('No internet connection');
             }
 
             const response = await fetch(`${API_URL}${endpoint}`, {
@@ -33,8 +34,8 @@ export const api = {
     },
     post: async (endpoint, data) => {
         try {
-            const state = await NetInfo.fetch();
-            if (!state.isConnected) {
+            const hasInternet = await checkInternetConnection();
+            if (!hasInternet) {
                 throw new Error('No internet connection');
             }
 
@@ -47,10 +48,6 @@ export const api = {
                 body: JSON.stringify(data),
             });
 
-            // if (!response.ok) {
-            //     throw new Error(`HTTP error! status: ${response.status}`);
-            // }
-
             return await response.json();
         } catch (error) {
             console.error('Error during POST request:', error);
@@ -59,8 +56,8 @@ export const api = {
     },
     put: async (endpoint, data) => {
         try {
-            const state = await NetInfo.fetch();
-            if (!state.isConnected) {
+            const hasInternet = await checkInternetConnection();
+            if (!hasInternet) {
                 throw new Error('No internet connection');
             }
 
@@ -85,8 +82,8 @@ export const api = {
     },
     updateName: async (userId, newName) => {
         try {
-            const state = await NetInfo.fetch();
-            if (!state.isConnected) {
+            const hasInternet = await checkInternetConnection();
+            if (!hasInternet) {
                 throw new Error('No internet connection');
             }
 
@@ -114,8 +111,8 @@ export const api = {
     },
     updateUserData: async (user, updateUser) => {
         try {
-            const state = await NetInfo.fetch();
-            if (!state.isConnected) {
+            const hasInternet = await checkInternetConnection();
+            if (!hasInternet) {
                 throw new Error('No internet connection');
             }
 

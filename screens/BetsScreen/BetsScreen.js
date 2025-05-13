@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import BottomNav from '../components/BottomNav';
 import { checkForUser, sortBetsByMatchTime } from './BetsScreenParts';
 import BetsList from './components/BetsList';
+import { checkInternetConnection } from '../../hooks/useNetworkStatus';
 
 const PER_PAGE = 100;
 
@@ -14,6 +15,7 @@ export default function BetsScreen() {
     const { user, token, updateUser } = useAuth();
     const [bets, setBets] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState(null);
     const [isRefreshing, setIsRefreshing] = useState(false);
     const [currentPage, setCurrentPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
@@ -21,6 +23,17 @@ export default function BetsScreen() {
 
     const loadPage = async pageNumber => {
         try {
+            const hasInternet = await checkInternetConnection();
+            if (!hasInternet) {
+                setError(
+                    'No internet connection. Please, check your internet connection and try again'
+                );
+                setBets([]);
+                setTotalPages(1);
+                setCurrentPage(1);
+                return;
+            }
+
             const response = await api.get(
                 `/bet/betByUserId/${user.id}?page=${pageNumber}&perPage=${PER_PAGE}&filter={}`
             );
@@ -28,10 +41,12 @@ export default function BetsScreen() {
             setBets(sortedBets);
             setTotalPages(response.totalPages);
             setCurrentPage(pageNumber);
-            setIsLoading(false);
-            setIsRefreshing(false);
+            setError(null);
         } catch (error) {
             console.error('Error loading page:', error);
+            setError('Failed to load bets. Please try again.');
+            setBets([]);
+        } finally {
             setIsLoading(false);
             setIsRefreshing(false);
         }
@@ -39,6 +54,11 @@ export default function BetsScreen() {
 
     const updateCurrentPage = async () => {
         try {
+            const hasInternet = await checkInternetConnection();
+            if (!hasInternet) {
+                return;
+            }
+
             const response = await api.get(
                 `/bet/betByUserId/${user.id}?page=${currentPage}&perPage=${PER_PAGE}&filter={}`
             );
@@ -67,16 +87,19 @@ export default function BetsScreen() {
 
     const handleRefresh = async () => {
         setIsRefreshing(true);
+        setError(null);
         await loadPage(currentPage);
     };
 
     const handlePageChange = newPage => {
+        setError(null);
         loadPage(newPage);
     };
 
     useEffect(() => {
         checkForUser(user, updateUser);
         setIsLoading(true);
+        setError(null);
         loadPage(1);
 
         refreshIntervalRef.current = setInterval(() => {
@@ -105,6 +128,7 @@ export default function BetsScreen() {
                     totalPages={totalPages}
                     onRefresh={handleRefresh}
                     onPageChange={handlePageChange}
+                    error={error}
                 />
             </View>
             <BottomNav currentRoute="Bets" />

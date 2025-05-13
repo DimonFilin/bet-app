@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
-import { TextInput, Animated, Text, View } from 'react-native';
+import { TextInput, Animated, View } from 'react-native';
 import PropTypes from 'prop-types';
+import AdaptiveText from './AdaptiveText';
 
 const NameInput = ({ value, onChangeText, error, baseValue = 'Your name' }) => {
     const [isFocused, setIsFocused] = useState(false);
@@ -78,7 +79,11 @@ const NameInput = ({ value, onChangeText, error, baseValue = 'Your name' }) => {
                     className="text-white"
                 />
             </View>
-            {error ? <Text className="mb-2 text-red-500 textSize-xs">{error}</Text> : null}
+            {error ? (
+                <AdaptiveText size="xs" className="mb-2 text-red-500">
+                    {error}
+                </AdaptiveText>
+            ) : null}
         </View>
     );
 };

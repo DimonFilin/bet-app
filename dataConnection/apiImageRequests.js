@@ -1,4 +1,5 @@
 import { API_URL } from '@env';
+import { checkInternetConnection } from '../hooks/useNetworkStatus';
 
 export const apiImage = {
     uploadImage: async (userId, image) => {
@@ -75,17 +76,25 @@ export const apiImage = {
     },
 
     getImage: async userId => {
+        const hasInternet = await checkInternetConnection();
+        if (!hasInternet) {
+            return;
+        }
         try {
             const timestamp = new Date().getTime();
             const imageUrl = `${API_URL}/upload/${userId}.webp?t=${timestamp}`;
             return imageUrl;
         } catch (error) {
-            console.error('Error:', error);
+            console.error('Error in image:', error);
             throw error;
         }
     },
 
     checkImageExists: async userId => {
+        const hasInternet = await checkInternetConnection();
+        if (!hasInternet) {
+            return;
+        }
         try {
             const timestamp = new Date().getTime();
             const imageUrl = `${API_URL}/upload/${userId}.webp?t=${timestamp}`;

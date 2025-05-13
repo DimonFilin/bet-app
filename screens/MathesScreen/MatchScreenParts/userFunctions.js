@@ -1,8 +1,15 @@
 import { API_URL } from '@env';
 import { api } from '../../../dataConnection/apiRequests';
+import { checkInternetConnection } from '../../../hooks/useNetworkStatus';
 
 export const checkForUser = async (user, updateUser) => {
     try {
+        const hasInternet = await checkInternetConnection();
+        if (!hasInternet) {
+            updateUser({ money: '--' });
+            return;
+        }
+
         const response = await fetch(`${API_URL}/auth/login`, {
             method: 'POST',
             headers: {
@@ -17,7 +24,7 @@ export const checkForUser = async (user, updateUser) => {
         updateUser({ money: data.user.money });
     } catch (error) {
         console.error('Error:', error);
-        throw error;
+        updateUser({ money: '--' });
     }
 };
 
@@ -27,6 +34,12 @@ export const fetchUserBets = async (user, token, setUserBets) => {
     }
 
     try {
+        const hasInternet = await checkInternetConnection();
+        if (!hasInternet) {
+            setUserBets([]);
+            return;
+        }
+
         api.init(token);
 
         const response = await api.get(

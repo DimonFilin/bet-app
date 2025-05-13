@@ -1,6 +1,8 @@
 import { api } from '../../../dataConnection/apiRequests';
 import { getDateRange } from './getDateRange';
 import { sortMatches } from './sortMathces';
+import { checkInternetConnection } from '../../../hooks/useNetworkStatus';
+
 export const initialLoad = async (
     token,
     user,
@@ -19,6 +21,15 @@ export const initialLoad = async (
         setIsInitialLoading(true);
         setError(null);
 
+        const hasInternet = await checkInternetConnection();
+        if (!hasInternet) {
+            setIsInitialLoading(false);
+            setIsLoading(false);
+            setError(
+                'No internet connection. Please, check your internet connection and try again'
+            );
+            return;
+        }
         if (!token) {
             throw new Error('No token provided');
         }

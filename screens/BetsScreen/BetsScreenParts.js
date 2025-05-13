@@ -1,6 +1,8 @@
 import { api } from '../../dataConnection/apiRequests';
 
-export const sortBetsByMatchTime = (bets) => {
+import { checkInternetConnection } from '../../hooks/useNetworkStatus';
+
+export const sortBetsByMatchTime = bets => {
     return [...bets].sort((a, b) => {
         const timeA = new Date(a.match.time).getTime();
         const timeB = new Date(b.match.time).getTime();
@@ -9,6 +11,10 @@ export const sortBetsByMatchTime = (bets) => {
 };
 
 export const checkForUser = async (user, updateUser) => {
+    const hasInternet = await checkInternetConnection();
+    if (!hasInternet) {
+        return 'No internet';
+    }
     try {
         const response = await fetch(`${process.env.API_URL}/auth/login`, {
             method: 'POST',

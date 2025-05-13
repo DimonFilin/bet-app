@@ -1,6 +1,8 @@
 import { api } from '../../../dataConnection/apiRequests';
 import { getDateRange } from './getDateRange';
 import { sortMatches } from './sortMathces';
+import { checkInternetConnection } from '../../../hooks/useNetworkStatus';
+
 export const fetchMatches = async (
     pageNum,
     shouldRefresh,
@@ -25,6 +27,18 @@ export const fetchMatches = async (
         }
 
         setError(null);
+
+        // Проверка интернет-соединения перед запросом
+        const hasInternet = await checkInternetConnection();
+        if (!hasInternet) {
+            setError(
+                'No internet connection. Please, check your internet connection and try again'
+            );
+            setMatches([]);
+            setHasMore(false);
+            return;
+        }
+
         api.init(token);
 
         const dateRange = getDateRange(selectedPeriod);
@@ -42,7 +56,12 @@ export const fetchMatches = async (
         setHasMore(filteredMatches.length === 10);
         setPage(pageNum);
     } catch (error) {
-        console.error('Error fetching matches:', error);
+        if (error.message === 'Network request failed') {
+            setError('No internet connection. Please check your connection and try again.');
+            return;
+        } else {
+            console.error('Error fetching matches:', error);
+        }
 
         if (error.status === 401 || error.status === 403) {
             logout();

@@ -1,13 +1,13 @@
 import React from 'react';
 import { View, Platform, Dimensions } from 'react-native';
-import { useNetworkStatus } from '../../hooks/useNetworkStatus';
 import { Button } from 'react-native-paper';
 import AdaptiveText from './AdaptiveText';
+import { useNetworkStatus } from '../../hooks/useNetworkStatus';
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
 export const NetworkStatus = () => {
-    const { isConnected, isLoading } = useNetworkStatus();
+    const { isConnected, isLoading, errorMessage, checkConnection } = useNetworkStatus();
 
     if (isLoading) {
         return null;
@@ -22,7 +22,7 @@ export const NetworkStatus = () => {
                 }}
             >
                 <AdaptiveText size="base" className2="text-white">
-                    No internet connection
+                    {errorMessage || 'No internet connection'}
                 </AdaptiveText>
                 <Button
                     mode="contained"
@@ -30,7 +30,7 @@ export const NetworkStatus = () => {
                         if (Platform.OS === 'web') {
                             window.location.reload();
                         } else {
-                            return;
+                            checkConnection();
                         }
                     }}
                     style={{

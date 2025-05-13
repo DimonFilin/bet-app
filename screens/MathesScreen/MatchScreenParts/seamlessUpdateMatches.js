@@ -1,6 +1,7 @@
 import { api } from '../../../dataConnection/apiRequests';
 import { getDateRange } from './getDateRange';
 import { sortMatches } from './sortMathces';
+import { checkInternetConnection } from '../../../hooks/useNetworkStatus';
 
 export const seamlessUpdateMatches = async (
     selectedGame,
@@ -11,6 +12,11 @@ export const seamlessUpdateMatches = async (
 ) => {
     try {
         if (!selectedGame) return;
+        const hasInternet = await checkInternetConnection();
+        if (!hasInternet) {
+            return 'Error during matches update, please check your internet connection and try again.';
+        }
+
         api.init(token);
 
         const dateRange = getDateRange(selectedPeriod);

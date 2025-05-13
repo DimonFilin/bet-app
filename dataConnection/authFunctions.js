@@ -1,5 +1,6 @@
 import { API_URL } from '@env';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { checkInternetConnection } from '../hooks/useNetworkStatus';
 
 export const checkForUser = async (email, password) => {
     try {
@@ -103,6 +104,13 @@ export const checkAuth = async (
 
 export const handleSignup = async (formData, setError, setMessage, setIsLoading, navigation) => {
     if (validateEmail(formData.email, setError)) {
+        const hasInternet = await checkInternetConnection();
+        if (!hasInternet) {
+            setError(
+                'No internet connection. Please, check your internet connection and try again'
+            );
+            return;
+        }
         try {
             setIsLoading(true);
             const data = await checkEmail(formData.email);
@@ -182,6 +190,11 @@ export const handleSignup2 = async (
     navigation
 ) => {
     if (!validatePassword(formData.password, confirmPassword, setError, setConfirmPasswordError)) {
+        return;
+    }
+    const hasInternet = await checkInternetConnection();
+    if (!hasInternet) {
+        setError('No internet connection. Please, check your internet connection and try again');
         return;
     }
 
