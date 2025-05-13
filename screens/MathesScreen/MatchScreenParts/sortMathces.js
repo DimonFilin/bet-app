@@ -1,4 +1,4 @@
-import { isWithinInterval, parseISO, startOfDay, endOfDay, startOfWeek, endOfWeek, format } from 'date-fns';
+import { isWithinInterval, parseISO, startOfDay, endOfDay, startOfWeek, endOfWeek } from 'date-fns';
 
 export const sortMatches = (matches, selectedPeriod) => {
     const statusOrder = {

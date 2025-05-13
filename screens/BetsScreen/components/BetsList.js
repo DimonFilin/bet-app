@@ -1,5 +1,12 @@
 import React from 'react';
-import { FlatList, View, Text, ActivityIndicator, RefreshControl, TouchableOpacity } from 'react-native';
+import {
+    FlatList,
+    View,
+    Text,
+    ActivityIndicator,
+    RefreshControl,
+    TouchableOpacity,
+} from 'react-native';
 import BetPlace from './BetPlace/BetPlace';
 import { memo } from 'react';
 import renderPageControls from './renderPageControls';

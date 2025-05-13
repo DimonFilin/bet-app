@@ -63,11 +63,11 @@ export const useNetworkStatus = () => {
         try {
             setIsLoading(true);
             const hasInternet = await checkInternetConnection();
-            
+
             if (hasInternet && !prevConnectionState.current) {
                 reloadCurrentScreen();
             }
-            
+
             prevConnectionState.current = hasInternet;
             setIsConnected(hasInternet);
             setErrorMessage(hasInternet ? '' : 'No internet connection');

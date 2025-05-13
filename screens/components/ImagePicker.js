@@ -102,7 +102,7 @@ export default function ImagePickerNew() {
                     )}
                 </View>
             </TouchableOpacity>
-            <Spinner visible={loading} textContent={'Загрузка...'} textStyle={{ color: '#FFF' }} />
+            <Spinner visible={loading} textStyle={{ color: '#FFF' }} />
         </View>
     );
 }

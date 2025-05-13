@@ -15,32 +15,33 @@ export default async function handleSaveChanges(
     try {
         const hasInternet = await checkInternetConnection();
         if (!hasInternet) {
-            setError('No internet connection. Please, check your internet connection and try again');
+            setError(
+                'No internet connection. Please, check your internet connection and try again'
+            );
             return;
         }
-        let hasChanges = false;
 
         if (name !== user?.name) {
             await api.updateName(user.id, name);
             await api.updateUserData(user, updateUser);
-            hasChanges = true;
         }
 
-        if (
-            tempImageUri &&
-            tempImageUri !== `https://dimaf.edu.andarrr.co.uk/api/upload/${user.id}.webp`
-        ) {
-            await apiImage.uploadImage(user.id, { uri: tempImageUri });
-            hasChanges = true;
+        if (tempImageUri) {
+            try {
+                const isNewImage =
+                    tempImageUri !== `https://dimaf.edu.andarrr.co.uk/api/upload/${user.id}.webp`;
+                if (isNewImage) {
+                    await apiImage.uploadImage(user.id, { uri: tempImageUri });
+                }
+            } catch (imageError) {
+                console.warn('Warning: Failed to upload image:', imageError);
+            }
         }
-        if (hasChanges) {
-            navigation.navigate('MyAccount');
-        } else {
-            navigation.navigate('MyAccount');
-        }
+
+        navigation.navigate('MyAccount');
     } catch (error) {
         console.error('Error saving changes:', error);
-        setError('Failed to save changes', error.message);
+        setError('Failed to save changes. Please try again.');
     } finally {
         setLoading(false);
     }

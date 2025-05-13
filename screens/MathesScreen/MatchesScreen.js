@@ -1,5 +1,5 @@
 import { useAuth } from '../../dataConnection/AuthContext';
-import { View, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { View, TouchableOpacity, ActivityIndicator } from 'react-native';
 import React, { useState, useEffect, useRef } from 'react';
 import Header from '../components/Header';
 import { SafeAreaView } from 'react-native-safe-area-context';
