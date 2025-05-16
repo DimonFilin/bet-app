@@ -1,4 +1,4 @@
-import { View, Image, StatusBar, KeyboardAvoidingView, Platform, Animated } from 'react-native';
+import { View, Image, StatusBar, KeyboardAvoidingView, Platform, Animated, Dimensions } from 'react-native';
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -8,6 +8,7 @@ import { SignUpForm } from './SignUpForm';
 import { LoadingOverlay } from '../components/LoadingOverlay';
 
 export default function SignUpScreen1() {
+    const { height: screenHeight, width: screenWidth } = Dimensions.get('window');
     const navigation = useNavigation();
     const { isAuthenticated } = useAuth();
     const [formData, setFormData] = useState({
@@ -26,10 +27,9 @@ export default function SignUpScreen1() {
             navigation.navigate('Matches');
         }
     }, [isAuthenticated]);
-
     return (
         <LinearGradient
-            className="justify-between flex-1 w-full h-full"
+            className="justify-between flex-1"
             colors={['#00254F', '#090C0C']}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
@@ -43,11 +43,15 @@ export default function SignUpScreen1() {
                 style={{ flex: 1 }}
             >
                 <View className="items-center w-full h-full ">
-                    <View className="w-full h-[20%] "></View>
-                    <View className="h-[20%] w-full flex justify-утв items-center">
+                    <View className="w-full" style={{ height: screenHeight * 0.198 }}></View>
+                    <View
+                        className="flex items-center justify-end w-full"
+                        style={{ height: screenHeight * 0.27 }}
+                    >
                         <Image
                             source={require('../../assets/logo1.png')}
-                            className="w-[80%] h-full "
+                            className="h-full"
+                            style={{ width: screenWidth * 0.59 }}
                             resizeMode="contain"
                         />
                     </View>

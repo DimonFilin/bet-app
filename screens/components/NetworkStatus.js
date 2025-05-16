@@ -25,6 +25,7 @@ export const NetworkStatus = () => {
                     {errorMessage || 'No internet connection'}
                 </AdaptiveText>
                 <Button
+                    className="bg-theme-secondary"
                     mode="contained"
                     onPress={() => {
                         if (Platform.OS === 'web') {

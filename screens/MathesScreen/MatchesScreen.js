@@ -155,9 +155,6 @@ export default function MatchesScreen() {
                     {isLoading ? (
                         <View className="items-center justify-center flex-1">
                             <ActivityIndicator size="large" color="#FFFFFF" />
-                            <AdaptiveText size="lg" className2="mt-4 text-theme-primary">
-                                Loading matches...
-                            </AdaptiveText>
                         </View>
                     ) : error ? (
                         <View className="items-center justify-center flex-1 p-4">

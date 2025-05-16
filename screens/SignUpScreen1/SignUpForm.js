@@ -21,7 +21,7 @@ export const SignUpForm = ({
     isLoading,
 }) => {
     return (
-        <View className="justify-between flex-1 w-full mx-4">
+        <View className="justify-between flex-1 w-full mx-4 bg-red-500">
             <View className="flex items-center w-full">
                 <AnimatedTextInput
                     value={value}

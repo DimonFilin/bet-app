@@ -79,6 +79,11 @@ const EditAccountScreen = () => {
                 setLoading(false);
                 return;
             }
+            if (name.length > 15) {
+                setError('Name must not exceed 15 characters');
+                setLoading(false);
+                return;
+            }
             await handleSaveChanges(
                 setLoading,
                 name,
@@ -130,13 +135,18 @@ const EditAccountScreen = () => {
 
                     <AnimatedTextInput
                         value={name}
-                        onChangeText={setName}
+                        onChangeText={(text) => {
+                            if (text.length <= 15) {
+                                setName(text);
+                            }
+                        }}
                         placeholder={placeholderText}
                         error={error}
                         labelAnim={labelAnim}
                         onFocus={handleFocus}
                         onBlur={handleBlur}
                         className2="w-[85%] mb-0"
+                        maxLength={15}
                     />
 
                     <View className=" w-[85%]">

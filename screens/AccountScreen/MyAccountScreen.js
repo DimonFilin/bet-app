@@ -29,7 +29,11 @@ const MyAccountScreen = () => {
                 <Header title="My account" />
 
                 <View className="flex-1 p-4">
-                    <UserProfile onImagePress={handleImagePress} imageTimestamp={imageTimestamp} />
+                    <UserProfile
+                        onImagePress={handleImagePress}
+                        imageTimestamp={imageTimestamp}
+                        maxNameLength={15}
+                    />
                     <Modal
                         visible={isImageModalVisible}
                         transparent={true}
