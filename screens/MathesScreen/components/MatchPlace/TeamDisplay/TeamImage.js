@@ -19,7 +19,7 @@ const TeamImage = ({ imageUrl, isDefaultImage, isRight, width }) => {
 
     return (
         <View
-            className={`p-2 overflow-hidden rounded-full bg-theme-subtle ${isRight ? 'mr-0' : 'ml-1'}`}
+            className={`p-2 overflow-hidden rounded-full bg-theme-muted2 ${isRight ? 'mr-0' : 'ml-1'}`}
         >
             <Image
                 source={{ uri: imageUrl }}

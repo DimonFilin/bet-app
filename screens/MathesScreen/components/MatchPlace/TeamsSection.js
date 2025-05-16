@@ -29,7 +29,7 @@ const TeamsSection = ({
             </TouchableOpacity>
 
             <View className="mx-[2px] xs:mx-2 sm:mx-4">
-                <AdaptiveText size="xl" className2="text-theme-subtle">
+                <AdaptiveText size="base" className2="text-theme-primary">
                     VS
                 </AdaptiveText>
             </View>

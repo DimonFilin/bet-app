@@ -26,6 +26,7 @@ module.exports = {
           accent: '#191B28',
           base: '#090C0C',
           muted: '#00254F',
+          muted2: '#484848',
           subtle: '#959595',
           win: 'rgba(254, 168, 0, 1)',
           lose: 'rgba(254, 0, 0, 1)',

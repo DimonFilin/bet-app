@@ -89,7 +89,7 @@ const TeamDisplay = ({
                         imageUrl={teamImage}
                         isDefaultImage={isDefaultImage}
                         isRight={false}
-                        width={screenWidth * 0.09}
+                        width={screenWidth * 0.08}
                     />
                 </View>
             ) : (
@@ -99,7 +99,7 @@ const TeamDisplay = ({
                         imageUrl={teamImage}
                         isDefaultImage={isDefaultImage}
                         isRight={true}
-                        width={screenWidth * 0.09}
+                        width={screenWidth * 0.08}
                     />
                     <Text
                         className={`ml-2  text-theme-primary text-right ${textClassName} text-xs sm:text-base md:text-xl`}

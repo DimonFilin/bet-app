@@ -43,8 +43,8 @@ const MatchTimeStatus = ({ match }) => {
         statusText = 'Canceled';
         statusColor = 'text-red-900';
     } else if (match.status === 'not_started') {
-        statusText = 'Not started';
-        statusColor = 'text-white';
+        statusText = 'Waiting to start';
+        statusColor = 'text-theme-subtle';
     } else {
         statusText = match.status.replace('_', ' ');
         statusColor = 'text-red-400';
@@ -53,17 +53,17 @@ const MatchTimeStatus = ({ match }) => {
     return (
         <View className="items-center">
             <View className="flex-row items-center px-3 py-2 rounded-t-lg md:px-6 md:py-4 bg-theme-base">
-                <View className="mt-[0px] mr-1 sm:mt-[10px] sm:mr-2">
-                    <Ionicons name="time-outline" size={16} color="white" />
+                <View className="mt-[2px] mr-1 sm:mt-[10px] sm:mr-2">
+                    <Ionicons name="time-outline" size={16} color="rgba(149, 149, 149, 1)" />
                 </View>
-                <View className="textSize-base sm:textSize-lg">
+                <View className="">
                     {!isBefore && match.status == 'not_started' ? (
                         <AdaptiveText
                             size="sm"
-                            className2="text-theme-primary"
+                            className2="text-theme-subtle"
                         >{`${formatTime()}`}</AdaptiveText>
                     ) : (
-                        <AdaptiveText size="sm" className2={`mt-1 font-bold ${statusColor}`}>
+                        <AdaptiveText size="sm" className2={`mt-1  ${statusColor}`}>
                             {statusText}
                         </AdaptiveText>
                     )}

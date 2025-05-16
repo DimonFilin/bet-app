@@ -145,7 +145,7 @@ const MatchList = ({
             renderItem={renderMatchItem}
             keyExtractor={keyExtractor}
             contentContainerStyle={{
-                padding: 16,
+                paddingHorizontal: 16,
                 paddingBottom: 150,
             }}
             initialNumToRender={10}

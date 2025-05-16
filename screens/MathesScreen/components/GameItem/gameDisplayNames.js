@@ -11,4 +11,5 @@ export const gameDisplayNames = {
     mlbb: 'Mobile Legends',
     rl: 'Rocket League',
     'starcraft-brood-war': 'Starcraft Brood War',
+    'r6-siege': 'Rainbow Six Siege',
 };
