@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { View, Animated, Pressable, ActivityIndicator, TouchableOpacity } from 'react-native';
+import { View, Animated, Pressable, ActivityIndicator, TouchableOpacity, Text } from 'react-native';
 import { handleResetPassword } from './authForgotPasswordFunctions';
 import { AnimatedTextInput } from '../components/AnimatedTextInput';
 import PropTypes from 'prop-types';
@@ -12,7 +12,6 @@ const ForgotPasswordForm = ({
     setError,
     successMessage,
     setSuccessMessage,
-    message,
     navigation,
 }) => {
     const [isFocused, setIsFocused] = useState(false);
@@ -53,14 +52,16 @@ const ForgotPasswordForm = ({
                         setError('');
                     }}
                     placeholder={isFocused ? 'Your email' : 'Email'}
-                    error={error}
+                    //error={error}
                     labelAnim={labelAnim}
                     onFocus={handleFocus}
                     onBlur={handleBlur}
                     keyboardType="email-address"
+                    className2="w-[75%]"
+                    marginBottom={0.019}
                 />
                 {successMessage ? (
-                    <AdaptiveText size="sm" className2="text-center text-green-500">
+                    <AdaptiveText size="sm" className2="text-center text-green-500 mb-3">
                         {successMessage}
                     </AdaptiveText>
                 ) : null}
@@ -75,7 +76,7 @@ const ForgotPasswordForm = ({
                         )
                     }
                     disabled={isLoading}
-                    className={`py-[15px] mb-auto rounded-[50px] w-[80vw] ${isLoading ? 'bg-gray-500' : 'bg-theme-secondary'}`}
+                    className={`py-[15px] mb-auto rounded-[50px] w-[75%] ${isLoading ? 'bg-gray-500' : 'bg-theme-secondary'}`}
                 >
                     {isLoading ? (
                         <ActivityIndicator color="white" />
@@ -91,10 +92,10 @@ const ForgotPasswordForm = ({
                     </AdaptiveText>
                 </TouchableOpacity>
             </View>
-            <View className="w-[60%]">
-                <AdaptiveText size="sm" className="text-center text-theme-primary">
-                    {message}
-                </AdaptiveText>
+            <View className="mx-auto w-[75%] text-center justify-center items-center">
+                <Text className="mb-10 text-sm text-center b-8 text-theme-primary sm:text-base md:text-2xl">
+                    {error}
+                </Text>
             </View>
         </View>
     );

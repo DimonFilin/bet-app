@@ -59,11 +59,11 @@ export default function LoginScreen() {
                 style={{ flex: 1 }}
             >
                 <View className="items-center w-full h-full ">
-                    <View className="w-full h-[20%] " />
-                    <View className="h-[20%] w-full flex justify-утв items-center">
+                    <View className="w-full h-[18%] " />
+                    <View className="h-[23%] w-full flex justify-end items-center">
                         <Image
                             source={require('../../assets/logo1.png')}
-                            className="w-[80%] h-full "
+                            className="w-[59%] h-full "
                             resizeMode="contain"
                         />
                     </View>

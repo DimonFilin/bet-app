@@ -1,6 +1,6 @@
 export const gameDisplayNames = {
-    'Counter-Strike': 'CS:GO',
-    'cs-go': 'CS:GO',
+    'Counter-Strike': 'Counter-Strike',
+    'cs-go': 'Counter-Strike',
     kog: 'King of Glory',
     'league-of-legends': 'League of Legends',
     'starcraft-2': 'Starcraft 2',

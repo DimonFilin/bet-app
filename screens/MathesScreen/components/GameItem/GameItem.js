@@ -10,10 +10,10 @@ const GameItem = ({
     isSelected,
     onSelect,
     gameImagesCache = {},
-    setGameImagesCache = () => {},
+    setGameImagesCache = () => { },
 }) => {
     const { width: SCREEN_WIDTH } = Dimensions.get('window');
-    const IMAGE_SIZE = Math.min(SCREEN_WIDTH * 0.07, SCREEN_WIDTH * 0.07);
+    const IMAGE_SIZE = SCREEN_WIDTH * 0.085;
     const [imageSource, setImageSource] = useState(defaultGameImage);
 
     useEffect(() => {
@@ -41,7 +41,7 @@ const GameItem = ({
     return (
         <TouchableOpacity
             onPress={() => onSelect(item)}
-            className={`items-center mx-2 p-2 flex-row ${isSelected ? 'border-b-2 border-white pb-1' : 'pb-3'}`}
+            className={`items-center mx-2 p-2 flex-row  ${isSelected ? 'border-b-[2.5px] border-white pb-1' : 'pb-3'}`}
         >
             <Image
                 source={typeof imageSource === 'string' ? { uri: imageSource } : imageSource}
@@ -49,7 +49,11 @@ const GameItem = ({
                 className="mr-2"
                 resizeMode="contain"
             />
-            <AdaptiveText size="sm" className2="text-center text-white md:ml-2" numberOfLines={1}>
+            <AdaptiveText
+                size="sm"
+                className2="text-center font-semibold text-white md:ml-2 "
+                numberOfLines={1}
+            >
                 {gameDisplayNames[item] || item}
             </AdaptiveText>
         </TouchableOpacity>

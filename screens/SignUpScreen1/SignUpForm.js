@@ -1,10 +1,10 @@
 import React from 'react';
-import { View } from 'react-native';
+import { View, Text } from 'react-native';
 import BlueButton from '../components/BlueButton';
 import { handleFocus, handleBlur } from './handlers';
 import { AnimatedTextInput } from '../components/AnimatedTextInput';
 import PropTypes from 'prop-types';
-import AdaptiveText from '../components/AdaptiveText';
+
 export const SignUpForm = ({
     value,
     setValue,
@@ -17,12 +17,11 @@ export const SignUpForm = ({
     setPlaceholderText,
     labelAnim,
     handleSignup,
-    message = '',
     isLoading,
 }) => {
     return (
-        <View className="justify-between flex-1 w-full mx-4 bg-red-500">
-            <View className="flex items-center w-full">
+        <View className="justify-between flex-1 w-full">
+            <View className="flex items-center justify-end w-full ">
                 <AnimatedTextInput
                     value={value}
                     onChangeText={text => {
@@ -32,7 +31,7 @@ export const SignUpForm = ({
                         setError('');
                     }}
                     placeholder={placeholderText}
-                    error={error}
+                    // error={error}
                     labelAnim={labelAnim}
                     onFocus={() =>
                         handleFocus(setIsFocused, setPlaceholderText, labelAnim, 'Email')
@@ -41,18 +40,20 @@ export const SignUpForm = ({
                         handleBlur(value, setIsFocused, setPlaceholderText, labelAnim, 'Your email')
                     }
                     keyboardType="email-address"
+                    className2="w-[75%]"
+                    marginBottom={0.015}
                 />
                 <BlueButton
                     text="Enter"
                     onPress={handleSignup}
                     disabled={isLoading}
-                    classname="w-[80%]"
+                    classname="w-[75%]"
                 />
             </View>
-            <View className="mx-auto w-[80%] text-center justify-center items-center">
-                <AdaptiveText size="sm" className="mb-1 text-center b-8 text-theme-primary">
-                    {message}
-                </AdaptiveText>
+            <View className="mx-auto w-[75%] text-center justify-center items-center">
+                <Text className="mb-10 text-sm text-center b-8 text-theme-primary sm:text-base md:text-2xl">
+                    {error}
+                </Text>
             </View>
         </View>
     );

@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { View, TouchableOpacity, Animated } from 'react-native';
+import { View, TouchableOpacity, Animated, Text } from 'react-native';
 import BlueButton from '../components/BlueButton';
 import { AnimatedTextInput } from '../components/AnimatedTextInput';
 import AdaptiveText from '../components/AdaptiveText';
@@ -45,7 +45,7 @@ const LoginForm = ({ formData, setFormData, error, setError, isLoading, onSignup
                         setError('');
                     }}
                     placeholder={placeholderText}
-                    error={error}
+                    //error={error}
                     labelAnim={labelAnim}
                     onFocus={() =>
                         handleFocus(setIsFocused, setPlaceholderText, labelAnim, 'Password')
@@ -62,13 +62,15 @@ const LoginForm = ({ formData, setFormData, error, setError, isLoading, onSignup
                     secureTextEntry={true}
                     showPassword={showPassword}
                     setShowPassword={setShowPassword}
+                    className2="w-[75%]"
+                    marginBottom={0.015}
                 />
 
                 <BlueButton
                     text="Enter"
                     onPress={onSignup}
                     disabled={isLoading}
-                    classname="w-[80%]"
+                    classname="w-[75%]"
                 >
                     <AdaptiveText size="base" className2="text-center text-white">
                         Enter
@@ -84,6 +86,11 @@ const LoginForm = ({ formData, setFormData, error, setError, isLoading, onSignup
                         Forget your password?
                     </AdaptiveText>
                 </TouchableOpacity>
+            </View>
+            <View className="mx-auto w-[75%] text-center justify-center items-center">
+                <Text className="mb-10 text-sm text-center b-8 text-theme-primary sm:text-base md:text-2xl">
+                    {error}
+                </Text>
             </View>
         </View>
     );

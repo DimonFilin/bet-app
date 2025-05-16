@@ -62,7 +62,10 @@ export const checkForUserAndImage = async (
             return;
         }
 
-        navigation.navigate('Matches');
+        navigation.reset({
+            index: 0,
+            routes: [{ name: 'Matches' }],
+        });
         return data;
     } catch (error) {
         console.error('Error:', error);

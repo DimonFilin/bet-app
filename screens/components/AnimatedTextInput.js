@@ -20,6 +20,7 @@ export const AnimatedTextInput = ({
     showPassword = false,
     setShowPassword = () => {},
     className2 = '',
+    marginBottom = 0.023,
 }) => {
     const inputRef = useRef(null);
 
@@ -38,13 +39,12 @@ export const AnimatedTextInput = ({
             setShowPassword(!showPassword);
         }
     };
-
     return (
         <View
-            className={`w-[80%] mb-4 ${className2}`}
+            className={`${className2}`}
             style={{
-                width: screenWidth * 0.8,
-                marginBottom: screenHeight * 0.023,
+                width: screenWidth * 0.75,
+                marginBottom: screenHeight * marginBottom,
             }}
         >
             <View style={{ position: 'relative' }}>
@@ -133,4 +133,5 @@ AnimatedTextInput.propTypes = {
     showPassword: PropTypes.bool,
     setShowPassword: PropTypes.func,
     className2: PropTypes.string,
+    marginBottom: PropTypes.number,
 };

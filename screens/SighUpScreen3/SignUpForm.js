@@ -47,11 +47,13 @@ const SignUpForm = ({ formData, setFormData, handleSignup, error, message }) => 
                     labelAnim={labelAnim}
                     onFocus={handleFocus}
                     onBlur={handleBlur}
+                    className2="w-[75%]"
+                    marginBottom={0.015}
                 />
-                <BlueButton text="Create account" onPress={handleSignup} classname="w-[80%]" />
+                <BlueButton text="Create account" onPress={handleSignup} classname="w-[75%]" />
             </View>
             <View className="items-center">
-                <AdaptiveText size="sm" className="text-center mb-8 text-theme-primary w-[80%]">
+                <AdaptiveText size="sm" className="text-center mb-8 text-theme-primary w-[75%]">
                     {message}
                 </AdaptiveText>
             </View>

@@ -25,6 +25,8 @@ const getMarginTop = statusBarHeight => {
 };
 
 export default function Header({ title = '', showBackButton = false }) {
+    const MONEY_IMAGE_SIZE = screenWidth * 0.11;
+
     const statusBarHeight = Platform.OS === 'android' ? StatusBar.currentHeight : 0;
     const navigation = useNavigation();
     const { user, updateUser } = useAuth();
@@ -82,7 +84,7 @@ export default function Header({ title = '', showBackButton = false }) {
     return (
         <View
             style={{ marginTop: getMarginTop(statusBarHeight) }}
-            className="flex-row items-center justify-between px-4 pt-3 bg-theme-base min-h-[9%]"
+            className="flex-row items-center justify-between px-[4%] pt-3 bg-theme-base min-h-[9%]"
         >
             {showBackButton ? (
                 <>
@@ -101,21 +103,21 @@ export default function Header({ title = '', showBackButton = false }) {
                     </AdaptiveText>
                 </>
             ) : (
-                <AdaptiveText size="xl" className2="font-bold text-theme-primary">
+                <AdaptiveText size="3xl" className2="font-bold text-theme-primary">
                     {title}
                 </AdaptiveText>
             )}
 
             <View className="flex-row items-end">
-                <AdaptiveText size="base" className2="mr-2 text-theme-primary">
+                <AdaptiveText size="sm" className2="mr-2 text-theme-primary">
                     {money}gg
                 </AdaptiveText>
                 <TouchableOpacity onPress={handleAddMoney}>
                     <Image
                         source={moneyImage}
                         style={{
-                            width: screenWidth * 0.09,
-                            height: screenHeight * 0.041,
+                            width: MONEY_IMAGE_SIZE,
+                            height: MONEY_IMAGE_SIZE,
                             marginRight: 8,
                         }}
                         resizeMode="contain"

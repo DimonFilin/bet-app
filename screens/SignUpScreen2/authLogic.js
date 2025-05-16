@@ -54,11 +54,8 @@ export const handleSignup = async (
                 return;
             }
 
+            navigation.navigate('SignUp3');
             login({ ...data.user, password: formData.password }, data.access_token);
-
-            setTimeout(() => {
-                navigation.navigate('SignUp3', { fromSignUp2: true });
-            }, 100);
         } catch (error) {
             setError(error.message || 'Failed to sign up');
         } finally {

@@ -1,4 +1,4 @@
-import { View, Image, StatusBar, KeyboardAvoidingView, Platform, Animated, Dimensions } from 'react-native';
+import { View, Image, StatusBar, KeyboardAvoidingView, Platform, Animated } from 'react-native';
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -8,7 +8,6 @@ import { SignUpForm } from './SignUpForm';
 import { LoadingOverlay } from '../components/LoadingOverlay';
 
 export default function SignUpScreen1() {
-    const { height: screenHeight, width: screenWidth } = Dimensions.get('window');
     const navigation = useNavigation();
     const { isAuthenticated } = useAuth();
     const [formData, setFormData] = useState({
@@ -43,15 +42,11 @@ export default function SignUpScreen1() {
                 style={{ flex: 1 }}
             >
                 <View className="items-center w-full h-full ">
-                    <View className="w-full" style={{ height: screenHeight * 0.198 }}></View>
-                    <View
-                        className="flex items-center justify-end w-full"
-                        style={{ height: screenHeight * 0.27 }}
-                    >
+                    <View className="w-full h-[18%] "></View>
+                    <View className="flex items-center justify-end w-full h-[23%]">
                         <Image
                             source={require('../../assets/logo1.png')}
-                            className="h-full"
-                            style={{ width: screenWidth * 0.59 }}
+                            className="h-full w-[59%]"
                             resizeMode="contain"
                         />
                     </View>

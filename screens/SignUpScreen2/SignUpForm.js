@@ -44,7 +44,7 @@ export const SignUpForm = ({
                         setError('');
                     }}
                     placeholder={placeholderText}
-                    error={error}
+                    //error={error}
                     labelAnim={labelAnim}
                     onFocus={() =>
                         handleFocus(setIsFocused, setPlaceholderText, labelAnim, 'Password')
@@ -61,6 +61,7 @@ export const SignUpForm = ({
                     secureTextEntry={true}
                     showPassword={showPassword}
                     setShowPassword={setShowPassword}
+                    marginBottom={0.015}
                 />
 
                 <AnimatedTextInput
@@ -70,7 +71,7 @@ export const SignUpForm = ({
                         setConfirmPasswordError('');
                     }}
                     placeholder={confirmPlaceholderText}
-                    error={confirmPasswordError}
+                    //error={confirmPasswordError}
                     labelAnim={confirmLabelAnim}
                     onFocus={() =>
                         handleConfirmFocus(
@@ -90,13 +91,14 @@ export const SignUpForm = ({
                     secureTextEntry={true}
                     showPassword={showConfirmPassword}
                     setShowPassword={setShowConfirmPassword}
+                    marginBottom={0.015}
                 />
 
-                <BlueButton text="Enter" onPress={handleSignup} classname="w-[80%]" />
+                <BlueButton text="Enter" onPress={handleSignup} classname="w-[75%]" />
             </View>
             <View className="items-center">
-                <AdaptiveText size="sm" className2="text-center mb-8 text-theme-primary w-[80%]">
-                    {message}
+                <AdaptiveText size="sm" className2="text-center mb-8 text-theme-primary w-[75%]">
+                    {error || confirmPasswordError}
                 </AdaptiveText>
             </View>
         </View>

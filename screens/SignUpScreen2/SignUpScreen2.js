@@ -30,11 +30,11 @@ export default function SignUpScreen2() {
     const [confirmPassword, setConfirmPassword] = useState('');
     const [confirmPasswordError, setConfirmPasswordError] = useState('');
 
-    useEffect(() => {
-        if (isAuthenticated) {
-            navigation.navigate('Matches');
-        }
-    }, [isAuthenticated]);
+    // useEffect(() => {
+    //     if (isAuthenticated) {
+    //         navigation.navigate('Matches');
+    //     }
+    // }, [isAuthenticated]);
 
     useEffect(() => {
         const getEmail = async () => {
@@ -69,11 +69,11 @@ export default function SignUpScreen2() {
                 style={{ flex: 1 }}
             >
                 <View className="items-center w-full h-full ">
-                    <View className="w-full h-[20%] "></View>
-                    <View className="h-[20%] w-full flex justify-end items-center">
+                    <View className="w-full h-[18%] "></View>
+                    <View className="h-[23%] w-full flex justify-end items-center">
                         <Image
                             source={require('../../assets/logo1.png')}
-                            className="w-[80%] h-full "
+                            className="h-full w-[59%]"
                             resizeMode="contain"
                         />
                     </View>
