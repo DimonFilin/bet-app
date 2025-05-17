@@ -39,7 +39,7 @@ const AccountButtons = () => {
                     icon={button.icon}
                     text={button.text}
                     onPress={button.onPress}
-                    classname="bg-transparent border border-theme-secondary"
+                    classname="bg-theme-secondary border-theme-secondary w-[80%]"
                 >
                     <AdaptiveText size="base" className2="text-theme-primary">
                         {button.text}

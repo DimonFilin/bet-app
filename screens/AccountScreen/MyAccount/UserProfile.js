@@ -23,7 +23,7 @@ const UserProfile = ({ onImagePress, imageTimestamp }) => {
     }, [user?.id, imageTimestamp]);
 
     return (
-        <View className="items-center p-4">
+        <View className="items-center pt-4">
             <TouchableOpacity
                 className="rounded-full items-center justify-center relative border-2 border-[#0166FE]"
                 style={{
@@ -54,10 +54,10 @@ const UserProfile = ({ onImagePress, imageTimestamp }) => {
                     />
                 )}
             </TouchableOpacity>
-            <AdaptiveText size="xl" className2="mt-2 font-bold text-theme-primary">
+            <AdaptiveText size="base" className2="mt-[10px] mb-[10px] font-bold text-theme-primary">
                 {user?.name}
             </AdaptiveText>
-            <AdaptiveText size="base" className2="text-theme-subtle">
+            <AdaptiveText size="sm" className2="text-theme-subtle ">
                 {user?.email}
             </AdaptiveText>
         </View>

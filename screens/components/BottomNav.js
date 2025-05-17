@@ -1,8 +1,7 @@
-import { View, TouchableOpacity, Dimensions, Image } from 'react-native';
+import { View, TouchableOpacity, Dimensions, Image, Text } from 'react-native';
 import React from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { tabs } from './const';
-import AdaptiveText from './AdaptiveText';
 import PropTypes from 'prop-types';
 
 export default function BottomNav({ currentRoute = 'Matches' }) {
@@ -12,11 +11,10 @@ export default function BottomNav({ currentRoute = 'Matches' }) {
     const handleTabPress = tab => {
         navigation.replace(tab.route);
     };
-
     return (
-        <View className="bottom-0 w-full">
+        <View className="bottom-0 w-full bg-theme-accent">
             <View
-                className="flex-row items-center justify-around border-t bg-theme-accent"
+                className="flex-row items-center justify-around mb-2 border-t"
                 style={{ height: screenHeight * 0.092 }}
             >
                 {tabs.map(tab => (
@@ -38,9 +36,9 @@ export default function BottomNav({ currentRoute = 'Matches' }) {
                                 }}
                                 resizeMode="contain"
                             />
-                            <AdaptiveText className2="mt-1 text-theme-subtle" size="sm">
+                            <Text className="mt-1 text-[10px] sm:text-sm md:text-md text-white">
                                 {tab.name}
-                            </AdaptiveText>
+                            </Text>
                         </View>
                     </TouchableOpacity>
                 ))}

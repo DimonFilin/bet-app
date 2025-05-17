@@ -87,7 +87,7 @@ export default function Header({ title = '', showBackButton = false }) {
             className="flex-row items-center justify-between px-[4%] pt-3 bg-theme-base min-h-[9%]"
         >
             {showBackButton ? (
-                <>
+                <View className="flex-row items-end ">
                     <TouchableOpacity onPress={handleGoBack} className="w-[25%]">
                         <Image
                             source={require('../../assets/icons/back.png')}
@@ -97,11 +97,11 @@ export default function Header({ title = '', showBackButton = false }) {
                     </TouchableOpacity>
                     <AdaptiveText
                         size="base"
-                        className2="flex-1 mx-2 ml-2 font-bold text-center text-theme-primary"
+                        className2=" font-bold text-center text-theme-primary ml-[20%]"
                     >
                         {title}
                     </AdaptiveText>
-                </>
+                </View>
             ) : (
                 <AdaptiveText size="3xl" className2="font-bold text-theme-primary">
                     {title}
@@ -110,7 +110,7 @@ export default function Header({ title = '', showBackButton = false }) {
 
             <View className="flex-row items-end">
                 <AdaptiveText size="sm" className2="mr-2 text-theme-primary">
-                    {money}gg
+                    {money} gg
                 </AdaptiveText>
                 <TouchableOpacity onPress={handleAddMoney}>
                     <Image

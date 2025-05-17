@@ -50,11 +50,11 @@ const BetFooter = ({ bet }) => {
     const getAmountText = () => {
         switch (bet.status) {
             case 'won':
-                return `+${bet.sum}gg`;
+                return `+ ${bet.sum} gg`;
             case 'lost':
-                return `-${bet.sum}gg`;
+                return `- ${bet.sum} gg`;
             default:
-                return `${bet.sum}gg`;
+                return `${bet.sum} gg`;
         }
     };
 
@@ -64,7 +64,7 @@ const BetFooter = ({ bet }) => {
                 {timeText}
             </AdaptiveText>
             <View
-                className={`p-1 md:p-2 lg:p-3 border-[1px] border-dashed rounded-full border-theme-subtle/50`}
+                className={`px-1 py-[6px] md:p-2 lg:p-3 border-[1px] border-dashed rounded-full border-theme-subtle/50`}
             >
                 <AdaptiveText size="xs" className2={`px-2 ${getAmountStyle()}`}>
                     {getAmountText()}

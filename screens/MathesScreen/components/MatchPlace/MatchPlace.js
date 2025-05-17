@@ -67,7 +67,7 @@ const MatchPlace = ({
         <Animated.View style={{ transform: [{ translateY: animationStyles.translateY }] }}>
             <TouchableOpacity onPress={handlePress} className="mb-3">
                 <View
-                    className={`p-[5px] xs:p-4 pb-0 mb-4 rounded-lg md:rounded-2xl bg-theme-accent `}
+                    className={`py-[5px] px-2 xs:py-4 pb-0 mb-3 rounded-lg md:rounded-2xl bg-theme-accent `}
                 >
                     <MatchHeader
                         match={match}

@@ -111,7 +111,7 @@ const EditAccountScreen = () => {
                         userId={user?.id}
                         onImageChange={handleImageChange}
                         onImagePress={handleImagePress}
-                        className2="md:mt-5 mt-1 md:mb-10 mb-3"
+                        className2="md:mt-5 mt-3 md:mb-10 mb-9"
                     />
 
                     <Modal
@@ -135,7 +135,7 @@ const EditAccountScreen = () => {
 
                     <AnimatedTextInput
                         value={name}
-                        onChangeText={(text) => {
+                        onChangeText={text => {
                             if (text.length <= 15) {
                                 setName(text);
                             }
@@ -148,10 +148,11 @@ const EditAccountScreen = () => {
                         className2="w-[85%] mb-0"
                         maxLength={15}
                     />
-
-                    <View className=" w-[85%]">
-                        <BlueButton text="Save changes" onPress={handleSave} />
-                    </View>
+                    <BlueButton
+                        text="Save changes"
+                        onPress={handleSave}
+                        classname="bg-theme-secondary border-theme-secondary w-[80%]"
+                    />
                 </View>
             </View>
 

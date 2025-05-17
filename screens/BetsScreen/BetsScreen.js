@@ -117,7 +117,7 @@ export default function BetsScreen() {
     return (
         <SafeAreaView className="flex-1 w-full bg-theme-base">
             <Header title="My votes" />
-            <View className="flex-1 w-full">
+            <View className="flex-1 w-full mt-[24px]">
                 <BetsList
                     bets={bets}
                     isLoading={isLoading}

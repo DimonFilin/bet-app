@@ -73,7 +73,7 @@ const ImagePickerComponent = ({ userId, onImageChange, className2 = '' }) => {
         <View className={`relative mb-10 ${className2}`}>
             <TouchableOpacity
                 onPress={handleImagePick}
-                className="items-center justify-center overflow-hidden rounded-full  border-2 border-[#0166FE] "
+                className="items-center justify-center overflow-hidden rounded-full"
                 style={{
                     height: imageSize,
                     width: imageSize,
@@ -92,8 +92,8 @@ const ImagePickerComponent = ({ userId, onImageChange, className2 = '' }) => {
                         source={require('../../../assets/icons/camera.png')}
                         className="rounded-full"
                         style={{
-                            height: screenWidth * 0.0973,
-                            width: screenWidth * 0.0973,
+                            height: screenWidth * 0.12,
+                            width: screenWidth * 0.12,
                         }}
                     />
                 )}
@@ -103,15 +103,15 @@ const ImagePickerComponent = ({ userId, onImageChange, className2 = '' }) => {
                 onPress={handleImagePick}
                 className="absolute items-center justify-center rounded-full -bottom-0 -right-0 bg-theme-secondary"
                 style={{
-                    height: screenWidth * 0.0973,
-                    width: screenWidth * 0.0973,
+                    height: screenWidth * 0.12,
+                    width: screenWidth * 0.12,
                 }}
             >
                 <Image
                     source={require('../../../assets/icons/bold-plus.png')}
                     style={{
-                        height: screenWidth * 0.0486,
-                        width: screenWidth * 0.0486,
+                        height: screenWidth * 0.06,
+                        width: screenWidth * 0.06,
                     }}
                 />
             </TouchableOpacity>

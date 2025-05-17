@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, Dimensions } from 'react-native';
-import defaultTeamImage from '../../../../../assets/icons/game.png';
+import defaultTeamImage from '../../../../../assets/icons/swords.png';
 import { loadCache } from './teamImageCache';
 import { fetchTeamImage } from './teamImageService';
 import TeamImage from './TeamImage';
@@ -77,7 +77,7 @@ const TeamDisplay = ({
             {isLeft ? (
                 <View className="flex flex-row items-center justify-between">
                     <Text
-                        className={` text-theme-primary text-left ${textClassName} text-xs sm:text-base md:text-xl`}
+                        className={` text-theme-primary text-center ${textClassName} text-xs sm:text-base md:text-xl`}
                         style={{
                             width: screenWidth * 0.16,
                         }}
@@ -102,7 +102,7 @@ const TeamDisplay = ({
                         width={screenWidth * 0.08}
                     />
                     <Text
-                        className={`ml-2  text-theme-primary text-right ${textClassName} text-xs sm:text-base md:text-xl`}
+                        className={`ml-2  text-theme-primary text-center ${textClassName} text-xs sm:text-base md:text-xl`}
                         style={{
                             width: screenWidth * 0.16,
                         }}

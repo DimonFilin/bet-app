@@ -65,7 +65,7 @@ const MyAccountScreen = () => {
                     </View>
                 </View>
 
-                <View className="p-4">
+                <View className="p-4 pb-8">
                     <BlueButton
                         text="Log out"
                         onPress={async () => {
@@ -75,10 +75,9 @@ const MyAccountScreen = () => {
                                 routes: [{ name: 'SignUp1' }],
                             });
                         }}
-                        classname="bg-transparent border border-theme-secondary"
+                        classname="bg-transparent border border-theme-secondary w-[80%]"
                     />
                 </View>
-                <View className="w-[100%] g-[10%]"></View>
             </View>
 
             <BottomNav currentRoute="MyAccount" />

@@ -146,7 +146,6 @@ const MatchList = ({
             keyExtractor={keyExtractor}
             contentContainerStyle={{
                 paddingHorizontal: 16,
-                paddingBottom: 150,
             }}
             initialNumToRender={10}
             maxToRenderPerBatch={10}

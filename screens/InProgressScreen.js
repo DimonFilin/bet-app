@@ -34,9 +34,7 @@ const InProgressScreen = () => {
 
     return (
         <View className="flex-1 bg-theme-base">
-            <SafeAreaView style={{ backgroundColor: '#fff' }}>
-                <Header title="In Progress" showBackButton={true} />
-            </SafeAreaView>
+            <Header title="In Progress" showBackButton={true} />
 
             <View className="flex-1">
                 <View className="items-center justify-center flex-1 px-5">
