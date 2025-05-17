@@ -84,10 +84,10 @@ export default function Header({ title = '', showBackButton = false }) {
     return (
         <View
             style={{ marginTop: getMarginTop(statusBarHeight) }}
-            className="flex-row items-center justify-between px-[4%] pt-3 bg-theme-base min-h-[9%]"
+            className="flex-row items-center justify-between px-[4%] pt-4  bg-theme-base min-h-[9%]"
         >
             {showBackButton ? (
-                <View className="flex-row items-end ">
+                <View className="flex-row items-end justify-between flex-1">
                     <TouchableOpacity onPress={handleGoBack} className="w-[25%]">
                         <Image
                             source={require('../../assets/icons/back.png')}
@@ -97,7 +97,7 @@ export default function Header({ title = '', showBackButton = false }) {
                     </TouchableOpacity>
                     <AdaptiveText
                         size="base"
-                        className2=" font-bold text-center text-theme-primary ml-[20%]"
+                        className2=" font-bold text-center text-theme-primary mr-[4%]"
                     >
                         {title}
                     </AdaptiveText>
@@ -108,7 +108,7 @@ export default function Header({ title = '', showBackButton = false }) {
                 </AdaptiveText>
             )}
 
-            <View className="flex-row items-end">
+            <View className="flex-row items-end ">
                 <AdaptiveText size="sm" className2="mr-2 text-theme-primary">
                     {money} gg
                 </AdaptiveText>
