@@ -95,7 +95,7 @@ export const createCoins = count => {
             id: index,
             startPosition: {
                 left: SCREEN_WIDTH / 2 - 25,
-                top: SCREEN_HEIGHT / 2 - 18,
+                top: SCREEN_HEIGHT / 2 - 180,
             },
         }));
 };

@@ -58,31 +58,35 @@ const AddMoneyScreen = () => {
             />
             <Header title="Add Money" showBackButton={true} />
 
-            <View className="items-center justify-center flex-1 px-4">
-                <View className="w-full p-8 bg-theme-accent rounded-2xl">
+            <View className="items-center justify-start flex-1 px-4 mt-[5.9%]">
+                <View className="w-full px-8 py-3 bg-theme-accent rounded-2xl ">
                     <AdaptiveText
-                        size="3xl"
+                        size="2xl"
                         className2="mb-4 font-bold text-center text-theme-primary"
                     >
                         Not enough coins. Get coins for free
                     </AdaptiveText>
-                    <View className="relative items-center my-8">
-                        <View className="relative w-32 h-32">
-                            <Rays width={160} height={160} />
+                    <View className="relative items-center mt-8 mb-[24px]">
+                        <View className="relative w-[32%] h-[100px]">
+                            <Rays width={120} height={120} />
                             <Image
                                 source={require('../../assets/icons/coins-lg.png')}
-                                className="w-32 h-32"
+                                className="w-[100px] h-[100px]"
                                 resizeMode="contain"
                             />
                         </View>
-                        <AdaptiveText size="3xl" className2="mt-4 font-bold text-theme-primary">
-                            1000 gg
+                        <AdaptiveText
+                            size="3xl"
+                            className2="mt-4 font-bold text-theme-primary text-yellow-500"
+                        >
+                            1 000 gg
                         </AdaptiveText>
                     </View>
                     <BlueButton
                         text="Get coins"
                         onPress={handleStartAd}
                         icon={require('../../assets/icons/video.png')}
+                        classname="w-[90%]"
                     />
                 </View>
             </View>
@@ -93,7 +97,7 @@ const AddMoneyScreen = () => {
                 </View>
             )}
 
-            <View className="absolute top-0 bottom-0 left-0 right-0 ">
+            <View className="absolute top-0 bottom-0 left-0 right-0">
                 {coins.map((coin, index) => (
                     <AnimatedCoin
                         key={coin.id}
