@@ -1,9 +1,29 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { View } from 'react-native';
 import AdaptiveText from '../../../components/AdaptiveText';
 import PropTypes from 'prop-types';
+import { getGameDisplayName } from '../../../MathesScreen/components/GameItem/gameDisplayNames';
 
 const BetHeader = ({ bet, status }) => {
+    const [gameName, setGameName] = useState(bet.match.sportType);
+
+    useEffect(() => {
+        let isMounted = true;
+
+        const loadGameName = async () => {
+            const name = await getGameDisplayName(bet.match.sportType);
+            if (isMounted) {
+                setGameName(name);
+            }
+        };
+
+        loadGameName();
+
+        return () => {
+            isMounted = false;
+        };
+    }, [bet.match.sportType]);
+
     return (
         <View className="flex-row items-center justify-between mb-5">
             <View className="flex-row items-center">
@@ -25,7 +45,7 @@ const BetHeader = ({ bet, status }) => {
                 size="sm"
                 className2="mx-1 text-right text-theme-subtle max-w-[70%] truncate"
             >
-                {`${bet.match.sportType}   ${bet.match.name}`}
+                {`${gameName}   ${bet.match.name}`}
             </AdaptiveText>
         </View>
     );

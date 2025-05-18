@@ -24,8 +24,14 @@ const getMarginTop = statusBarHeight => {
     return statusBarHeight * 0;
 };
 
+const getMoneyImageSize = () => {
+    const baseSize = screenWidth * 0.11;
+    const maxHeight = screenHeight * 0.05;
+    return Math.min(baseSize, maxHeight);
+};
+
 export default function Header({ title = '', showBackButton = false }) {
-    const MONEY_IMAGE_SIZE = screenWidth * 0.11;
+    const MONEY_IMAGE_SIZE = getMoneyImageSize();
 
     const statusBarHeight = Platform.OS === 'android' ? StatusBar.currentHeight : 0;
     const navigation = useNavigation();
@@ -84,10 +90,10 @@ export default function Header({ title = '', showBackButton = false }) {
     return (
         <View
             style={{ marginTop: getMarginTop(statusBarHeight) }}
-            className="flex-row items-center justify-between px-[4%] pt-4  bg-theme-base min-h-[9%]"
+            className="flex-row items-center justify-between px-[4%] pt-2 xs:pt-[9%]  bg-theme-base min-h-[9%]"
         >
             {showBackButton ? (
-                <View className="flex-row items-end justify-between flex-1">
+                <View className="flex-row items-center justify-between flex-1">
                     <TouchableOpacity onPress={handleGoBack} className="w-[25%]">
                         <Image
                             source={require('../../assets/icons/back.png')}
@@ -95,12 +101,14 @@ export default function Header({ title = '', showBackButton = false }) {
                             style={{ width: screenWidth * 0.03, height: screenHeight * 0.024 }}
                         />
                     </TouchableOpacity>
-                    <AdaptiveText
-                        size="base"
-                        className2=" font-bold text-center text-theme-primary mr-[4%]"
-                    >
-                        {title}
-                    </AdaptiveText>
+                    <View className="items-center flex-1">
+                        <AdaptiveText
+                            size="base"
+                            className2="font-bold text-center text-theme-primary"
+                        >
+                            {title}
+                        </AdaptiveText>
+                    </View>
                 </View>
             ) : (
                 <AdaptiveText size="3xl" className2="font-bold text-theme-primary">
@@ -108,7 +116,7 @@ export default function Header({ title = '', showBackButton = false }) {
                 </AdaptiveText>
             )}
 
-            <View className="flex-row items-end ">
+            <View className="flex-row items-end">
                 <AdaptiveText size="sm" className2="mr-2 text-theme-primary">
                     {money} gg
                 </AdaptiveText>

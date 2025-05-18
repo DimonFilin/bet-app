@@ -5,6 +5,9 @@ import AdaptiveText from './AdaptiveText';
 import PropTypes from 'prop-types';
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
+const screenRatio = screenHeight / screenWidth;
+
+const isLargeSquareScreen = screenRatio < 1.2 && screenWidth > 700;
 
 export const AnimatedTextInput = ({
     value,
@@ -26,7 +29,10 @@ export const AnimatedTextInput = ({
 
     const labelTop = labelAnim.interpolate({
         inputRange: [0, 1],
-        outputRange: [screenHeight * 0.021, screenWidth * 0.029 * -0.8], //[18, -8],
+        outputRange: [
+            isLargeSquareScreen ? screenHeight * 0.015 : screenHeight * 0.021,
+            isLargeSquareScreen ? screenWidth * 0.029 * -1.2 : screenWidth * 0.029 * -0.8,
+        ],
     });
 
     const labelFontSize = labelAnim.interpolate({
@@ -67,10 +73,12 @@ export const AnimatedTextInput = ({
                             keyboardType={keyboardType}
                             secureTextEntry={secureTextEntry && !showPassword}
                             autoCapitalize={autoCapitalize}
-                            className="bg-black/10 px-4  text-[16px] text-white flex-1"
+                            className="bg-black/10 px-4 text-[16px] text-white flex-1"
                             style={{
                                 marginLeft: screenWidth * 0.022,
-                                height: screenHeight * 0.069,
+                                height: isLargeSquareScreen
+                                    ? screenHeight * 0.069 * 1.2
+                                    : screenHeight * 0.069,
                                 borderRadius: (screenHeight * 0.069) / 2,
                                 paddingHorizontal: screenWidth * 0.039,
                                 fontSize: screenWidth * 0.039,

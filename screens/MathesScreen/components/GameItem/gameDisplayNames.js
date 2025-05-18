@@ -1,4 +1,6 @@
-export const gameDisplayNames = {
+import { fetchGameName } from './gameNameService';
+
+const localGameNames = {
     'Counter-Strike': 'Counter-Strike',
     'cs-go': 'Counter-Strike',
     kog: 'King of Glory',
@@ -12,4 +14,18 @@ export const gameDisplayNames = {
     rl: 'Rocket League',
     'starcraft-brood-war': 'Starcraft Brood War',
     'r6-siege': 'Rainbow Six Siege',
+    ow: 'Overwatch',
+};
+
+export const getGameDisplayName = async slug => {
+    if (localGameNames[slug]) {
+        return localGameNames[slug];
+    }
+
+    const apiName = await fetchGameName(slug);
+    if (apiName) {
+        return apiName;
+    }
+
+    return slug;
 };

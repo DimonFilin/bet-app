@@ -20,7 +20,7 @@ export const CalculatorButton = ({ text, onPress, className2, width, height, isV
             {text}
         </AdaptiveText>
         {isVoteButton && (
-            <AdaptiveText size="xs" className2="text-center text-white">
+            <AdaptiveText size="xs" className2="text-center text-white px-1">
                 win 2gg + bonus
             </AdaptiveText>
         )}

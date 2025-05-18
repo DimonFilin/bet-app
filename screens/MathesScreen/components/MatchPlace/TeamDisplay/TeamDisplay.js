@@ -14,7 +14,6 @@ const TeamDisplay = ({
     isLeft = true,
     isSelected = false,
     isCalculatorOpen = false,
-    onTeamSelect,
     showBorder = true,
     containerClassName = '',
     textClassName = '',
@@ -63,16 +62,9 @@ const TeamDisplay = ({
         }
     };
 
-    const handlePress = () => {
-        if (onTeamSelect && teamId) {
-            onTeamSelect(teamId);
-        }
-    };
-
     return (
         <View
             className={`flex-1 flex-row justify-between items-center p-3 rounded-lg ${getBorderStyle()} ${containerClassName}`}
-            onTouchEnd={handlePress}
         >
             {isLeft ? (
                 <View className="flex flex-row items-center justify-between">
@@ -122,7 +114,6 @@ TeamDisplay.propTypes = {
     isLeft: PropTypes.bool,
     isSelected: PropTypes.bool,
     isCalculatorOpen: PropTypes.bool,
-    onTeamSelect: PropTypes.func,
     showBorder: PropTypes.bool,
     containerClassName: PropTypes.string,
     textClassName: PropTypes.string,

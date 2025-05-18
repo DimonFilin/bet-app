@@ -33,15 +33,13 @@ const MatchPlace = ({
     };
 
     const handleTeamSelect = teamId => {
-        if (isCalculatorOpen && isSelected) {
-            setSelectedTeam(teamId);
+        if (!isCalculatorOpen) {
+            onMatchPress(match.id, index);
         }
+        setSelectedTeam(teamId);
     };
 
     const handlePlaceBet = betData => {
-        // setSelectedTeam(null);
-        // setIsExpanded(false);
-        // onCalculatorClose();
         onPlaceBet(betData);
     };
 
@@ -65,7 +63,7 @@ const MatchPlace = ({
 
     return (
         <Animated.View style={{ transform: [{ translateY: animationStyles.translateY }] }}>
-            <TouchableOpacity onPress={handlePress} className="mb-3">
+            <View className="mb-3">
                 <View
                     className={`py-[5px] xs:py-4 pb-0 mb-3 rounded-lg md:rounded-2xl bg-theme-accent `}
                 >
@@ -74,6 +72,7 @@ const MatchPlace = ({
                             match={match}
                             hasBetOnTeamA={hasBetOnTeamA}
                             hasBetOnTeamB={hasBetOnTeamB}
+                            isCalculatorOpen={isCalculatorOpen && isSelected}
                         />
                         <TeamsSection
                             match={match}
@@ -98,7 +97,7 @@ const MatchPlace = ({
                     />
                     <MatchTimeStatus match={match} />
                 </View>
-            </TouchableOpacity>
+            </View>
             {isCalculatorOpen && isSelected && <View style={{ height: screenHeight * 0.23 }} />}
         </Animated.View>
     );
