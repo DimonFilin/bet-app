@@ -6,11 +6,10 @@ import PropTypes from 'prop-types';
 
 const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam = null }) => {
     const { width: screenWidth } = Dimensions.get('window');
-    const singleButtonWidthNumber = screenWidth * 0.088;
-    const [betAmount, setBetAmount] = useState(10);
+    const singleButtonWidthNumber = screenWidth * 0.0833;
+    const [betAmount, setBetAmount] = useState('10');
     const [internalSelectedTeam, setInternalSelectedTeam] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
-
     useEffect(() => {
         if (selectedTeam) {
             setInternalSelectedTeam(selectedTeam);
@@ -27,8 +26,10 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam = null }) => 
     };
 
     const handleDelete = () => {
-        const newAmount = betAmount.slice(0, -1);
-        setBetAmount(newAmount);
+        if (betAmount.length > 1) {
+            const newAmount = betAmount.slice(0, -1);
+            setBetAmount(newAmount);
+        }
     };
 
     const handlePlaceBet = async () => {
@@ -46,19 +47,13 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam = null }) => 
     };
 
     const handleIncrement = () => {
-        if (betAmount) {
-            const newAmount = parseInt(betAmount) + 10;
-            setBetAmount(newAmount.toString());
-        } else {
-            setBetAmount('10');
-        }
+        const newAmount = parseInt(betAmount) + 10;
+        setBetAmount(newAmount.toString());
     };
 
     const handleDecrement = () => {
-        if (betAmount) {
-            const newAmount = Math.max(0, parseInt(betAmount) - 10);
-            setBetAmount(newAmount.toString());
-        }
+        const newAmount = Math.max(1, parseInt(betAmount) - 10);
+        setBetAmount(newAmount.toString());
     };
 
     const getSelectedTeamName = () => {
@@ -74,121 +69,150 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam = null }) => 
 
     return (
         <View className="rounded-lg">
-            <Modal visible={isLoading} transparent={true} animationType="fade">
-                <View className="items-center justify-center flex-1 bg-black/50">
-                    <View className="p-4 rounded-lg">
-                        <ActivityIndicator size="large" color="#FFFFFF" />
-                        <AdaptiveText className2="mt-2 text-center text-theme-primary">
-                            Placing bet...
-                        </AdaptiveText>
+            <View className="w-full h-[1px] bg-theme-calculatorbutton mt-[0%] xs:mt-[8.2%]"></View>
+
+            <View className="px-2">
+                <Modal visible={isLoading} transparent={true} animationType="fade">
+                    <View className="items-center justify-center flex-1 bg-black/50">
+                        <View className="p-4 rounded-lg">
+                            <ActivityIndicator size="large" color="#FFFFFF" />
+                            <AdaptiveText className2="mt-2 text-center text-theme-primary">
+                                Placing bet...
+                            </AdaptiveText>
+                        </View>
                     </View>
-                </View>
-            </Modal>
+                </Modal>
 
-            {internalSelectedTeam && (
-                <View className="flex-row justify-center mb-2">
-                    <AdaptiveText size="sm" className2="text-center text-white">
-                        {getSelectedTeamName()} wins
-                    </AdaptiveText>
-                </View>
-            )}
+                {internalSelectedTeam && (
+                    <>
+                        <View className="flex-row justify-center mt-[3.2%]">
+                            <AdaptiveText size="sm" className2="text-center text-white">
+                                {getSelectedTeamName()} wins
+                            </AdaptiveText>
+                        </View>
+                    </>
+                )}
 
-            <View className="flex-row justify-between mb-2 ">
-                <View className="flex-row overflow-hidden rounded-lg my-0.5 ml-0.5 mr-1 ">
-                    <TouchableOpacity
-                        onPress={handleDecrement}
-                        className="items-center justify-center bg-gray-100 rounded-l-lg "
-                        style={{
-                            width: singleButtonWidthNumber * 1.05,
-                            height: singleButtonWidthNumber,
-                        }}
-                    >
-                        <AdaptiveText size="lg" className2="text-black">
-                            −
-                        </AdaptiveText>
-                    </TouchableOpacity>
+                <View className="flex-row justify-between mb-2 mt-[3.2%] ">
+                    <View className="flex-row overflow-hidden rounded-[4px] my-0.5 ml-0.5 mr-1 ">
+                        <TouchableOpacity
+                            onPress={handleDecrement}
+                            className="items-center justify-center bg-gray-100 rounded-l-[4px] "
+                            style={{
+                                width: singleButtonWidthNumber,
+                                height: singleButtonWidthNumber,
+                            }}
+                        >
+                            <View
+                                style={{
+                                    width: singleButtonWidthNumber * 0.53,
+                                    height: 2,
+                                    backgroundColor: 'black',
+                                }}
+                            />
+                        </TouchableOpacity>
 
-                    <View
-                        className="items-center justify-center bg-white"
-                        style={{
-                            width: singleButtonWidthNumber * 2.2,
-                            height: singleButtonWidthNumber,
-                        }}
-                    >
-                        <AdaptiveText size="base" className2="text-black">
-                            {betAmount || '10'}
-                        </AdaptiveText>
+                        <View
+                            className="items-center justify-center bg-white"
+                            style={{
+                                width: singleButtonWidthNumber * 2.89,
+                                height: singleButtonWidthNumber,
+                            }}
+                        >
+                            <AdaptiveText size="lg" className2="text-black">
+                                {betAmount}
+                            </AdaptiveText>
+                        </View>
+
+                        <TouchableOpacity
+                            onPress={handleIncrement}
+                            className="items-center justify-center bg-gray-100 rounded-r-[4px] "
+                            style={{
+                                width: singleButtonWidthNumber,
+                                height: singleButtonWidthNumber,
+                            }}
+                        >
+                            <View style={{ alignItems: 'center', justifyContent: 'center' }}>
+                                <View
+                                    style={{
+                                        width: singleButtonWidthNumber * 0.53,
+                                        height: 2,
+                                        backgroundColor: 'black',
+                                        position: 'absolute',
+                                    }}
+                                />
+                                <View
+                                    style={{
+                                        width: 2,
+                                        height: singleButtonWidthNumber * 0.53,
+                                        backgroundColor: 'black',
+                                    }}
+                                />
+                            </View>
+                        </TouchableOpacity>
                     </View>
 
-                    <TouchableOpacity
-                        onPress={handleIncrement}
-                        className="items-center justify-center bg-gray-100 rounded-r-lg "
-                        style={{
-                            width: singleButtonWidthNumber * 1.1,
-                            height: singleButtonWidthNumber,
-                        }}
-                    >
-                        <AdaptiveText size="lg" className2="text-black">
-                            +
-                        </AdaptiveText>
-                    </TouchableOpacity>
-                </View>
-
-                <CalculatorButton
-                    text="⌫"
-                    onPress={handleDelete}
-                    width={singleButtonWidthNumber * 2.22}
-                    height={singleButtonWidthNumber}
-                    className="w-[36%]"
-                />
-                <CalculatorButton
-                    text="Cancel"
-                    onPress={onCancel}
-                    width={singleButtonWidthNumber * 2.6388}
-                    height={singleButtonWidthNumber}
-                />
-            </View>
-            <View className="relative">
-                <View className="flex-row flex-wrap justify-between mb-[3px] xs:mb-2">
-                    {[1, 2, 3, 4, 5, 6].map(number => (
-                        <NumberButton
-                            key={number}
-                            number={number}
-                            onPress={handleNumberPress}
-                            width={singleButtonWidthNumber}
-                            height={singleButtonWidthNumber}
-                        />
-                    ))}
-                    <View className="w-[29%] h-10" />
-                </View>
-
-                <View className="flex-row flex-wrap justify-between">
-                    {[7, 8, 9, 0].map(number => (
-                        <NumberButton
-                            key={number}
-                            number={number}
-                            onPress={handleNumberPress}
-                            width={singleButtonWidthNumber}
-                            height={singleButtonWidthNumber}
-                        />
-                    ))}
                     <CalculatorButton
-                        text="00"
-                        onPress={() => handleNumberPress('00')}
-                        width={singleButtonWidthNumber * 2.2}
+                        text="⌫"
+                        onPress={handleDelete}
+                        width={singleButtonWidthNumber * 2.25}
                         height={singleButtonWidthNumber}
                     />
-
-                    <View className="w-[29%] h-10" />
+                    <CalculatorButton
+                        text="Cancel"
+                        onPress={onCancel}
+                        width={singleButtonWidthNumber * 2.6388}
+                        height={singleButtonWidthNumber}
+                    />
                 </View>
+                <View className="relative">
+                    <View
+                        className="flex-row flex-wrap justify-between "
+                        style={{ marginBottom: singleButtonWidthNumber * 0.2 }}
+                    >
+                        {[1, 2, 3, 4, 5, 6].map(number => (
+                            <NumberButton
+                                key={number}
+                                number={number}
+                                onPress={handleNumberPress}
+                                width={singleButtonWidthNumber}
+                                height={singleButtonWidthNumber}
+                            />
+                        ))}
+                        <View className="w-[26.8%]" style={{ height: singleButtonWidthNumber }} />
+                    </View>
 
-                <CalculatorButton
-                    onPress={handlePlaceBet}
-                    isVoteButton={true}
-                    height={singleButtonWidthNumber * 2.361}
-                    width={singleButtonWidthNumber * 2.61}
-                    text="Vote"
-                />
+                    <View className="flex-row flex-wrap justify-between ">
+                        {[7, 8, 9, 0].map(number => (
+                            <NumberButton
+                                key={number}
+                                number={number}
+                                onPress={handleNumberPress}
+                                width={singleButtonWidthNumber}
+                                height={singleButtonWidthNumber}
+                            />
+                        ))}
+                        <CalculatorButton
+                            text="00"
+                            onPress={() => handleNumberPress('00')}
+                            width={singleButtonWidthNumber * 2.2}
+                            height={singleButtonWidthNumber}
+                        />
+
+                        <View
+                            className="w-[27%] mb-1 xs:mb-4"
+                            style={{ height: singleButtonWidthNumber }}
+                        />
+                    </View>
+
+                    <CalculatorButton
+                        onPress={handlePlaceBet}
+                        isVoteButton={true}
+                        height={singleButtonWidthNumber * 2.291}
+                        width={singleButtonWidthNumber * 2.6}
+                        text="Vote"
+                    />
+                </View>
             </View>
         </View>
     );

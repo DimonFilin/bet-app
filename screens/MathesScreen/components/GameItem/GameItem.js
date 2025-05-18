@@ -10,7 +10,7 @@ const GameItem = ({
     isSelected,
     onSelect,
     gameImagesCache = {},
-    setGameImagesCache = () => { },
+    setGameImagesCache = () => {},
 }) => {
     const { width: SCREEN_WIDTH } = Dimensions.get('window');
     const IMAGE_SIZE = SCREEN_WIDTH * 0.085;

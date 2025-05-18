@@ -67,22 +67,24 @@ const MatchPlace = ({
         <Animated.View style={{ transform: [{ translateY: animationStyles.translateY }] }}>
             <TouchableOpacity onPress={handlePress} className="mb-3">
                 <View
-                    className={`py-[5px] px-2 xs:py-4 pb-0 mb-3 rounded-lg md:rounded-2xl bg-theme-accent `}
+                    className={`py-[5px] xs:py-4 pb-0 mb-3 rounded-lg md:rounded-2xl bg-theme-accent `}
                 >
-                    <MatchHeader
-                        match={match}
-                        hasBetOnTeamA={hasBetOnTeamA}
-                        hasBetOnTeamB={hasBetOnTeamB}
-                    />
-                    <TeamsSection
-                        match={match}
-                        hasBetOnTeamA={hasBetOnTeamA}
-                        hasBetOnTeamB={hasBetOnTeamB}
-                        selectedTeam={selectedTeam}
-                        isCalculatorOpen={isCalculatorOpen}
-                        isSelected={isSelected}
-                        onTeamSelect={handleTeamSelect}
-                    />
+                    <View className="px-2">
+                        <MatchHeader
+                            match={match}
+                            hasBetOnTeamA={hasBetOnTeamA}
+                            hasBetOnTeamB={hasBetOnTeamB}
+                        />
+                        <TeamsSection
+                            match={match}
+                            hasBetOnTeamA={hasBetOnTeamA}
+                            hasBetOnTeamB={hasBetOnTeamB}
+                            selectedTeam={selectedTeam}
+                            isCalculatorOpen={isCalculatorOpen}
+                            isSelected={isSelected}
+                            onTeamSelect={handleTeamSelect}
+                        />
+                    </View>
                     <BetCalculatorSection
                         isExpanded={isExpanded}
                         match={match}

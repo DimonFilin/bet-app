@@ -13,7 +13,7 @@ const PeriodSelector = ({ selectedPeriod, onSelectPeriod }) => {
     ];
 
     return (
-        <View className="flex-row justify-center w-full mt-[6%] mb-[9%] ">
+        <View className="flex-row justify-center w-full mt-[1%] xs:mt-[6%] mb-[5%] xs:mb-[9%] ">
             <View className="flex-row w-[91%] overflow-hidden bg-black border border-theme-secondary rounded-full">
                 {periods.map((period, index) => (
                     <TouchableOpacity
@@ -32,7 +32,7 @@ const PeriodSelector = ({ selectedPeriod, onSelectPeriod }) => {
                             padding: screenHeight * 0.008,
                         }}
                     >
-                        <AdaptiveText size="sm" className2="py-[7.4%] text-white">
+                        <AdaptiveText size="sm" className2="py-[1%] xs:py-[7.4%] text-white">
                             {period.label}
                         </AdaptiveText>
                     </TouchableOpacity>

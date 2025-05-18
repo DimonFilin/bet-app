@@ -3,16 +3,18 @@ import { View, TouchableOpacity } from 'react-native';
 import AdaptiveText from '../../../../components/AdaptiveText';
 import PropTypes from 'prop-types';
 
-export const CalculatorButton = ({ text, onPress, className, width, height, isVoteButton }) => (
+export const CalculatorButton = ({ text, onPress, className2, width, height, isVoteButton }) => (
     <TouchableOpacity
         onPress={onPress}
         style={{ width: width, height: height }}
-        className={`m-0.5 rounded-lg border border-gray-300 items-center justify-center ${className} ${
-            isVoteButton ? 'absolute right-0 top-0 m-[2px] rounded-[8px] bg-theme-danger' : ''
+        className={`m-0.5 mx-[3px] rounded-[4px] items-center justify-center ${className2} ${
+            isVoteButton
+                ? 'absolute right-0 top-0 m-[2px]  bg-theme-danger'
+                : ' border border-theme-calculatorbutton '
         }`}
     >
         <AdaptiveText
-            size={isVoteButton ? ' base' : 'sm'}
+            size={isVoteButton ? 'base' : 'base'}
             className2={`text-center text-white ${isVoteButton ? 'font-semibold' : ''}`}
         >
             {text}
@@ -28,7 +30,7 @@ export const CalculatorButton = ({ text, onPress, className, width, height, isVo
 CalculatorButton.propTypes = {
     text: PropTypes.string.isRequired,
     onPress: PropTypes.func.isRequired,
-    className: PropTypes.string,
+    className2: PropTypes.string,
     width: PropTypes.number,
     height: PropTypes.number,
     isVoteButton: PropTypes.bool,

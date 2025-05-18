@@ -32,6 +32,7 @@ module.exports = {
           lose: 'rgba(254, 0, 0, 1)',
           active: 'rgba(18, 204, 70, 1)',
           danger: 'rgba(254, 168, 0, 1)',
+          calculatorbutton: 'rgba(102, 108, 124, 1)',
         },
       },
       fontSize: {
