@@ -3,11 +3,9 @@ import { View, Animated, TextInput, Pressable, Dimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import AdaptiveText from './AdaptiveText';
 import PropTypes from 'prop-types';
+import { useScreenType } from '../../hooks/useScreenType';
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
-const screenRatio = screenHeight / screenWidth;
-
-const isLargeSquareScreen = screenRatio < 1.2 && screenWidth > 700;
 
 export const AnimatedTextInput = ({
     value,
@@ -26,6 +24,7 @@ export const AnimatedTextInput = ({
     marginBottom = 0.023,
 }) => {
     const inputRef = useRef(null);
+    const { isLargeSquareScreen } = useScreenType();
 
     const labelTop = labelAnim.interpolate({
         inputRange: [0, 1],

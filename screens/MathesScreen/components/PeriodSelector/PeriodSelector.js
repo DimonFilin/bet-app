@@ -2,9 +2,11 @@ import React from 'react';
 import { View, TouchableOpacity, Dimensions } from 'react-native';
 import AdaptiveText from '../../../components/AdaptiveText';
 import PropTypes from 'prop-types';
+import { useScreenType } from '../../../../hooks/useScreenType';
 
 const PeriodSelector = ({ selectedPeriod, onSelectPeriod }) => {
     const { height: screenHeight } = Dimensions.get('window');
+    const { isLargeSquareScreen } = useScreenType();
 
     const periods = [
         { id: 'today', label: 'Today' },
@@ -13,7 +15,11 @@ const PeriodSelector = ({ selectedPeriod, onSelectPeriod }) => {
     ];
 
     return (
-        <View className="flex-row justify-center w-full mt-[1%] xs:mt-[6%] mb-[5%] xs:mb-[9%] ">
+        <View
+            className={`flex-row justify-center w-full ${
+                isLargeSquareScreen ? 'mt-[2%] mb-[3%]' : 'xs:mt-[6%] mb-[5%] xs:mb-[9%]  mt-[1%]'
+            }`}
+        >
             <View className="flex-row w-[91%] overflow-hidden bg-black border border-theme-secondary rounded-full">
                 {periods.map((period, index) => (
                     <TouchableOpacity
@@ -32,7 +38,12 @@ const PeriodSelector = ({ selectedPeriod, onSelectPeriod }) => {
                             padding: screenHeight * 0.008,
                         }}
                     >
-                        <AdaptiveText size="sm" className2="py-[1%] xs:py-[7.4%] text-white">
+                        <AdaptiveText
+                            size="sm"
+                            className2={`text-white ${
+                                isLargeSquareScreen ? 'py-[1.5%]  ' : 'py-[1%] xs:py-[7.4%] '
+                            }`}
+                        >
                             {period.label}
                         </AdaptiveText>
                     </TouchableOpacity>
@@ -46,4 +57,5 @@ PeriodSelector.propTypes = {
     selectedPeriod: PropTypes.string.isRequired,
     onSelectPeriod: PropTypes.func.isRequired,
 };
+
 export default PeriodSelector;

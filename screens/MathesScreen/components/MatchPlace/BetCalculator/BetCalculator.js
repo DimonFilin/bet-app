@@ -3,8 +3,9 @@ import { View, TouchableOpacity, Dimensions, Modal, ActivityIndicator } from 're
 import { NumberButton, CalculatorButton } from './CalculatorButton';
 import AdaptiveText from '../../../../components/AdaptiveText';
 import PropTypes from 'prop-types';
-
+import { useScreenType } from '../../../../../hooks/useScreenType';
 const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam = null }) => {
+    const { isLargeSquareScreen } = useScreenType();
     const { width: screenWidth } = Dimensions.get('window');
     const singleButtonWidthNumber = screenWidth * 0.0833;
     const [betAmount, setBetAmount] = useState('10');
@@ -69,7 +70,11 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam = null }) => 
 
     return (
         <View className="rounded-lg">
-            <View className="w-full h-[1px] bg-theme-calculatorbutton mt-[0%] xs:mt-[8.2%]"></View>
+            <View
+                className={`w-full h-[1px] bg-theme-calculatorbutton ${
+                    isLargeSquareScreen ? 'mt-[0%]' : 'mt-[0%] xs:mt-[8.2%]'
+                }`}
+            ></View>
 
             <View className="px-2">
                 <Modal visible={isLoading} transparent={true} animationType="fade">
@@ -85,7 +90,11 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam = null }) => 
 
                 {internalSelectedTeam && (
                     <>
-                        <View className="flex-row justify-center mt-[3.2%]">
+                        <View
+                            className={`flex-row justify-center ${
+                                isLargeSquareScreen ? 'mt-[1%]' : 'mt-[3.2%]'
+                            }`}
+                        >
                             <AdaptiveText size="sm" className2="text-center text-white">
                                 {getSelectedTeamName()} wins
                             </AdaptiveText>
@@ -93,7 +102,11 @@ const BetCalculator = ({ match, onCancel, onPlaceBet, selectedTeam = null }) => 
                     </>
                 )}
 
-                <View className="flex-row justify-between mb-2 mt-[3.2%] ">
+                <View
+                    className={`flex-row justify-between mb-2 ${
+                        isLargeSquareScreen ? 'mt-[1%]' : 'mt-[3.2%]'
+                    }`}
+                >
                     <View className="flex-row overflow-hidden rounded-[4px] my-0.5 ml-0.5 mr-1 ">
                         <TouchableOpacity
                             onPress={handleDecrement}
