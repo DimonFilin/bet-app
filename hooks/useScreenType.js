@@ -13,7 +13,7 @@ export const useScreenType = () => {
             const { width, height } = Dimensions.get('window');
             setScreenDimensions({ width, height });
             const screenRatio = height / width;
-            setIsLargeSquareScreen(screenRatio < 1.2 && width > 700);
+            setIsLargeSquareScreen(screenRatio < 1.2 && width > 400);
         };
 
         updateScreenDimensions();

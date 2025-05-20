@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, Dimensions } from 'react-native';
+import { View, Text, useWindowDimensions } from 'react-native';
 import defaultTeamImage from '../../../../../assets/icons/swords.png';
 import { loadCache } from './teamImageCache';
 import { fetchTeamImage } from './teamImageService';
 import TeamImage from './TeamImage';
 import PropTypes from 'prop-types';
-const { width: screenWidth } = Dimensions.get('window');
 
 const TeamDisplay = ({
     teamId,
@@ -18,9 +17,14 @@ const TeamDisplay = ({
     containerClassName = '',
     textClassName = '',
 }) => {
+    const { width: screenWidth } = useWindowDimensions();
     const [teamImage, setTeamImage] = useState(defaultTeamImage);
     const [isDefaultImage, setIsDefaultImage] = useState(true);
     const [, setIsCustomImage] = useState(false);
+
+    const getAdjustedWidth = baseWidth => {
+        return screenWidth > 433 ? baseWidth * 0.95 : baseWidth;
+    };
 
     useEffect(() => {
         loadCache();
@@ -71,7 +75,7 @@ const TeamDisplay = ({
                     <Text
                         className={` text-theme-primary text-center ${textClassName} text-xs sm:text-base md:text-xl`}
                         style={{
-                            width: screenWidth * 0.16,
+                            width: getAdjustedWidth(screenWidth * 0.16),
                         }}
                     >
                         {teamName}
@@ -81,7 +85,7 @@ const TeamDisplay = ({
                         imageUrl={teamImage}
                         isDefaultImage={isDefaultImage}
                         isRight={false}
-                        width={screenWidth * 0.08}
+                        width={getAdjustedWidth(screenWidth * 0.08)}
                     />
                 </View>
             ) : (
@@ -91,12 +95,12 @@ const TeamDisplay = ({
                         imageUrl={teamImage}
                         isDefaultImage={isDefaultImage}
                         isRight={true}
-                        width={screenWidth * 0.08}
+                        width={getAdjustedWidth(screenWidth * 0.08)}
                     />
                     <Text
                         className={`ml-2  text-theme-primary text-center ${textClassName} text-xs sm:text-base md:text-xl`}
                         style={{
-                            width: screenWidth * 0.16,
+                            width: getAdjustedWidth(screenWidth * 0.16),
                         }}
                     >
                         {teamName}

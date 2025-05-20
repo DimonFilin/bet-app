@@ -1,16 +1,24 @@
 import React from 'react';
-import { View, Image } from 'react-native';
+import { View, Image, useWindowDimensions } from 'react-native';
 import PropTypes from 'prop-types';
 
 const TeamImage = ({ imageUrl, isDefaultImage, isRight, width }) => {
+    const { width: screenWidth } = useWindowDimensions();
+    
+    const getAdjustedWidth = baseWidth => {
+        return screenWidth > 433 ? baseWidth * 0.95 : baseWidth;
+    };
+
+    const adjustedWidth = getAdjustedWidth(width);
+
     if (isDefaultImage) {
         return (
             <Image
                 source={typeof imageUrl === 'string' ? { uri: imageUrl } : imageUrl}
                 className={`${isRight ? 'mr-1' : 'ml-2'}`}
                 style={{
-                    width: width,
-                    height: width,
+                    width: adjustedWidth,
+                    height: adjustedWidth,
                 }}
                 resizeMode="contain"
             />
@@ -24,8 +32,8 @@ const TeamImage = ({ imageUrl, isDefaultImage, isRight, width }) => {
             <Image
                 source={{ uri: imageUrl }}
                 style={{
-                    width: width,
-                    height: width,
+                    width: adjustedWidth,
+                    height: adjustedWidth,
                 }}
                 resizeMode="contain"
             />

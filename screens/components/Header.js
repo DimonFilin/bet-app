@@ -2,7 +2,7 @@ import React, {
     View,
     TouchableOpacity,
     Image,
-    Dimensions,
+    useWindowDimensions,
     Platform,
     StatusBar,
 } from 'react-native';
@@ -15,23 +15,25 @@ import AdaptiveText from './AdaptiveText';
 import PropTypes from 'prop-types';
 import { checkInternetConnection } from '../../hooks/useNetworkStatus';
 
-const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
-
-const getMarginTop = statusBarHeight => {
+const getMarginTop = (statusBarHeight, screenWidth) => {
     if (screenWidth >= 375) {
-        return statusBarHeight * -0.6;
+        return statusBarHeight * 0;
     }
     return statusBarHeight * 0;
 };
 
-const getMoneyImageSize = () => {
+const getMoneyImageSize = (screenWidth, screenHeight) => {
     const baseSize = screenWidth * 0.11;
     const maxHeight = screenHeight * 0.05;
     return Math.min(baseSize, maxHeight);
 };
 
 export default function Header({ title = '', showBackButton = false }) {
-    const MONEY_IMAGE_SIZE = getMoneyImageSize();
+    const { width, height } = useWindowDimensions();
+    const screenWidth = width;
+    const screenHeight = height;
+
+    const MONEY_IMAGE_SIZE = getMoneyImageSize(screenWidth, screenHeight);
 
     const statusBarHeight = Platform.OS === 'android' ? StatusBar.currentHeight : 0;
     const navigation = useNavigation();
@@ -86,11 +88,10 @@ export default function Header({ title = '', showBackButton = false }) {
             setMoney(user.money);
         }
     }, [user?.money]);
-
     return (
         <View
-            style={{ marginTop: getMarginTop(statusBarHeight) }}
-            className="flex-row items-center justify-between px-[4%] pt-2 xs:pt-[9%]  bg-theme-base min-h-[9%]"
+            style={{ marginTop: getMarginTop(statusBarHeight, screenWidth) }}
+            className="flex-row items-center justify-between px-[4%] pt-2 xs:pt-[9%]  min-h-[7%]"
         >
             {showBackButton ? (
                 <View className="flex-row items-center justify-between flex-1">

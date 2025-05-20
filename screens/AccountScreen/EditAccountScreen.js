@@ -1,5 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { View, Image, TouchableOpacity, Modal } from 'react-native';
+import {
+    View,
+    Image,
+    TouchableOpacity,
+    Modal,
+    KeyboardAvoidingView,
+    Platform,
+    ScrollView,
+} from 'react-native';
 import { useAuth } from '../../dataConnection/AuthContext';
 import { useNavigation } from '@react-navigation/native';
 import Header from '../components/Header';
@@ -21,9 +29,10 @@ const EditAccountScreen = () => {
     const [loading, setLoading] = useState(false);
     const [tempImageUri, setTempImageUri] = useState(null);
     const [isImageModalVisible, setIsImageModalVisible] = useState(false);
-    const [, setIsFocused] = useState(false);
+    const [isFocused, setIsFocused] = useState(false);
     const [placeholderText, setPlaceholderText] = useState('');
     const labelAnim = useRef(new Animated.Value(0)).current;
+    const scrollViewRef = useRef(null);
 
     useEffect(() => {
         if (user?.id) {
@@ -103,60 +112,74 @@ const EditAccountScreen = () => {
 
     return (
         <SafeAreaView className="flex-1 w-full bg-theme-base">
-            <View className="flex-1">
-                <Header title="Edit account" showBackButton={true} />
+            <KeyboardAvoidingView
+                behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+                className="flex-1"
+                keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
+            >
+                <View className="flex-1">
+                    <Header title="Edit account" showBackButton={true} />
 
-                <View className="items-center flex-1 p-4">
-                    <ImagePickerComponent
-                        userId={user?.id}
-                        onImageChange={handleImageChange}
-                        onImagePress={handleImagePress}
-                        className2="md:mt-5 mt-3 md:mb-10 mb-9"
-                    />
-
-                    <Modal
-                        visible={isImageModalVisible}
-                        transparent={true}
-                        onRequestClose={() => setIsImageModalVisible(false)}
+                    <ScrollView
+                        ref={scrollViewRef}
+                        className="flex-1"
+                        contentContainerStyle={{ paddingBottom: 100 }}
+                        keyboardShouldPersistTaps="handled"
+                        showsVerticalScrollIndicator={false}
                     >
-                        <TouchableOpacity
-                            activeOpacity={1}
-                            onPress={() => setIsImageModalVisible(false)}
-                            className="items-center justify-center flex-1 bg-black/50"
-                        >
-                            <View className="w-[80%] aspect-square">
-                                <Image
-                                    source={{ uri: tempImageUri }}
-                                    className="w-full h-full rounded-lg"
-                                />
-                            </View>
-                        </TouchableOpacity>
-                    </Modal>
+                        <View className="items-center p-4">
+                            <ImagePickerComponent
+                                userId={user?.id}
+                                onImageChange={handleImageChange}
+                                onImagePress={handleImagePress}
+                                className2="md:mt-5 mt-3 md:mb-10 mb-9"
+                            />
 
-                    <AnimatedTextInput
-                        value={name}
-                        onChangeText={text => {
-                            if (text.length <= 15) {
-                                setName(text);
-                            }
-                        }}
-                        placeholder={placeholderText}
-                        error={error}
-                        labelAnim={labelAnim}
-                        onFocus={handleFocus}
-                        onBlur={handleBlur}
-                        className2="w-[85%] mb-0"
-                        maxLength={15}
-                    />
-                    <BlueButton
-                        text="Save changes"
-                        onPress={handleSave}
-                        classname="bg-theme-secondary border-theme-secondary w-[80%]"
-                    />
+                            <Modal
+                                visible={isImageModalVisible}
+                                transparent={true}
+                                onRequestClose={() => setIsImageModalVisible(false)}
+                            >
+                                <TouchableOpacity
+                                    activeOpacity={1}
+                                    onPress={() => setIsImageModalVisible(false)}
+                                    className="items-center justify-center flex-1 bg-black/50"
+                                >
+                                    <View className="w-[80%] aspect-square">
+                                        <Image
+                                            source={{ uri: tempImageUri }}
+                                            className="w-full h-full rounded-lg"
+                                        />
+                                    </View>
+                                </TouchableOpacity>
+                            </Modal>
+
+                            <AnimatedTextInput
+                                value={name}
+                                onChangeText={text => {
+                                    if (text.length <= 15) {
+                                        setName(text);
+                                    }
+                                }}
+                                placeholder={placeholderText}
+                                error={error}
+                                labelAnim={labelAnim}
+                                onFocus={handleFocus}
+                                onBlur={handleBlur}
+                                className2="w-[85%] mb-0"
+                                maxLength={15}
+                            />
+                            <BlueButton
+                                text="Save changes"
+                                onPress={handleSave}
+                                classname="bg-theme-secondary border-theme-secondary w-[80%] mt-4"
+                            />
+                        </View>
+                    </ScrollView>
                 </View>
-            </View>
 
-            <BottomNav currentRoute="MyAccount" />
+                <BottomNav currentRoute="MyAccount" />
+            </KeyboardAvoidingView>
             <Spinner visible={loading} textStyle={{ color: '#FFF' }} />
         </SafeAreaView>
     );

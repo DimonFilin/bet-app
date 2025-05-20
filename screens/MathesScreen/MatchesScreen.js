@@ -17,6 +17,7 @@ import {
     MatchList,
 } from './MatchScreenParts';
 import AdaptiveText from '../components/AdaptiveText';
+import { checkInternetConnection } from '../../hooks/useNetworkStatus';
 
 export default function MatchesScreen() {
     const { user, token, logout, isAuthenticated, updateUser } = useAuth();
@@ -38,6 +39,19 @@ export default function MatchesScreen() {
     const [isCalculatorOpen, setIsCalculatorOpen] = useState(false);
     const [selectedMatchIndex, setSelectedMatchIndex] = useState(null);
     const [isInitialLoading, setIsInitialLoading] = useState(true);
+    const [hasInternet, setHasInternet] = useState(true);
+
+    useEffect(() => {
+        const checkConnection = async () => {
+            const isConnected = await checkInternetConnection();
+            setHasInternet(isConnected);
+        };
+        
+        checkConnection();
+        const interval = setInterval(checkConnection, 5000);
+        
+        return () => clearInterval(interval);
+    }, []);
 
     useEffect(() => {
         checkForUser(user, updateUser);
@@ -147,10 +161,12 @@ export default function MatchesScreen() {
                         setGameImagesCache={setGameImagesCache}
                     />
 
-                    <PeriodSelector
-                        selectedPeriod={selectedPeriod}
-                        onSelectPeriod={setSelectedPeriod}
-                    />
+                    {hasInternet && (
+                        <PeriodSelector
+                            selectedPeriod={selectedPeriod}
+                            onSelectPeriod={setSelectedPeriod}
+                        />
+                    )}
 
                     {isLoading ? (
                         <View className="items-center justify-center flex-1">

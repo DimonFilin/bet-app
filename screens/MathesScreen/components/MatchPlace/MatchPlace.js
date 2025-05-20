@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, TouchableOpacity, Animated, Dimensions } from 'react-native';
+import { View, Animated, Dimensions } from 'react-native';
 import BetCalculatorSection from './BetCalculatorSection';
 import MatchTimeStatus from './MatchTimeStatus';
 import MatchHeader from './MatchHeader';
