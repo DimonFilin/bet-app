@@ -32,11 +32,13 @@ export const handleSignup = async (
     setIsLoading
 ) => {
     if (validateForm(formData, confirmPassword, setError, setError)) {
+        setIsLoading(true);
         const hasInternet = await checkInternetConnection();
         if (!hasInternet) {
             setError(
                 'No internet connection. Please, check your internet connection and try again'
             );
+            setIsLoading(false);
             return;
         }
         setIsLoading(true);

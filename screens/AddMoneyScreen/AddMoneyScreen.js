@@ -1,6 +1,6 @@
 import AdPlayer from './AdPlayer';
 import React, { useState, useRef } from 'react';
-import { View, Image, ActivityIndicator } from 'react-native';
+import { View, Image, ActivityIndicator, Dimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from '../components/Header';
 import BottomNav from '../components/BottomNav';
@@ -19,6 +19,7 @@ const AddMoneyScreen = () => {
     const [coins, setCoins] = useState([]);
     const [showErrorModal, setShowErrorModal] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
+    const { height: SCREEN_HEIGHT } = Dimensions.get('window');
 
     const handleStartAd = () => {
         adRef.current?.playAd();
@@ -92,12 +93,15 @@ const AddMoneyScreen = () => {
             </View>
 
             {isLoading && (
-                <View className="absolute inset-0 items-center justify-center bg-black/50">
+                <View className="absolute inset-0 z-50 items-center justify-center bg-black/50">
                     <ActivityIndicator size="large" color="#3B82F6" />
                 </View>
             )}
 
-            <View className="absolute top-0 bottom-0 left-0 right-0">
+            <View 
+                className="absolute top-0 bottom-0 left-0 right-0"
+                style={{ height: SCREEN_HEIGHT }}
+            >
                 {coins.map((coin, index) => (
                     <AnimatedCoin
                         key={coin.id}

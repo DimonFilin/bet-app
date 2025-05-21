@@ -91,7 +91,7 @@ export const SignUpForm = ({
                     secureTextEntry={true}
                     showPassword={showConfirmPassword}
                     setShowPassword={setShowConfirmPassword}
-                    marginBottom={0.015}
+                    marginBottom={0.005}
                 />
 
                 <BlueButton text="Enter" onPress={handleSignup} classname="w-[75%]" />

@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 
 const TeamImage = ({ imageUrl, isDefaultImage, isRight, width }) => {
     const { width: screenWidth } = useWindowDimensions();
-    
+
     const getAdjustedWidth = baseWidth => {
         return screenWidth > 433 ? baseWidth * 0.95 : baseWidth;
     };

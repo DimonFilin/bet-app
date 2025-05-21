@@ -29,7 +29,6 @@ const EditAccountScreen = () => {
     const [loading, setLoading] = useState(false);
     const [tempImageUri, setTempImageUri] = useState(null);
     const [isImageModalVisible, setIsImageModalVisible] = useState(false);
-    const [isFocused, setIsFocused] = useState(false);
     const [placeholderText, setPlaceholderText] = useState('');
     const labelAnim = useRef(new Animated.Value(0)).current;
     const scrollViewRef = useRef(null);
@@ -52,7 +51,6 @@ const EditAccountScreen = () => {
     };
 
     const handleFocus = () => {
-        setIsFocused(true);
         setPlaceholderText('Name');
         Animated.timing(labelAnim, {
             toValue: 1,
@@ -70,19 +68,19 @@ const EditAccountScreen = () => {
                 useNativeDriver: false,
             }).start();
         }
-        setIsFocused(false);
     };
 
     const handleSave = async () => {
+        setLoading(true);
         const hasInternet = await checkInternetConnection();
         if (!hasInternet) {
             setError(
                 'No internet connection. Please, check your internet connection and try again'
             );
+            setLoading(false);
             return;
         }
         try {
-            setLoading(true);
             if (name.length < 3) {
                 setError('Name must be at least 3 characters long');
                 setLoading(false);

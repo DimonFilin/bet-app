@@ -46,10 +46,10 @@ export default function MatchesScreen() {
             const isConnected = await checkInternetConnection();
             setHasInternet(isConnected);
         };
-        
+
         checkConnection();
         const interval = setInterval(checkConnection, 5000);
-        
+
         return () => clearInterval(interval);
     }, []);
 

@@ -49,14 +49,15 @@ export default function SignUpScreen3() {
 
     const handleSignup = async () => {
         if (validateForm(formData, setError)) {
+            setIsLoading(true);
             const hasInternet = await checkInternetConnection();
             if (!hasInternet) {
                 setError(
                     'No internet connection. Please, check your internet connection and try again'
                 );
+                setIsLoading(false);
                 return;
             }
-            setIsLoading(true);
             try {
                 await checkForUserAndImage(
                     formData.email,

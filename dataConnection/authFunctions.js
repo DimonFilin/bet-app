@@ -104,11 +104,13 @@ export const checkAuth = async (
 
 export const handleSignup = async (formData, setError, setMessage, setIsLoading, navigation) => {
     if (validateEmail(formData.email, setError)) {
+        setIsLoading(true);
         const hasInternet = await checkInternetConnection();
         if (!hasInternet) {
             setError(
                 'No internet connection. Please, check your internet connection and try again'
             );
+            setIsLoading(false);
             return;
         }
         try {

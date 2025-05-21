@@ -51,13 +51,19 @@ export default function App() {
                                         />
                                         <Stack.Screen name="Matches" component={MatchesScreen} />
                                         <Stack.Screen name="Bets" component={BetsScreen} />
-                                        <Stack.Screen name="MyAccount" component={MyAccountScreen} />
+                                        <Stack.Screen
+                                            name="MyAccount"
+                                            component={MyAccountScreen}
+                                        />
                                         <Stack.Screen
                                             name="EditAccount"
                                             component={EditAccountScreen}
                                         />
                                         <Stack.Screen name="AddMoney" component={AddMoneyScreen} />
-                                        <Stack.Screen name="InProgress" component={InProgressScreen} />
+                                        <Stack.Screen
+                                            name="InProgress"
+                                            component={InProgressScreen}
+                                        />
                                     </Stack.Navigator>
                                 </NavigationContainer>
                             </NotificationProvider>
