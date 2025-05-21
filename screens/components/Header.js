@@ -17,7 +17,7 @@ import { checkInternetConnection } from '../../hooks/useNetworkStatus';
 
 const getMarginTop = (statusBarHeight, screenWidth) => {
     if (screenWidth >= 375) {
-        return statusBarHeight * 0;
+        return statusBarHeight * -0.6;
     }
     return statusBarHeight * 0;
 };

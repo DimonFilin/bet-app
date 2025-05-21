@@ -56,8 +56,11 @@ export const handleSignup = async (
                 return;
             }
 
-            navigation.navigate('SignUp3');
-            login({ ...data.user, password: formData.password }, data.access_token);
+            await login({ ...data.user, password: formData.password }, data.access_token);
+            navigation.reset({
+                index: 0,
+                routes: [{ name: 'SignUp3' }],
+            });
         } catch (error) {
             setError(error.message || 'Failed to sign up');
         } finally {

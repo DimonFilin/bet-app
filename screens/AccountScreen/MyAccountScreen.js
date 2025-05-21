@@ -72,7 +72,7 @@ const MyAccountScreen = () => {
                             await logout();
                             navigation.reset({
                                 index: 0,
-                                routes: [{ name: 'SignUp1' }],
+                                routes: [{ name: 'Auth' }],
                             });
                         }}
                         classname="bg-transparent border border-theme-secondary w-[80%]"

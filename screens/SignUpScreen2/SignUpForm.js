@@ -31,7 +31,6 @@ export const SignUpForm = ({
     handleSignup,
     error = '',
     confirmPasswordError = '',
-    message = '',
 }) => {
     return (
         <View className="justify-between flex-1 w-full mx-4">

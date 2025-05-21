@@ -10,7 +10,7 @@ import { LoadingOverlay } from '../components/LoadingOverlay';
 
 export default function SignUpScreen2() {
     const navigation = useNavigation();
-    const { login, isAuthenticated } = useAuth();
+    const { login } = useAuth();
     const [formData, setFormData] = useState({
         email: '',
         password: '',
@@ -29,12 +29,6 @@ export default function SignUpScreen2() {
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [confirmPassword, setConfirmPassword] = useState('');
     const [confirmPasswordError, setConfirmPasswordError] = useState('');
-
-    // useEffect(() => {
-    //     if (isAuthenticated) {
-    //         navigation.navigate('Matches');
-    //     }
-    // }, [isAuthenticated]);
 
     useEffect(() => {
         const getEmail = async () => {
