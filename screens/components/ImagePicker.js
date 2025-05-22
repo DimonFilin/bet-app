@@ -86,7 +86,7 @@ export default function ImagePickerNew() {
     return (
         <View className="items-center">
             <TouchableOpacity onPress={handleImagePick}>
-                <View className="items-center justify-center w-32 h-32 overflow-hidden bg-gray-200 rounded-full">
+                <View className="items-center justify-center w-32 h-32 overflow-hidden bg-gray-200 border-2 rounded-full border-theme-secondary">
                     {imageUri ? (
                         <Image
                             source={{ uri: imageUri }}

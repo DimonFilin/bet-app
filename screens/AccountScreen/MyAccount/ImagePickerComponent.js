@@ -73,7 +73,7 @@ const ImagePickerComponent = ({ userId, onImageChange, className2 = '' }) => {
         <View className={`relative mb-10 ${className2}`}>
             <TouchableOpacity
                 onPress={handleImagePick}
-                className="items-center justify-center overflow-hidden rounded-full"
+                className="items-center justify-center overflow-hidden border rounded-full border-theme-secondary"
                 style={{
                     height: imageSize,
                     width: imageSize,

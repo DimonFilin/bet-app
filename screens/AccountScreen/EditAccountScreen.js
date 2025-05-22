@@ -86,8 +86,8 @@ const EditAccountScreen = () => {
                 setLoading(false);
                 return;
             }
-            if (name.length > 15) {
-                setError('Name must not exceed 15 characters');
+            if (name.length > 20) {
+                setError('Name must not exceed 20 characters');
                 setLoading(false);
                 return;
             }
@@ -155,7 +155,7 @@ const EditAccountScreen = () => {
                             <AnimatedTextInput
                                 value={name}
                                 onChangeText={text => {
-                                    if (text.length <= 15) {
+                                    if (text.length <= 20) {
                                         setName(text);
                                     }
                                 }}
@@ -165,7 +165,7 @@ const EditAccountScreen = () => {
                                 onFocus={handleFocus}
                                 onBlur={handleBlur}
                                 className2="w-[85%] mb-0"
-                                maxLength={15}
+                                maxLength={20}
                             />
                             <BlueButton
                                 text="Save changes"

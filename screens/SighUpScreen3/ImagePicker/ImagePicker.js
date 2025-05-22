@@ -104,7 +104,7 @@ export default function ImagePickerNew() {
 
             <TouchableOpacity
                 onPress={handleImagePick}
-                className="items-center justify-center relative border-[#0166FE]"
+                className="items-center justify-center relative border-theme-secondary"
                 style={{
                     width: PROFILE_SIZE,
                     height: PROFILE_SIZE,
