@@ -91,7 +91,7 @@ export const createCoins = count => {
     const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
     const COIN_CONTAINER_HEIGHT = SCREEN_HEIGHT * 0.4; // 40% от высоты экрана
     const COIN_START_Y = SCREEN_HEIGHT * 0.3; // 30% от верха экрана
-    
+
     return Array(count)
         .fill(0)
         .map((_, index) => ({

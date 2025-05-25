@@ -98,7 +98,7 @@ const AddMoneyScreen = () => {
                 </View>
             )}
 
-            <View 
+            <View
                 className="absolute top-0 bottom-0 left-0 right-0"
                 style={{ height: SCREEN_HEIGHT }}
             >

@@ -7,6 +7,7 @@ import {
     KeyboardAvoidingView,
     Platform,
     ScrollView,
+    Keyboard,
 } from 'react-native';
 import { useAuth } from '../../dataConnection/AuthContext';
 import { useNavigation } from '@react-navigation/native';
@@ -30,6 +31,7 @@ const EditAccountScreen = () => {
     const [tempImageUri, setTempImageUri] = useState(null);
     const [isImageModalVisible, setIsImageModalVisible] = useState(false);
     const [placeholderText, setPlaceholderText] = useState('');
+    const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
     const labelAnim = useRef(new Animated.Value(0)).current;
     const scrollViewRef = useRef(null);
 
@@ -41,6 +43,20 @@ const EditAccountScreen = () => {
             );
         }
     }, [user]);
+
+    useEffect(() => {
+        const keyboardDidShowListener = Keyboard.addListener('keyboardDidShow', () => {
+            setIsKeyboardVisible(true);
+        });
+        const keyboardDidHideListener = Keyboard.addListener('keyboardDidHide', () => {
+            setIsKeyboardVisible(false);
+        });
+
+        return () => {
+            keyboardDidShowListener.remove();
+            keyboardDidHideListener.remove();
+        };
+    }, []);
 
     const handleImageChange = uri => {
         setTempImageUri(uri);
@@ -176,7 +192,7 @@ const EditAccountScreen = () => {
                     </ScrollView>
                 </View>
 
-                <BottomNav currentRoute="MyAccount" />
+                {!isKeyboardVisible && <BottomNav currentRoute="MyAccount" />}
             </KeyboardAvoidingView>
             <Spinner visible={loading} textStyle={{ color: '#FFF' }} />
         </SafeAreaView>

@@ -22,10 +22,11 @@ export default function BottomNav({ currentRoute = 'Matches' }) {
                         key={tab.name}
                         onPress={() => handleTabPress(tab)}
                         className="items-center justify-center w-[25%]"
+                        style={{ height: screenHeight * 0.092 }}
                     >
                         <View
                             style={{ opacity: currentRoute === tab.route ? 1 : 0.5 }}
-                            className="items-center"
+                            className="items-center "
                         >
                             <Image
                                 source={tab.icon}

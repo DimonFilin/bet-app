@@ -70,10 +70,7 @@ const MyAccountScreen = () => {
                         text="Log out"
                         onPress={async () => {
                             await logout();
-                            navigation.reset({
-                                index: 0,
-                                routes: [{ name: 'Auth' }],
-                            });
+                            navigation.navigate('Auth');
                         }}
                         classname="bg-transparent border border-theme-secondary w-[80%]"
                     />
