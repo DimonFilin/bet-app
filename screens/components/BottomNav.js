@@ -1,7 +1,7 @@
 import { View, TouchableOpacity, Dimensions, Image, Text } from 'react-native';
 import React from 'react';
 import { useNavigation } from '@react-navigation/native';
-import { tabs } from './const';
+import { tabs } from './BottomTabsConst';
 import PropTypes from 'prop-types';
 
 export default function BottomNav({ currentRoute = 'Matches' }) {

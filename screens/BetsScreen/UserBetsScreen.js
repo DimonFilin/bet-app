@@ -5,7 +5,7 @@ import { api } from '../../dataConnection/apiRequests';
 import Header from '../components/Header';
 import { useNavigation } from '@react-navigation/native';
 import BottomNav from '../components/BottomNav';
-import BetItem from './components/renderBetsItem';
+import BetItem from './components/BetsItem';
 import AdaptiveText from '../components/AdaptiveText';
 
 export default function UserBetsScreen() {

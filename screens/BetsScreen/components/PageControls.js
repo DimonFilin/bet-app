@@ -16,7 +16,7 @@ const handleNextPage = (totalPages, currentPage, setIsLoading, loadPage) => {
     }
 };
 
-const renderPageControls = (position, currentPage, totalPages, setIsLoading, loadPage) => {
+const PageControls = (position, currentPage, totalPages, setIsLoading, loadPage) => {
     if (position === 'bottom' && currentPage === totalPages) return null;
     if (position === 'top' && currentPage === 1) return null;
 
@@ -51,7 +51,7 @@ const renderPageControls = (position, currentPage, totalPages, setIsLoading, loa
     );
 };
 
-renderPageControls.propTypes = {
+PageControls.propTypes = {
     position: PropTypes.string,
     currentPage: PropTypes.number.isRequired,
     totalPages: PropTypes.number.isRequired,
@@ -59,8 +59,8 @@ renderPageControls.propTypes = {
     loadPage: PropTypes.func.isRequired,
 };
 
-renderPageControls.defaultProps = {
+PageControls.defaultProps = {
     position: 'bottom',
 };
 
-export default renderPageControls;
+export default PageControls;

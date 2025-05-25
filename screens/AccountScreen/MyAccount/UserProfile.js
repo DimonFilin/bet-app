@@ -4,12 +4,10 @@ import { useAuth } from '../../../dataConnection/AuthContext';
 import { apiImage } from '../../../dataConnection/apiImageRequests';
 import AdaptiveText from '../../components/AdaptiveText';
 import PropTypes from 'prop-types';
-import { useScreenType } from '../../../hooks/useScreenType';
 const UserProfile = ({ onImagePress, imageTimestamp }) => {
     const { user } = useAuth();
     const [imageUrl, setImageUrl] = useState(false);
     const { width: screenWidth } = useWindowDimensions();
-    const { isLargeSquareScreen } = useScreenType();
     useEffect(() => {
         async function fetchImage() {
             try {

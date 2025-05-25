@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import BetPlace from './BetPlace/BetPlace';
 import { memo } from 'react';
-import renderPageControls from './renderPageControls';
+import PageControls from './PageControls';
 import PropTypes from 'prop-types';
 import AdaptiveText from '../../components/AdaptiveText';
 
@@ -93,7 +93,7 @@ const BetsList = ({
             }
             ListHeaderComponent={
                 currentPage > 1
-                    ? renderPageControls(
+                    ? PageControls(
                           'top',
                           currentPage,
                           totalPages,
@@ -105,7 +105,7 @@ const BetsList = ({
             }
             ListFooterComponent={
                 currentPage < totalPages
-                    ? renderPageControls('bottom', currentPage, totalPages, onPageChange)
+                    ? PageControls('bottom', currentPage, totalPages, onPageChange)
                     : null
             }
             ListEmptyComponent={

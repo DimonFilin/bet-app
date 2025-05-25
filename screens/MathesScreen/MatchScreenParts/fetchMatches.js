@@ -28,7 +28,6 @@ export const fetchMatches = async (
 
         setError(null);
 
-        // Проверка интернет-соединения перед запросом
         const hasInternet = await checkInternetConnection();
         if (!hasInternet) {
             setError(

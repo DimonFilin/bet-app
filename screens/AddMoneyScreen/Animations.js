@@ -89,8 +89,7 @@ export const AnimatedCoin = ({ startPosition, onAnimationEnd, index, totalCoins 
 
 export const createCoins = count => {
     const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
-    const COIN_CONTAINER_HEIGHT = SCREEN_HEIGHT * 0.4; // 40% от высоты экрана
-    const COIN_START_Y = SCREEN_HEIGHT * 0.3; // 30% от верха экрана
+    const COIN_START_Y = SCREEN_HEIGHT * 0.3;
 
     return Array(count)
         .fill(0)
